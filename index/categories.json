@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-19T05:27:44.747Z",
+  "generated_at": "2026-12-21T19:35:40.690Z",
   "categories": [
     {
       "name": "Accounting & Finance",
@@ -9,7 +9,7 @@
           "slug": "erpnext",
           "name": "erpnext",
           "title": "ERPNext",
-          "description": "Free and open source ERP system built on Frappe Framework, covering accounting, inventory, manufacturing, CRM, HR, and more.",
+          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
           "repository": "https://github.com/frappe/erpnext",
           "license": "GPL-3.0",
           "min_frappe_version": "14.0.0",
@@ -30,38 +30,36 @@
           ],
           "categories": [
             "Accounting & Finance",
+            "CRM & Support",
             "Business & Operations",
-            "Human Resources",
-            "CRM & Support"
+            "Industry Specific"
           ],
           "tags": [
-            "erp",
             "accounting",
-            "inventory",
-            "manufacturing"
+            "asset-management",
+            "crm",
+            "distribution"
           ],
           "install_commands": [
-            "bench get-app https://github.com/frappe/erpnext",
+            "bench get-app erpnext",
             "bench --site [site-name] install-app erpnext",
             "bench --site [site-name] migrate",
             "bench restart"
           ],
           "links": {
-            "docs": "https://docs.erpnext.com",
-            "demo": "https://demo.erpnext.com",
-            "website": "https://erpnext.com"
+            "website": "https://frappe.io/erpnext"
           },
           "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/public/images/erpnext-logo.png",
+            "icon": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
             "screenshots": [
               "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
             ]
           },
           "meta": {
-            "source": "manual",
-            "verified": true,
+            "source": "extracted",
+            "verified": false,
             "status": "active",
-            "added_at": "2026-06-09"
+            "added_at": "2026-12-21"
           }
         }
       ]
@@ -73,70 +71,67 @@
         {
           "slug": "insights",
           "name": "insights",
-          "title": "Frappe Insights",
-          "description": "Open source business intelligence and data analytics tool for Frappe, with a drag-and-drop query builder, charts, and dashboards.",
+          "title": "Insights",
+          "description": "Open Source Business Intelligence Tool",
           "repository": "https://github.com/frappe/insights",
           "license": "AGPL-3.0",
-          "min_frappe_version": "14.0.0",
+          "min_frappe_version": "15.0.0",
           "frappe_versions": [
-            "14",
             "15",
             "16",
             "develop"
           ],
           "install_branches": {
-            "14": "main",
-            "15": "main",
-            "16": "develop",
+            "15": "version-3",
+            "16": "version-3",
             "develop": "develop"
           },
           "required_apps": [
             "frappe"
           ],
           "categories": [
-            "Analytics & AI"
+            "Analytics & AI",
+            "Business & Operations"
           ],
           "tags": [
             "analytics",
             "bi",
-            "charts",
+            "business-intelligence",
             "dashboard"
           ],
           "install_commands": [
-            "bench get-app https://github.com/frappe/insights",
+            "bench get-app insights",
             "bench --site [site-name] install-app insights",
             "bench --site [site-name] migrate",
             "bench restart"
           ],
           "links": {
-            "docs": "https://docs.frappe.io/insights",
-            "demo": "https://insights.frappe.io",
             "website": "https://frappe.io/insights"
           },
           "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/frontend/public/favicon.png",
+            "icon": "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/frontend/public/insights-logo.png",
             "screenshots": [
               "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/.github/hero-image.png"
             ]
           },
           "meta": {
-            "source": "manual",
-            "verified": true,
+            "source": "extracted",
+            "verified": false,
             "status": "active",
-            "added_at": "2026-06-09"
+            "added_at": "2026-12-21"
           }
         }
       ]
     },
     {
       "name": "Business & Operations",
-      "count": 2,
+      "count": 4,
       "apps": [
         {
           "slug": "erpnext",
           "name": "erpnext",
           "title": "ERPNext",
-          "description": "Free and open source ERP system built on Frappe Framework, covering accounting, inventory, manufacturing, CRM, HR, and more.",
+          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
           "repository": "https://github.com/frappe/erpnext",
           "license": "GPL-3.0",
           "min_frappe_version": "14.0.0",
@@ -157,442 +152,43 @@
           ],
           "categories": [
             "Accounting & Finance",
-            "Business & Operations",
-            "Human Resources",
-            "CRM & Support"
-          ],
-          "tags": [
-            "erp",
-            "accounting",
-            "inventory",
-            "manufacturing"
-          ],
-          "install_commands": [
-            "bench get-app https://github.com/frappe/erpnext",
-            "bench --site [site-name] install-app erpnext",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {
-            "docs": "https://docs.erpnext.com",
-            "demo": "https://demo.erpnext.com",
-            "website": "https://erpnext.com"
-          },
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/public/images/erpnext-logo.png",
-            "screenshots": [
-              "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
-            ]
-          },
-          "meta": {
-            "source": "manual",
-            "verified": true,
-            "status": "active",
-            "added_at": "2026-06-09"
-          }
-        },
-        {
-          "slug": "crm",
-          "name": "crm",
-          "title": "Frappe CRM",
-          "description": "Fully featured, open source CRM",
-          "repository": "https://github.com/frappe/crm",
-          "license": "AGPL-3.0",
-          "min_frappe_version": "15.0.0",
-          "frappe_versions": [
-            "15",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "15": "develop",
-            "16": "develop",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
             "CRM & Support",
-            "Business & Operations"
-          ],
-          "tags": [
-            "crm",
-            "crm-connections",
-            "crm-platform",
-            "crm-software"
-          ],
-          "install_commands": [
-            "bench get-app crm",
-            "bench --site [site-name] install-app crm",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {
-            "website": "https://frappe.io/crm"
-          },
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/crm/refs/heads/develop/crm/public/images/logo.svg",
-            "screenshots": [
-              "https://raw.githubusercontent.com/frappe/crm/develop/.github/screenshots/FrappeCRMHeroImage.png"
-            ]
-          },
-          "meta": {
-            "source": "extracted",
-            "verified": false,
-            "status": "active",
-            "added_at": "2026-06-14"
-          }
-        }
-      ]
-    },
-    {
-      "name": "CRM & Support",
-      "count": 3,
-      "apps": [
-        {
-          "slug": "erpnext",
-          "name": "erpnext",
-          "title": "ERPNext",
-          "description": "Free and open source ERP system built on Frappe Framework, covering accounting, inventory, manufacturing, CRM, HR, and more.",
-          "repository": "https://github.com/frappe/erpnext",
-          "license": "GPL-3.0",
-          "min_frappe_version": "14.0.0",
-          "frappe_versions": [
-            "14",
-            "15",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "14": "version-14",
-            "15": "version-15",
-            "16": "version-16",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
-            "Accounting & Finance",
             "Business & Operations",
-            "Human Resources",
-            "CRM & Support"
+            "Industry Specific"
           ],
           "tags": [
-            "erp",
             "accounting",
-            "inventory",
-            "manufacturing"
+            "asset-management",
+            "crm",
+            "distribution"
           ],
           "install_commands": [
-            "bench get-app https://github.com/frappe/erpnext",
+            "bench get-app erpnext",
             "bench --site [site-name] install-app erpnext",
             "bench --site [site-name] migrate",
             "bench restart"
           ],
           "links": {
-            "docs": "https://docs.erpnext.com",
-            "demo": "https://demo.erpnext.com",
-            "website": "https://erpnext.com"
+            "website": "https://frappe.io/erpnext"
           },
           "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/public/images/erpnext-logo.png",
+            "icon": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
             "screenshots": [
               "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
             ]
           },
           "meta": {
-            "source": "manual",
-            "verified": true,
-            "status": "active",
-            "added_at": "2026-06-09"
-          }
-        },
-        {
-          "slug": "crm",
-          "name": "crm",
-          "title": "Frappe CRM",
-          "description": "Fully featured, open source CRM",
-          "repository": "https://github.com/frappe/crm",
-          "license": "AGPL-3.0",
-          "min_frappe_version": "15.0.0",
-          "frappe_versions": [
-            "15",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "15": "develop",
-            "16": "develop",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
-            "CRM & Support",
-            "Business & Operations"
-          ],
-          "tags": [
-            "crm",
-            "crm-connections",
-            "crm-platform",
-            "crm-software"
-          ],
-          "install_commands": [
-            "bench get-app crm",
-            "bench --site [site-name] install-app crm",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {
-            "website": "https://frappe.io/crm"
-          },
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/crm/refs/heads/develop/crm/public/images/logo.svg",
-            "screenshots": [
-              "https://raw.githubusercontent.com/frappe/crm/develop/.github/screenshots/FrappeCRMHeroImage.png"
-            ]
-          },
-          "meta": {
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-06-14"
-          }
-        },
-        {
-          "slug": "helpdesk",
-          "name": "helpdesk",
-          "title": "Frappe Helpdesk",
-          "description": "Modern, open source customer support and ticketing system built on Frappe, with SLA management, canned responses, and an agent portal.",
-          "repository": "https://github.com/frappe/helpdesk",
-          "license": "AGPL-3.0",
-          "min_frappe_version": "14.0.0",
-          "frappe_versions": [
-            "14",
-            "15",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "14": "version-14",
-            "15": "main",
-            "16": "develop",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
-            "Utilities",
-            "CRM & Support"
-          ],
-          "tags": [
-            "helpdesk",
-            "support",
-            "tickets",
-            "sla"
-          ],
-          "install_commands": [
-            "bench get-app https://github.com/frappe/helpdesk",
-            "bench --site [site-name] install-app helpdesk",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {
-            "docs": "https://docs.frappe.io/helpdesk",
-            "demo": "https://helpdesk.frappe.io",
-            "website": "https://frappe.io/helpdesk"
-          },
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/desk/public/favicon.svg",
-            "screenshots": [
-              "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/.github/Hero2.png"
-            ]
-          },
-          "meta": {
-            "source": "manual",
-            "verified": true,
-            "status": "active",
-            "added_at": "2026-06-09"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Developer Tools",
-      "count": 2,
-      "apps": [
-        {
-          "slug": "builder",
-          "name": "builder",
-          "title": "Frappe Builder",
-          "description": "Craft beautiful websites effortlessly with an intuitive visual builder and publish them instantly",
-          "repository": "https://github.com/frappe/builder",
-          "license": "AGPL-3.0",
-          "min_frappe_version": "15.0.0",
-          "frappe_versions": [
-            "15",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "15": "develop",
-            "16": "develop",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
-            "Developer Tools",
-            "Website & Themes"
-          ],
-          "tags": [
-            "low-code",
-            "website-builder"
-          ],
-          "install_commands": [
-            "bench get-app builder",
-            "bench --site [site-name] install-app builder",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {
-            "website": "https://frappe.io/builder"
-          },
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/builder/refs/heads/develop/frontend/public/builder_logo.png",
-            "screenshots": [
-              "https://github.com/user-attachments/assets/d20cec8a-9e30-4ad5-9fc0-9c136fffa916"
-            ]
-          },
-          "meta": {
-            "source": "extracted",
-            "verified": false,
-            "status": "active",
-            "added_at": "2026-06-14"
-          }
-        },
-        {
-          "slug": "studio",
-          "name": "studio",
-          "title": "Studio",
-          "description": "Visual App Builder for the Frappe Framework",
-          "repository": "https://github.com/frappe/studio",
-          "license": "AGPL-3.0",
-          "min_frappe_version": "15.0.0",
-          "frappe_versions": [
-            "15",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "15": "develop",
-            "16": "develop",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
-            "Developer Tools"
-          ],
-          "tags": [
-            "low-code. app-builder"
-          ],
-          "install_commands": [
-            "bench get-app studio",
-            "bench --site [site-name] install-app studio",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {},
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/studio/refs/heads/develop/frontend/public/studio-logo.svg",
-            "screenshots": [
-              "https://github.com/user-attachments/assets/2177dba2-2d4d-4c4b-95bd-bdd6c875278e"
-            ]
-          },
-          "meta": {
-            "source": "extracted",
-            "verified": false,
-            "status": "active",
-            "added_at": "2026-06-14"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Human Resources",
-      "count": 2,
-      "apps": [
-        {
-          "slug": "erpnext",
-          "name": "erpnext",
-          "title": "ERPNext",
-          "description": "Free and open source ERP system built on Frappe Framework, covering accounting, inventory, manufacturing, CRM, HR, and more.",
-          "repository": "https://github.com/frappe/erpnext",
-          "license": "GPL-3.0",
-          "min_frappe_version": "14.0.0",
-          "frappe_versions": [
-            "14",
-            "15",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "14": "version-14",
-            "15": "version-15",
-            "16": "version-16",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
-            "Accounting & Finance",
-            "Business & Operations",
-            "Human Resources",
-            "CRM & Support"
-          ],
-          "tags": [
-            "erp",
-            "accounting",
-            "inventory",
-            "manufacturing"
-          ],
-          "install_commands": [
-            "bench get-app https://github.com/frappe/erpnext",
-            "bench --site [site-name] install-app erpnext",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {
-            "docs": "https://docs.erpnext.com",
-            "demo": "https://demo.erpnext.com",
-            "website": "https://erpnext.com"
-          },
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/public/images/erpnext-logo.png",
-            "screenshots": [
-              "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
-            ]
-          },
-          "meta": {
-            "source": "manual",
-            "verified": true,
-            "status": "active",
-            "added_at": "2026-06-09"
+            "added_at": "2026-12-21"
           }
         },
         {
           "slug": "hrms",
           "name": "hrms",
           "title": "Frappe HR",
-          "description": "Modern HR and payroll management system for Frappe, with leave management, expense claims, shift scheduling, and full payroll processing.",
+          "description": "Open Source HR and Payroll Software",
           "repository": "https://github.com/frappe/hrms",
           "license": "GPL-3.0",
           "min_frappe_version": "14.0.0",
@@ -613,115 +209,52 @@
             "erpnext"
           ],
           "categories": [
+            "Business & Operations",
             "Human Resources"
           ],
           "tags": [
-            "hr",
-            "payroll",
-            "leave",
-            "attendance"
+            "attendance",
+            "employee",
+            "exits",
+            "frappe-framework"
           ],
           "install_commands": [
-            "bench get-app https://github.com/frappe/hrms",
+            "bench get-app hrms",
             "bench --site [site-name] install-app hrms",
             "bench --site [site-name] migrate",
             "bench restart"
           ],
           "links": {
-            "docs": "https://docs.frappe.io/hrms",
             "website": "https://frappe.io/hr"
           },
           "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/hrms/develop/hrms/public/images/frappe-hr-logo.svg",
+            "icon": "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/hrms/public/images/frappe-hr-logo.svg",
             "screenshots": [
               "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/.github/hrms-hero.png"
             ]
           },
           "meta": {
-            "source": "manual",
-            "verified": true,
+            "source": "extracted",
+            "verified": false,
             "status": "active",
-            "added_at": "2026-06-09"
+            "added_at": "2026-12-21"
           }
-        }
-      ]
-    },
-    {
-      "name": "Utilities",
-      "count": 2,
-      "apps": [
+        },
         {
-          "slug": "helpdesk",
-          "name": "helpdesk",
-          "title": "Frappe Helpdesk",
-          "description": "Modern, open source customer support and ticketing system built on Frappe, with SLA management, canned responses, and an agent portal.",
-          "repository": "https://github.com/frappe/helpdesk",
+          "slug": "insights",
+          "name": "insights",
+          "title": "Insights",
+          "description": "Open Source Business Intelligence Tool",
+          "repository": "https://github.com/frappe/insights",
           "license": "AGPL-3.0",
-          "min_frappe_version": "14.0.0",
+          "min_frappe_version": "15.0.0",
           "frappe_versions": [
-            "14",
             "15",
             "16",
             "develop"
           ],
           "install_branches": {
-            "14": "version-14",
-            "15": "main",
-            "16": "develop",
-            "develop": "develop"
-          },
-          "required_apps": [
-            "frappe"
-          ],
-          "categories": [
-            "Utilities",
-            "CRM & Support"
-          ],
-          "tags": [
-            "helpdesk",
-            "support",
-            "tickets",
-            "sla"
-          ],
-          "install_commands": [
-            "bench get-app https://github.com/frappe/helpdesk",
-            "bench --site [site-name] install-app helpdesk",
-            "bench --site [site-name] migrate",
-            "bench restart"
-          ],
-          "links": {
-            "docs": "https://docs.frappe.io/helpdesk",
-            "demo": "https://helpdesk.frappe.io",
-            "website": "https://frappe.io/helpdesk"
-          },
-          "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/desk/public/favicon.svg",
-            "screenshots": [
-              "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/.github/Hero2.png"
-            ]
-          },
-          "meta": {
-            "source": "manual",
-            "verified": true,
-            "status": "active",
-            "added_at": "2026-06-09"
-          }
-        },
-        {
-          "slug": "wiki",
-          "name": "wiki",
-          "title": "Frappe Wiki",
-          "description": "A collaborative wiki and knowledge base app for Frappe, with rich text editing, versioning, and hierarchical organization of content.",
-          "repository": "https://github.com/frappe/wiki",
-          "license": "AGPL-3.0",
-          "min_frappe_version": "14.0.0",
-          "frappe_versions": [
-            "14",
-            "16",
-            "develop"
-          ],
-          "install_branches": {
-            "14": "version-14",
+            "15": "version-3",
             "16": "version-3",
             "develop": "develop"
           },
@@ -729,50 +262,44 @@
             "frappe"
           ],
           "categories": [
-            "Utilities"
+            "Analytics & AI",
+            "Business & Operations"
           ],
           "tags": [
-            "wiki",
-            "docs",
-            "knowledge-base",
-            "collaboration"
+            "analytics",
+            "bi",
+            "business-intelligence",
+            "dashboard"
           ],
           "install_commands": [
-            "bench get-app https://github.com/frappe/wiki",
-            "bench --site [site-name] install-app wiki",
+            "bench get-app insights",
+            "bench --site [site-name] install-app insights",
             "bench --site [site-name] migrate",
             "bench restart"
           ],
           "links": {
-            "docs": "https://github.com/frappe/wiki#readme",
-            "website": "https://frappe.io"
+            "website": "https://frappe.io/insights"
           },
           "media": {
-            "icon": "https://raw.githubusercontent.com/frappe/wiki/develop/frontend/src/assets/wiki-logo.png",
+            "icon": "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/frontend/public/insights-logo.png",
             "screenshots": [
-              "https://frappe.io/files/W1%20(1).webp"
+              "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/.github/hero-image.png"
             ]
           },
           "meta": {
-            "source": "manual",
-            "verified": true,
+            "source": "extracted",
+            "verified": false,
             "status": "active",
-            "added_at": "2026-06-09"
+            "added_at": "2026-12-21"
           }
-        }
-      ]
-    },
-    {
-      "name": "Website & Themes",
-      "count": 1,
-      "apps": [
+        },
         {
-          "slug": "builder",
-          "name": "builder",
-          "title": "Frappe Builder",
-          "description": "Craft beautiful websites effortlessly with an intuitive visual builder and publish them instantly",
-          "repository": "https://github.com/frappe/builder",
-          "license": "AGPL-3.0",
+          "slug": "studio",
+          "name": "studio",
+          "title": "Studio",
+          "description": "Visual App Builder for the Frappe Framework",
+          "repository": "https://github.com/frappe/studio",
+          "license": "MIT",
           "min_frappe_version": "15.0.0",
           "frappe_versions": [
             "15",
@@ -788,12 +315,424 @@
             "frappe"
           ],
           "categories": [
-            "Developer Tools",
-            "Website & Themes"
+            "Business & Operations"
           ],
           "tags": [
-            "low-code",
-            "website-builder"
+            "app-builder",
+            "frappe-framework",
+            "frappe-ui",
+            "javascript"
+          ],
+          "install_commands": [
+            "bench get-app studio",
+            "bench --site [site-name] install-app studio",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {},
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/studio/refs/heads/develop/frontend/public/studio-logo.svg",
+            "screenshots": [
+              "https://github.com/user-attachments/assets/2177dba2-2d4d-4c4b-95bd-bdd6c875278e"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRM & Support",
+      "count": 3,
+      "apps": [
+        {
+          "slug": "erpnext",
+          "name": "erpnext",
+          "title": "ERPNext",
+          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
+          "repository": "https://github.com/frappe/erpnext",
+          "license": "GPL-3.0",
+          "min_frappe_version": "14.0.0",
+          "frappe_versions": [
+            "14",
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "14": "version-14",
+            "15": "version-15",
+            "16": "version-16",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe"
+          ],
+          "categories": [
+            "Accounting & Finance",
+            "CRM & Support",
+            "Business & Operations",
+            "Industry Specific"
+          ],
+          "tags": [
+            "accounting",
+            "asset-management",
+            "crm",
+            "distribution"
+          ],
+          "install_commands": [
+            "bench get-app erpnext",
+            "bench --site [site-name] install-app erpnext",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {
+            "website": "https://frappe.io/erpnext"
+          },
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
+            "screenshots": [
+              "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
+          }
+        },
+        {
+          "slug": "crm",
+          "name": "crm",
+          "title": "Frappe CRM",
+          "description": "Fully featured, open source CRM",
+          "repository": "https://github.com/frappe/crm",
+          "license": "AGPL-3.0",
+          "min_frappe_version": "15.0.0",
+          "frappe_versions": [
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "15": "version-15",
+            "16": "version-16",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe"
+          ],
+          "categories": [
+            "CRM & Support",
+            "Marketing"
+          ],
+          "tags": [
+            "agent-first",
+            "agentic-crm",
+            "crm",
+            "crm-connections"
+          ],
+          "install_commands": [
+            "bench get-app crm",
+            "bench --site [site-name] install-app crm",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {
+            "website": "https://frappe.io/crm"
+          },
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/crm/refs/heads/develop/crm/public/images/logo.svg",
+            "screenshots": [
+              "https://raw.githubusercontent.com/frappe/crm/develop/.github/screenshots/FrappeCRMHeroImage.png"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
+          }
+        },
+        {
+          "slug": "helpdesk",
+          "name": "helpdesk",
+          "title": "Helpdesk",
+          "description": "Modern, Streamlined, Free and Open Source Customer Service Software",
+          "repository": "https://github.com/frappe/helpdesk",
+          "license": "AGPL-3.0",
+          "min_frappe_version": "14.0.0",
+          "frappe_versions": [
+            "14",
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "14": "version-14",
+            "15": "version-15",
+            "16": "version-16",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe",
+            "telephony"
+          ],
+          "categories": [
+            "CRM & Support"
+          ],
+          "tags": [
+            "customer-support",
+            "foss",
+            "helpdesk",
+            "helpscout"
+          ],
+          "install_commands": [
+            "bench get-app helpdesk",
+            "bench --site [site-name] install-app helpdesk",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {
+            "website": "https://frappe.io/helpdesk"
+          },
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/desk/public/favicon.svg",
+            "screenshots": [
+              "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/.github/Hero2.png"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "count": 1,
+      "apps": [
+        {
+          "slug": "hrms",
+          "name": "hrms",
+          "title": "Frappe HR",
+          "description": "Open Source HR and Payroll Software",
+          "repository": "https://github.com/frappe/hrms",
+          "license": "GPL-3.0",
+          "min_frappe_version": "14.0.0",
+          "frappe_versions": [
+            "14",
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "14": "version-14",
+            "15": "version-15",
+            "16": "version-16",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe",
+            "erpnext"
+          ],
+          "categories": [
+            "Business & Operations",
+            "Human Resources"
+          ],
+          "tags": [
+            "attendance",
+            "employee",
+            "exits",
+            "frappe-framework"
+          ],
+          "install_commands": [
+            "bench get-app hrms",
+            "bench --site [site-name] install-app hrms",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {
+            "website": "https://frappe.io/hr"
+          },
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/hrms/public/images/frappe-hr-logo.svg",
+            "screenshots": [
+              "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/.github/hrms-hero.png"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Industry Specific",
+      "count": 1,
+      "apps": [
+        {
+          "slug": "erpnext",
+          "name": "erpnext",
+          "title": "ERPNext",
+          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
+          "repository": "https://github.com/frappe/erpnext",
+          "license": "GPL-3.0",
+          "min_frappe_version": "14.0.0",
+          "frappe_versions": [
+            "14",
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "14": "version-14",
+            "15": "version-15",
+            "16": "version-16",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe"
+          ],
+          "categories": [
+            "Accounting & Finance",
+            "CRM & Support",
+            "Business & Operations",
+            "Industry Specific"
+          ],
+          "tags": [
+            "accounting",
+            "asset-management",
+            "crm",
+            "distribution"
+          ],
+          "install_commands": [
+            "bench get-app erpnext",
+            "bench --site [site-name] install-app erpnext",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {
+            "website": "https://frappe.io/erpnext"
+          },
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
+            "screenshots": [
+              "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marketing",
+      "count": 1,
+      "apps": [
+        {
+          "slug": "crm",
+          "name": "crm",
+          "title": "Frappe CRM",
+          "description": "Fully featured, open source CRM",
+          "repository": "https://github.com/frappe/crm",
+          "license": "AGPL-3.0",
+          "min_frappe_version": "15.0.0",
+          "frappe_versions": [
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "15": "version-15",
+            "16": "version-16",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe"
+          ],
+          "categories": [
+            "CRM & Support",
+            "Marketing"
+          ],
+          "tags": [
+            "agent-first",
+            "agentic-crm",
+            "crm",
+            "crm-connections"
+          ],
+          "install_commands": [
+            "bench get-app crm",
+            "bench --site [site-name] install-app crm",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {
+            "website": "https://frappe.io/crm"
+          },
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/crm/refs/heads/develop/crm/public/images/logo.svg",
+            "screenshots": [
+              "https://raw.githubusercontent.com/frappe/crm/develop/.github/screenshots/FrappeCRMHeroImage.png"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Utilities",
+      "count": 2,
+      "apps": [
+        {
+          "slug": "builder",
+          "name": "builder",
+          "title": "Frappe Builder",
+          "description": "Craft beautiful websites effortlessly with an intuitive visual builder and publish them instantly",
+          "repository": "https://github.com/frappe/builder",
+          "license": "MIT",
+          "min_frappe_version": "15.0.0",
+          "frappe_versions": [
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "15": "master",
+            "16": "master",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe"
+          ],
+          "categories": [
+            "Utilities"
+          ],
+          "tags": [
+            "ai-website-builder",
+            "cms",
+            "deployment",
+            "erpnext-website"
           ],
           "install_commands": [
             "bench get-app builder",
@@ -814,7 +753,61 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-06-14"
+            "added_at": "2026-12-21"
+          }
+        },
+        {
+          "slug": "wiki",
+          "name": "wiki",
+          "title": "Wiki",
+          "description": "Free and Open Source Wiki built on top of Frappe",
+          "repository": "https://github.com/frappe/wiki",
+          "license": "MIT",
+          "min_frappe_version": "14.0.0",
+          "frappe_versions": [
+            "14",
+            "15",
+            "16",
+            "develop"
+          ],
+          "install_branches": {
+            "14": "version-14",
+            "15": "version-3",
+            "16": "version-3",
+            "develop": "develop"
+          },
+          "required_apps": [
+            "frappe"
+          ],
+          "categories": [
+            "Utilities"
+          ],
+          "tags": [
+            "documentation",
+            "knowledge-base",
+            "rich-text",
+            "wiki"
+          ],
+          "install_commands": [
+            "bench get-app wiki",
+            "bench --site [site-name] install-app wiki",
+            "bench --site [site-name] migrate",
+            "bench restart"
+          ],
+          "links": {
+            "website": "https://frappe.io/wiki"
+          },
+          "media": {
+            "icon": "https://raw.githubusercontent.com/frappe/wiki/refs/heads/develop/wiki/public/images/frappe-wiki-logo.svg",
+            "screenshots": [
+              "https://frappe.io/files/W1%20(1).webp"
+            ]
+          },
+          "meta": {
+            "source": "extracted",
+            "verified": false,
+            "status": "active",
+            "added_at": "2026-12-21"
           }
         }
       ]

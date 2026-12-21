@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-08-19T05:27:44.747Z",
+  "generated_at": "2026-12-21T19:35:40.690Z",
   "total_apps": 8,
   "total_categories": 8,
   "by_frappe_version": {
-    "14": 5,
-    "15": 7,
+    "14": 4,
+    "15": 8,
     "16": 8,
     "develop": 8
   },
   "by_category": {
     "Accounting & Finance": 1,
-    "Business & Operations": 2,
-    "Human Resources": 2,
     "CRM & Support": 3,
-    "Developer Tools": 2,
-    "Website & Themes": 1,
+    "Business & Operations": 4,
+    "Industry Specific": 1,
     "Utilities": 2,
+    "Marketing": 1,
+    "Human Resources": 1,
     "Analytics & AI": 1
   }
 }
