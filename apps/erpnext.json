@@ -2,16 +2,16 @@
   "slug": "erpnext",
   "name": "erpnext",
   "title": "ERPNext",
-  "description": "Free and open source ERP system built on Frappe Framework, covering accounting, inventory, manufacturing, CRM, HR, and more.",
+  "description": "Free and Open Source Enterprise Resource Planning (ERP)",
   "repository": "https://github.com/frappe/erpnext",
   "license": "GPL-3.0",
-  "min_frappe_version": "14.0.0",
   "frappe_versions": [
     "14",
     "15",
     "16",
     "develop"
   ],
+  "min_frappe_version": "14.0.0",
   "install_branches": {
     "14": "version-14",
     "15": "version-15",
@@ -23,37 +23,35 @@
   ],
   "categories": [
     "Accounting & Finance",
+    "CRM & Support",
     "Business & Operations",
-    "Human Resources",
-    "CRM & Support"
+    "Industry Specific"
   ],
   "tags": [
-    "erp",
     "accounting",
-    "inventory",
-    "manufacturing"
+    "asset-management",
+    "crm",
+    "distribution"
   ],
   "install_commands": [
-    "bench get-app https://github.com/frappe/erpnext",
+    "bench get-app erpnext",
     "bench --site [site-name] install-app erpnext",
     "bench --site [site-name] migrate",
     "bench restart"
   ],
   "links": {
-    "docs": "https://docs.erpnext.com",
-    "demo": "https://demo.erpnext.com",
-    "website": "https://erpnext.com"
+    "website": "https://frappe.io/erpnext"
   },
   "media": {
-    "icon": "https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/public/images/erpnext-logo.png",
+    "icon": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
     "screenshots": [
       "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
     ]
   },
   "meta": {
-    "source": "manual",
-    "verified": true,
+    "source": "extracted",
+    "verified": false,
     "status": "active",
-    "added_at": "2026-06-09"
+    "added_at": "2026-12-21"
   }
 }

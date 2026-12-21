@@ -1,18 +1,20 @@
 {
   "slug": "wiki",
   "name": "wiki",
-  "title": "Frappe Wiki",
-  "description": "A collaborative wiki and knowledge base app for Frappe, with rich text editing, versioning, and hierarchical organization of content.",
+  "title": "Wiki",
+  "description": "Free and Open Source Wiki built on top of Frappe",
   "repository": "https://github.com/frappe/wiki",
-  "license": "AGPL-3.0",
-  "min_frappe_version": "14.0.0",
+  "license": "MIT",
   "frappe_versions": [
     "14",
+    "15",
     "16",
     "develop"
   ],
+  "min_frappe_version": "14.0.0",
   "install_branches": {
     "14": "version-14",
+    "15": "version-3",
     "16": "version-3",
     "develop": "develop"
   },
@@ -23,31 +25,30 @@
     "Utilities"
   ],
   "tags": [
-    "wiki",
-    "docs",
+    "documentation",
     "knowledge-base",
-    "collaboration"
+    "rich-text",
+    "wiki"
   ],
   "install_commands": [
-    "bench get-app https://github.com/frappe/wiki",
+    "bench get-app wiki",
     "bench --site [site-name] install-app wiki",
     "bench --site [site-name] migrate",
     "bench restart"
   ],
   "links": {
-    "docs": "https://github.com/frappe/wiki#readme",
-    "website": "https://frappe.io"
+    "website": "https://frappe.io/wiki"
   },
   "media": {
-    "icon": "https://raw.githubusercontent.com/frappe/wiki/develop/frontend/src/assets/wiki-logo.png",
+    "icon": "https://raw.githubusercontent.com/frappe/wiki/refs/heads/develop/wiki/public/images/frappe-wiki-logo.svg",
     "screenshots": [
       "https://frappe.io/files/W1%20(1).webp"
     ]
   },
   "meta": {
-    "source": "manual",
-    "verified": true,
+    "source": "extracted",
+    "verified": false,
     "status": "active",
-    "added_at": "2026-06-09"
+    "added_at": "2026-12-21"
   }
 }

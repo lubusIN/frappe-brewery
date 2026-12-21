@@ -397,13 +397,74 @@ function topicsToCategories(topics: string[]): string[] {
   return found.size > 0 ? Array.from(found) : ["Utilities"];
 }
 
+export function resolveAssetPath(assetUrl: string): string | null {
+  const trimmed = assetUrl.trim();
+  const match = trimmed.match(/^\/?assets\/([^/]+)\/(.+)$/);
+  if (!match) return null;
+  const [, assetApp, rest] = match;
+  return `${assetApp}/public/${rest}`;
+}
+
+export function extractAppLogoFromHooks(
+  hooksContent: string,
+  appName: string,
+): string | null {
+  if (!hooksContent) return null;
+
+  // 1. Check app_icon_url = "/assets/<app>/..."
+  const appIconMatch = hooksContent.match(
+    /^\s*app_icon_url\s*=\s*["']([^"']+)["']/m,
+  );
+  if (appIconMatch?.[1]) {
+    return appIconMatch[1].trim();
+  }
+
+  // 2. Check add_to_apps_screen = [ { "name": "...", "logo": "..." }, ... ]
+  const appsScreenMatch = hooksContent.match(
+    /^\s*add_to_apps_screen\s*=\s*\[([\s\S]*?)\]/m,
+  );
+  if (appsScreenMatch?.[1]) {
+    const block = appsScreenMatch[1];
+    const entries = [...block.matchAll(/\{([\s\S]*?)\}/g)].map((m) => m[1]);
+    let firstLogo: string | null = null;
+
+    for (const entry of entries) {
+      const logoMatch = entry.match(/["']logo["']\s*:\s*["']([^"']+)["']/);
+      if (!logoMatch?.[1]) continue;
+      const logo = logoMatch[1].trim();
+      if (!firstLogo) firstLogo = logo;
+
+      const nameMatch = entry.match(/["']name["']\s*:\s*["']([^"']+)["']/);
+      if (nameMatch?.[1]?.trim() === appName) {
+        return logo;
+      }
+    }
+
+    if (firstLogo) return firstLogo;
+  }
+
+  return null;
+}
+
 function detectIconUrl(
   owner: string,
   repo: string,
   defaultBranch: string,
   appName: string,
   tmpDir: string,
+  hooksContent: string = "",
 ): string | null {
+  const hookLogo = extractAppLogoFromHooks(hooksContent, appName);
+  if (hookLogo) {
+    if (/^https?:\/\//i.test(hookLogo)) {
+      return hookLogo;
+    }
+    const resolvedPath = resolveAssetPath(hookLogo);
+    if (resolvedPath && fs.existsSync(path.join(tmpDir, resolvedPath))) {
+      return `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/${defaultBranch}/${resolvedPath}`;
+    }
+  }
+
   const candidates = [
     `${appName}/public/images/${appName}-logo.svg`,
     `${appName}/public/images/${appName}-logo.png`,
@@ -450,7 +511,11 @@ function detectIconUrl(
 // ──────────────────────────────────────────────
 // Main
 // ──────────────────────────────────────────────
-export async function extractApp(repoUrl: string, writeToFile: boolean = true) {
+export async function extractApp(
+  repoUrl: string,
+  writeToFile: boolean = true,
+  force: boolean = false,
+) {
   if (!repoUrl) {
     throw new Error("Repository URL is required");
   }
@@ -544,14 +609,32 @@ export async function extractApp(repoUrl: string, writeToFile: boolean = true) {
     const tags = repoData.topics
       .filter((t) => !["frappe", "erpnext", "python"].includes(t))
       .slice(0, 4);
-    const iconUrl = detectIconUrl(owner, repo, defaultBranch, appName, tmpDir);
+    const iconUrl = detectIconUrl(
+      owner,
+      repo,
+      defaultBranch,
+      appName,
+      tmpDir,
+      hooksContent,
+    );
 
     const outputPath = path.join(APPS_DIR, `${slug}.json`);
 
+    let existingScreenshots: string[] = [];
     if (writeToFile && fs.existsSync(outputPath)) {
-      console.warn(`⚠️  ${slug}.json already exists — NOT overwriting.`);
-      console.warn(`   Edit manually or delete ${outputPath} first.`);
-      return JSON.parse(fs.readFileSync(outputPath, "utf8"));
+      if (!force) {
+        console.warn(`⚠️  ${slug}.json already exists — NOT overwriting.`);
+        console.warn(
+          `   Re-run with --force, edit manually, or delete ${outputPath} first.`,
+        );
+        return JSON.parse(fs.readFileSync(outputPath, "utf8"));
+      }
+      try {
+        const existing = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+        if (Array.isArray(existing?.media?.screenshots)) {
+          existingScreenshots = existing.media.screenshots;
+        }
+      } catch {}
     }
 
     const today = new Date().toISOString().slice(0, 10);
@@ -580,7 +663,7 @@ export async function extractApp(repoUrl: string, writeToFile: boolean = true) {
       },
       media: {
         icon: iconUrl || "",
-        screenshots: [],
+        screenshots: existingScreenshots,
       },
       meta: {
         source: "extracted",
@@ -621,15 +704,57 @@ export async function extractApp(repoUrl: string, writeToFile: boolean = true) {
 
 import { fileURLToPath } from "url";
 
+export async function extractAllApps(force: boolean = false) {
+  const files = fs
+    .readdirSync(APPS_DIR)
+    .filter((file) => file.endsWith(".json") && !file.startsWith("_"))
+    .sort();
+
+  let succeeded = 0;
+  let failed = 0;
+
+  for (const file of files) {
+    const filePath = path.join(APPS_DIR, file);
+    const data = JSON.parse(fs.readFileSync(filePath, "utf8")) as {
+      repository?: string;
+    };
+    if (!data.repository) {
+      console.warn(`⚠️  Skipping ${file}: missing repository URL`);
+      failed++;
+      continue;
+    }
+
+    try {
+      await extractApp(data.repository, true, force);
+      succeeded++;
+    } catch (err: any) {
+      console.error(`❌ Failed to extract ${file}: ${err.message}`);
+      failed++;
+    }
+  }
+
+  console.log(`\nDone: ${succeeded} succeeded, ${failed} failed.`);
+  if (failed > 0) {
+    process.exitCode = 1;
+  }
+}
+
 export async function main() {
-  const repoUrl = process.argv[2];
+  const args = process.argv.slice(2);
+  const force = args.includes("--force") || args.includes("-f");
+  const all = args.includes("--all");
+  if (all) {
+    await extractAllApps(force);
+    return;
+  }
+  const repoUrl = args.find((arg) => !arg.startsWith("-"));
   if (!repoUrl) {
     console.error(
-      "Usage: npm run brewery:extract https://github.com/owner/repo",
+      "Usage: npm run brewery:extract [--force] <https://github.com/owner/repo | --all>",
     );
     process.exit(1);
   }
-  await extractApp(repoUrl, true);
+  await extractApp(repoUrl, true, force);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

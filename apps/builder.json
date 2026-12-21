@@ -4,28 +4,29 @@
   "title": "Frappe Builder",
   "description": "Craft beautiful websites effortlessly with an intuitive visual builder and publish them instantly",
   "repository": "https://github.com/frappe/builder",
-  "license": "AGPL-3.0",
-  "min_frappe_version": "15.0.0",
+  "license": "MIT",
   "frappe_versions": [
     "15",
     "16",
     "develop"
   ],
+  "min_frappe_version": "15.0.0",
   "install_branches": {
-    "15": "develop",
-    "16": "develop",
+    "15": "master",
+    "16": "master",
     "develop": "develop"
   },
   "required_apps": [
     "frappe"
   ],
   "categories": [
-    "Developer Tools",
-    "Website & Themes"
+    "Utilities"
   ],
   "tags": [
-    "low-code",
-    "website-builder"
+    "ai-website-builder",
+    "cms",
+    "deployment",
+    "erpnext-website"
   ],
   "install_commands": [
     "bench get-app builder",
@@ -46,6 +47,6 @@
     "source": "extracted",
     "verified": false,
     "status": "active",
-    "added_at": "2026-06-14"
+    "added_at": "2026-12-21"
   }
 }

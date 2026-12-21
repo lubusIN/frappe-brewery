@@ -159,9 +159,9 @@ export function getFrappeVersionFromBranchName(
 function branchPreference(branch: string, defaultBranch: string): number {
   const release = branch.match(/^(?:version-|v)(\d+)$/i);
   if (release) return 30 + Math.min(Number(release[1]), 19);
+  if (branch === "develop") return 0;
   if (branch === defaultBranch) return 25;
   if (branch === "main" || branch === "master") return 20;
-  if (branch === "develop") return 0;
   return 10;
 }
 

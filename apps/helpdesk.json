@@ -1,45 +1,43 @@
 {
   "slug": "helpdesk",
   "name": "helpdesk",
-  "title": "Frappe Helpdesk",
-  "description": "Modern, open source customer support and ticketing system built on Frappe, with SLA management, canned responses, and an agent portal.",
+  "title": "Helpdesk",
+  "description": "Modern, Streamlined, Free and Open Source Customer Service Software",
   "repository": "https://github.com/frappe/helpdesk",
   "license": "AGPL-3.0",
-  "min_frappe_version": "14.0.0",
   "frappe_versions": [
     "14",
     "15",
     "16",
     "develop"
   ],
+  "min_frappe_version": "14.0.0",
   "install_branches": {
     "14": "version-14",
-    "15": "main",
-    "16": "develop",
+    "15": "version-15",
+    "16": "version-16",
     "develop": "develop"
   },
   "required_apps": [
-    "frappe"
+    "frappe",
+    "telephony"
   ],
   "categories": [
-    "Utilities",
     "CRM & Support"
   ],
   "tags": [
+    "customer-support",
+    "foss",
     "helpdesk",
-    "support",
-    "tickets",
-    "sla"
+    "helpscout"
   ],
   "install_commands": [
-    "bench get-app https://github.com/frappe/helpdesk",
+    "bench get-app helpdesk",
     "bench --site [site-name] install-app helpdesk",
     "bench --site [site-name] migrate",
     "bench restart"
   ],
   "links": {
-    "docs": "https://docs.frappe.io/helpdesk",
-    "demo": "https://helpdesk.frappe.io",
     "website": "https://frappe.io/helpdesk"
   },
   "media": {
@@ -49,9 +47,9 @@
     ]
   },
   "meta": {
-    "source": "manual",
-    "verified": true,
+    "source": "extracted",
+    "verified": false,
     "status": "active",
-    "added_at": "2026-06-09"
+    "added_at": "2026-12-21"
   }
 }

@@ -88,6 +88,18 @@ test("prefers the newest compatible app release branch", () => {
   assert.deepEqual(selected, { "15": "version-3" });
 });
 
+test("prefers main over develop for stable versions even when develop is default", () => {
+  const selected = selectInstallBranches([
+    { branch: "develop", versions: ["15", "16"], source: "dependency", score: 80 },
+    { branch: "main", versions: ["15", "16"], source: "dependency", score: 80 },
+  ], supported, "develop");
+
+  assert.deepEqual(selected, {
+    "15": "main",
+    "16": "main",
+  });
+});
+
 test("maps Frappe develop to the app develop branch when available", () => {
   assert.deepEqual(
     addDevelopInstallBranch({ "16": "version-16" }, ["main", "develop"], "main"),

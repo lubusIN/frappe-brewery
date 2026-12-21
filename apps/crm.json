@@ -5,15 +5,15 @@
   "description": "Fully featured, open source CRM",
   "repository": "https://github.com/frappe/crm",
   "license": "AGPL-3.0",
-  "min_frappe_version": "15.0.0",
   "frappe_versions": [
     "15",
     "16",
     "develop"
   ],
+  "min_frappe_version": "15.0.0",
   "install_branches": {
-    "15": "develop",
-    "16": "develop",
+    "15": "version-15",
+    "16": "version-16",
     "develop": "develop"
   },
   "required_apps": [
@@ -21,13 +21,13 @@
   ],
   "categories": [
     "CRM & Support",
-    "Business & Operations"
+    "Marketing"
   ],
   "tags": [
+    "agent-first",
+    "agentic-crm",
     "crm",
-    "crm-connections",
-    "crm-platform",
-    "crm-software"
+    "crm-connections"
   ],
   "install_commands": [
     "bench get-app crm",
@@ -48,6 +48,6 @@
     "source": "extracted",
     "verified": false,
     "status": "active",
-    "added_at": "2026-06-14"
+    "added_at": "2026-12-21"
   }
 }
