@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:23:52.064Z",
+  "generated_at": "2026-12-23T20:01:33.653Z",
   "categories": [
     {
       "name": "Accounting & Finance",
@@ -614,7 +614,7 @@
           "releases": "apps/wiki.json",
           "license": "MIT",
           "screenshots": [
-            "https://frappe.io/files/W1%20(1).webp"
+            "https://github.com/frappe/wiki/raw/develop/docs/images/introduction/overview-dark.webp"
           ],
           "meta": {
             "source": "extracted",
