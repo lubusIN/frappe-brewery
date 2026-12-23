@@ -203,7 +203,7 @@
     "releases": "apps/wiki.json",
     "license": "MIT",
     "screenshots": [
-      "https://frappe.io/files/W1%20(1).webp"
+      "https://github.com/frappe/wiki/raw/develop/docs/images/introduction/overview-dark.webp"
     ],
     "meta": {
       "source": "extracted",
