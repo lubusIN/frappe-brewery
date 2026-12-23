@@ -95,3 +95,21 @@ export interface GitHubFallbackMeta {
   topics?: string[];
   defaultBranch?: string | null;
 }
+
+export type ReleaseChannel = "stable" | "beta" | "nightly";
+
+export interface AppRelease {
+  version: string;
+  branch: string;
+  commit: string;
+  frappe_core: string;
+  dependencies?: Record<string, string>;
+  channel: ReleaseChannel;
+}
+
+export interface DerivedCompatibility {
+  frappeVersions: string[];
+  minFrappeVersion: string;
+  installBranches: Record<string, string>;
+  requiredApps: string[];
+}

@@ -55,8 +55,20 @@ export {
   selectInstallBranches,
 } from "./compat.js";
 
+export {
+  deriveCompatibilityFromReleases,
+  extractReleaseFromDirectory,
+  extractReleaseFromRemote,
+  extractReleasesFromGit,
+  getReleaseBranches,
+  matchBranchForTag,
+  selectLatestTagsByMajor,
+} from "./releases.js";
+
 export type {
+  AppRelease,
   BranchCompatibility,
+  DerivedCompatibility,
   ExtractDirectoryOptions,
   ExtractedAppInfo,
   ExtractGitOptions,
@@ -66,5 +78,6 @@ export type {
   GitRunner,
   IconMode,
   ParsedHooks,
+  ReleaseChannel,
   RepoRef,
 } from "./types.js";
