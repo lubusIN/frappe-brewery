@@ -1,31 +1,35 @@
 /**
  * scripts/extract.ts
  *
- * Auto-extraction helper: given a GitHub repo URL, fetches metadata from the
- * GitHub API and writes a draft app JSON to apps/<slug>.json.
+ * Auto-extraction helper: given a GitHub repo URL, extracts metadata via
+ * @lubusin/frappe-extract (git-first, GitHub API only as fallback/enrichment)
+ * and writes a draft app JSON to apps/<slug>.json.
  *
  * Usage:
- *   npm run extract https://github.com/frappe/frappe_crm
- *
- * Requires:
- *   GITHUB_TOKEN env var (optional, but strongly recommended to avoid rate limits)
+ *   npm run brewery:extract [--force] [--embed-icon] <https://github.com/owner/repo | --all>
  */
 
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "url";
 import {
   addDevelopInstallBranch,
   type BranchCompatibility,
+  extractAppLogoFromHooks,
   extractCiFrappeVersions,
   extractDependencyFrappeVersions,
+  extractFromGit,
   getFrappeVersionFromBranchName,
+  normalizeLicense,
+  parseRepoUrl,
+  resolveAssetPath,
   selectInstallBranches,
-} from "./frappe-compat.js";
+  toSlug,
+} from "../packages/extract/src/index.js";
 import { getAllowedFrappeVersions, getAllowedLicenses } from "./schema.js";
-import { getRemoteBranches } from "./git.js";
 import { githubFetch } from "./github.js";
+
+export { extractAppLogoFromHooks, parseRepoUrl, resolveAssetPath, toSlug };
 
 const ROOT = process.cwd();
 const APPS_DIR = path.join(ROOT, "apps");
@@ -57,91 +61,15 @@ interface GitHubTree {
   }>;
 }
 
+export interface ExtractAppOptions {
+  writeToFile?: boolean;
+  force?: boolean;
+  embedIcon?: boolean;
+}
+
 // ──────────────────────────────────────────────
 // Helpers
 // ──────────────────────────────────────────────
-export function parseRepoUrl(url: string): { owner: string; repo: string } {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    throw new Error(`Invalid GitHub URL: ${url}`);
-  }
-
-  const parts = parsed.pathname.split("/").filter(Boolean);
-  let repo = parts[1] ?? "";
-  if (repo.endsWith(".git")) repo = repo.slice(0, -4);
-
-  const owner = parts[0] ?? "";
-  const validOwner = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(owner);
-  const validRepo = /^[a-z\d._-]+$/i.test(repo);
-  if (
-    !["http:", "https:"].includes(parsed.protocol) ||
-    parsed.hostname.toLowerCase() !== "github.com" ||
-    parsed.username ||
-    parsed.password ||
-    parsed.search ||
-    parsed.hash ||
-    parts.length !== 2 ||
-    !validOwner ||
-    !validRepo
-  ) {
-    throw new Error(`Invalid GitHub URL: ${url}`);
-  }
-
-  return { owner, repo };
-}
-
-export function toSlug(str: string): string {
-  return str
-    .toLowerCase()
-    .replace(/_/g, "-")
-    .replace(/[^a-z0-9-]/g, "");
-}
-
-function getLocalFileContent(
-  tmpDir: string,
-  filePaths: string[],
-): string | null {
-  for (const p of filePaths) {
-    const fullPath = path.join(tmpDir, p);
-    if (fs.existsSync(fullPath)) {
-      return fs.readFileSync(fullPath, "utf8");
-    }
-  }
-  return null;
-}
-
-// ──────────────────────────────────────────────
-// Extract app metadata from pyproject.toml / hooks.py / setup.py
-// ──────────────────────────────────────────────
-function extractAppTitle(content: string): string | null {
-  // hooks.py: app_title = "My App"
-  const hookMatch = content.match(/app_title\s*=\s*["'](.+?)["']/);
-  if (hookMatch) return hookMatch[1];
-  // pyproject.toml: name = "my_app"  (fallback)
-  return null;
-}
-
-function extractRequiredApps(hooksContent: string): string[] {
-  const deps: string[] = ["frappe"];
-  const match = hooksContent.match(/required_apps\s*=\s*\[([^\]]+)\]/);
-  if (match) {
-    const items = match[1]
-      .split(",")
-      .map((s) => s.trim().replace(/["']/g, ""))
-      .filter(Boolean);
-    for (const item of items) {
-      let appName = item.split("/").pop();
-      if (appName) {
-        if (appName.endsWith(".git")) appName = appName.slice(0, -4);
-        if (!deps.includes(appName)) deps.push(appName);
-      }
-    }
-  }
-  return deps;
-}
-
 function detectFrappeVersions(topics: string[]): string[] {
   const versions: string[] = [];
 
@@ -158,11 +86,8 @@ function detectFrappeVersions(topics: string[]): string[] {
   return versions;
 }
 
-function detectLicense(spdxId: string | undefined): string {
-  if (!spdxId || spdxId === "NOASSERTION") return "other";
-  // Normalize GPL-3.0-only → GPL-3.0 etc.
-  const normalized = spdxId.replace("-only", "").replace("-or-later", "");
-  return getAllowedLicenses().includes(normalized) ? normalized : "other";
+function detectLicense(raw: string | null | undefined): string {
+  return normalizeLicense(raw, getAllowedLicenses()) ?? "other";
 }
 
 export async function fetchRawFile(
@@ -397,117 +322,6 @@ function topicsToCategories(topics: string[]): string[] {
   return found.size > 0 ? Array.from(found) : ["Utilities"];
 }
 
-export function resolveAssetPath(assetUrl: string): string | null {
-  const trimmed = assetUrl.trim();
-  const match = trimmed.match(/^\/?assets\/([^/]+)\/(.+)$/);
-  if (!match) return null;
-  const [, assetApp, rest] = match;
-  return `${assetApp}/public/${rest}`;
-}
-
-export function extractAppLogoFromHooks(
-  hooksContent: string,
-  appName: string,
-): string | null {
-  if (!hooksContent) return null;
-
-  // 1. Check app_icon_url = "/assets/<app>/..."
-  const appIconMatch = hooksContent.match(
-    /^\s*app_icon_url\s*=\s*["']([^"']+)["']/m,
-  );
-  if (appIconMatch?.[1]) {
-    return appIconMatch[1].trim();
-  }
-
-  // 2. Check add_to_apps_screen = [ { "name": "...", "logo": "..." }, ... ]
-  const appsScreenMatch = hooksContent.match(
-    /^\s*add_to_apps_screen\s*=\s*\[([\s\S]*?)\]/m,
-  );
-  if (appsScreenMatch?.[1]) {
-    const block = appsScreenMatch[1];
-    const entries = [...block.matchAll(/\{([\s\S]*?)\}/g)].map((m) => m[1]);
-    let firstLogo: string | null = null;
-
-    for (const entry of entries) {
-      const logoMatch = entry.match(/["']logo["']\s*:\s*["']([^"']+)["']/);
-      if (!logoMatch?.[1]) continue;
-      const logo = logoMatch[1].trim();
-      if (!firstLogo) firstLogo = logo;
-
-      const nameMatch = entry.match(/["']name["']\s*:\s*["']([^"']+)["']/);
-      if (nameMatch?.[1]?.trim() === appName) {
-        return logo;
-      }
-    }
-
-    if (firstLogo) return firstLogo;
-  }
-
-  return null;
-}
-
-function detectIconUrl(
-  owner: string,
-  repo: string,
-  defaultBranch: string,
-  appName: string,
-  tmpDir: string,
-  hooksContent: string = "",
-): string | null {
-  const hookLogo = extractAppLogoFromHooks(hooksContent, appName);
-  if (hookLogo) {
-    if (/^https?:\/\//i.test(hookLogo)) {
-      return hookLogo;
-    }
-    const resolvedPath = resolveAssetPath(hookLogo);
-    if (resolvedPath && fs.existsSync(path.join(tmpDir, resolvedPath))) {
-      return `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/${defaultBranch}/${resolvedPath}`;
-    }
-  }
-
-  const candidates = [
-    `${appName}/public/images/${appName}-logo.svg`,
-    `${appName}/public/images/${appName}-logo.png`,
-    `${appName}/public/images/${appName}_logo.svg`,
-    `${appName}/public/images/${appName}_logo.png`,
-    `${appName}/public/images/${appName}-icon.svg`,
-    `${appName}/public/images/${appName}-icon.png`,
-    `${appName}/public/images/${appName}_icon.svg`,
-    `${appName}/public/images/${appName}_icon.png`,
-    `${appName}/public/images/frappe-${appName}-logo.svg`,
-    `${appName}/public/images/frappe-${appName}-logo.png`,
-    `${appName}/public/images/logo.svg`,
-    `${appName}/public/images/logo.png`,
-    `${appName}/frontend/public/logo.svg`,
-    `${appName}/frontend/public/logo.png`,
-    `${appName}/frontend/public/${appName}_logo.svg`,
-    `${appName}/frontend/public/${appName}_logo.png`,
-    `${appName}/frontend/public/favicon.svg`,
-    `${appName}/frontend/public/favicon.png`,
-    `frontend/src/assets/${appName}-icon.svg`,
-    `frontend/src/assets/${appName}-logo.svg`,
-    `frontend/public/${appName}_logo.svg`,
-    `frontend/public/${appName}_logo.png`,
-    `frontend/public/${appName}-logo.svg`,
-    `frontend/public/${appName}-logo.png`,
-    `frontend/public/logo.svg`,
-    `frontend/public/logo.png`,
-    `frontend/public/favicon.png`,
-    `frontend/public/favicon.svg`,
-    `desk/public/favicon.svg`,
-    `desk/public/logo.svg`,
-    `public/favicon.svg`,
-    `public/logo.svg`,
-  ];
-
-  for (const item of candidates) {
-    if (fs.existsSync(path.join(tmpDir, item))) {
-      return `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/${defaultBranch}/${item}`;
-    }
-  }
-  return null;
-}
-
 // ──────────────────────────────────────────────
 // Main
 // ──────────────────────────────────────────────
@@ -515,6 +329,7 @@ export async function extractApp(
   repoUrl: string,
   writeToFile: boolean = true,
   force: boolean = false,
+  options: Pick<ExtractAppOptions, "embedIcon"> = {},
 ) {
   if (!repoUrl) {
     throw new Error("Repository URL is required");
@@ -523,188 +338,151 @@ export async function extractApp(
   console.log(`\n🔍 Extracting metadata from ${repoUrl}…\n`);
 
   const { owner, repo } = parseRepoUrl(repoUrl);
+  const iconMode = options.embedIcon ? "embed" : "raw-url";
 
-  // Fetch repo info
-  const repoData = (await githubFetch(
-    `/repos/${owner}/${repo}`,
-  )) as GitHubRepo | null;
-  if (!repoData) {
-    throw new Error(`Repository not found: ${repoUrl}`);
-  }
+  // 1. Git-first extraction (no API rate limits)
+  console.log(`📥 Cloning repository via git...`);
+  const gitInfo = await extractFromGit(repoUrl, { iconMode });
 
-  const defaultBranch = repoData.default_branch;
+  const branchNames = gitInfo.branches ?? [];
+  const defaultBranch = gitInfo.branch;
 
-  // Clone repository locally to temp dir
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "frappe-brewery-"));
-  console.log(`📥 Cloning repository to temp directory...`);
+  // 2. GitHub API only as fallback/enrichment (gracefully degrades if rate-limited)
+  let repoData: GitHubRepo | null = null;
   try {
-    execFileSync(
-      "git",
-      [
-        "clone",
-        "--depth",
-        "1",
-        `https://github.com/${owner}/${repo}.git`,
-        tmpDir,
-      ],
-      {
-        stdio: "ignore",
-      },
+    repoData = (await githubFetch(`/repos/${owner}/${repo}`)) as GitHubRepo | null;
+  } catch (err: any) {
+    console.warn(
+      `⚠️  GitHub API unavailable (falling back to git-only metadata): ${err.message}`,
     );
-  } catch (err) {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-    throw new Error(`Failed to clone repository`);
   }
 
-  try {
-    // Fetch latest release
-    const releases = (await githubFetch(
-      `/repos/${owner}/${repo}/releases?per_page=1`,
-    )) as GitHubRelease[] | null;
-    const latestRelease = releases?.[0] ?? null;
-
-    // Fetch branches using git ls-remote
-    let branchNames: string[] = [];
+  let latestRelease: GitHubRelease | null = null;
+  if (repoData) {
     try {
-      branchNames = Array.from(
-        getRemoteBranches(`https://github.com/${owner}/${repo}.git`),
-      );
-    } catch {}
-
-    const appName = repo.replace(/-/g, "_");
-
-    // Extract files locally
-    const hooksContent =
-      getLocalFileContent(tmpDir, [`${appName}/hooks.py`, "hooks.py"]) ?? "";
-
-    // Derive fields
-    const slug = toSlug(appName);
-    const title =
-      extractAppTitle(hooksContent) ??
-      repoData.name
-        .replace(/_/g, " ")
-        .replace(/-/g, " ")
-        .replace(/\b\w/g, (l) => l.toUpperCase());
-    const description =
-      repoData.description ?? `A Frappe app from ${owner}/${repo}`;
-    const license = detectLicense(repoData.license?.spdx_id);
-    let frappeVersions = detectFrappeVersions(repoData.topics);
-    const {
-      installBranches,
-      validFrappeVersions,
-      warnings: compatibilityWarnings,
-    } = await detectInstallBranchesAsync(
-      owner,
-      repo,
-      frappeVersions,
-      branchNames,
-      defaultBranch,
-    );
-    frappeVersions = validFrappeVersions;
-    const minFrappeVersion = detectMinFrappeVersion(frappeVersions);
-    const requiredApps = hooksContent
-      ? extractRequiredApps(hooksContent)
-      : ["frappe"];
-    const categories = topicsToCategories(repoData.topics).slice(0, 4);
-    const tags = repoData.topics
-      .filter((t) => !["frappe", "erpnext", "python"].includes(t))
-      .slice(0, 4);
-    const iconUrl = detectIconUrl(
-      owner,
-      repo,
-      defaultBranch,
-      appName,
-      tmpDir,
-      hooksContent,
-    );
-
-    const outputPath = path.join(APPS_DIR, `${slug}.json`);
-
-    let existingScreenshots: string[] = [];
-    if (writeToFile && fs.existsSync(outputPath)) {
-      if (!force) {
-        console.warn(`⚠️  ${slug}.json already exists — NOT overwriting.`);
-        console.warn(
-          `   Re-run with --force, edit manually, or delete ${outputPath} first.`,
-        );
-        return JSON.parse(fs.readFileSync(outputPath, "utf8"));
-      }
-      try {
-        const existing = JSON.parse(fs.readFileSync(outputPath, "utf8"));
-        if (Array.isArray(existing?.media?.screenshots)) {
-          existingScreenshots = existing.media.screenshots;
-        }
-      } catch {}
+      const releases = (await githubFetch(
+        `/repos/${owner}/${repo}/releases?per_page=1`,
+      )) as GitHubRelease[] | null;
+      latestRelease = releases?.[0] ?? null;
+    } catch {
+      // Optional enrichment
     }
-
-    const today = new Date().toISOString().slice(0, 10);
-
-    const app = {
-      slug,
-      name: appName,
-      title,
-      description: description.slice(0, 500),
-      repository: `https://github.com/${owner}/${repo}`,
-      license,
-      frappe_versions: frappeVersions,
-      min_frappe_version: minFrappeVersion,
-      install_branches: installBranches,
-      required_apps: requiredApps,
-      categories,
-      tags,
-      install_commands: [
-        `bench get-app ${owner === "frappe" ? repo : repoUrl}`,
-        `bench --site [site-name] install-app ${appName}`,
-        `bench --site [site-name] migrate`,
-        `bench restart`,
-      ],
-      links: {
-        ...(repoData.homepage ? { website: repoData.homepage } : {}),
-      },
-      media: {
-        icon: iconUrl || "",
-        screenshots: existingScreenshots,
-      },
-      meta: {
-        source: "extracted",
-        verified: false,
-        status: "active",
-        added_at: today,
-      },
-    };
-
-    if (writeToFile) {
-      fs.writeFileSync(outputPath, `${JSON.stringify(app, null, 2)}\n`);
-
-      console.log(`✅ Written: apps/${slug}.json`);
-      console.log(`\n📝 Please review and fill in:`);
-      console.log(`   • description (currently auto-extracted)`);
-      console.log(`   • frappe_versions (if topics didn't include them)`);
-      console.log(`   • categories (may need adjustment)`);
-      console.log(`   • media.icon and media.screenshots`);
-      console.log(`   • links.docs`);
-      for (const warning of compatibilityWarnings) {
-        console.warn(`   ⚠ ${warning}`);
-      }
-      console.log(`\nThen run: npm run brewery:validate`);
-
-      if (latestRelease) {
-        console.log(
-          `\n📦 Latest release: ${latestRelease.tag_name} (${latestRelease.published_at.slice(0, 10)})`,
-        );
-      }
-    }
-
-    return app;
-  } finally {
-    // Clean up temporary directory
-    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+
+  const appName = gitInfo.name;
+  const slug = gitInfo.slug;
+  const title = gitInfo.title;
+  const description =
+    gitInfo.description ||
+    repoData?.description ||
+    `A Frappe app from ${owner}/${repo}`;
+  const license = detectLicense(gitInfo.license ?? repoData?.license?.spdx_id);
+
+  const topics = repoData?.topics ?? [];
+  let frappeVersions = detectFrappeVersions(topics);
+  const {
+    installBranches,
+    validFrappeVersions,
+    warnings: compatibilityWarnings,
+  } = await detectInstallBranchesAsync(
+    owner,
+    repo,
+    frappeVersions,
+    branchNames,
+    defaultBranch,
+  );
+  frappeVersions = validFrappeVersions;
+  const minFrappeVersion = detectMinFrappeVersion(frappeVersions);
+  const requiredApps = gitInfo.requiredApps;
+  const categories = topicsToCategories(topics).slice(0, 4);
+  const tags = topics
+    .filter((t) => !["frappe", "erpnext", "python"].includes(t))
+    .slice(0, 4);
+
+  const outputPath = path.join(APPS_DIR, `${slug}.json`);
+
+  let existingScreenshots: string[] = [];
+  if (writeToFile && fs.existsSync(outputPath)) {
+    if (!force) {
+      console.warn(`⚠️  ${slug}.json already exists — NOT overwriting.`);
+      console.warn(
+        `   Re-run with --force, edit manually, or delete ${outputPath} first.`,
+      );
+      return JSON.parse(fs.readFileSync(outputPath, "utf8"));
+    }
+    try {
+      const existing = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+      if (Array.isArray(existing?.media?.screenshots)) {
+        existingScreenshots = existing.media.screenshots;
+      }
+    } catch {}
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  const app = {
+    slug,
+    name: appName,
+    title,
+    description: description.slice(0, 500),
+    repository: `https://github.com/${owner}/${repo}`,
+    license,
+    frappe_versions: frappeVersions,
+    min_frappe_version: minFrappeVersion,
+    install_branches: installBranches,
+    required_apps: requiredApps,
+    categories,
+    tags,
+    install_commands: [
+      `bench get-app ${owner === "frappe" ? repo : repoUrl}`,
+      `bench --site [site-name] install-app ${appName}`,
+      `bench --site [site-name] migrate`,
+      `bench restart`,
+    ],
+    links: {
+      ...(repoData?.homepage ? { website: repoData.homepage } : {}),
+    },
+    media: {
+      icon: gitInfo.icon || "",
+      screenshots: existingScreenshots,
+    },
+    meta: {
+      source: "extracted",
+      verified: false,
+      status: "active",
+      added_at: today,
+    },
+  };
+
+  if (writeToFile) {
+    fs.writeFileSync(outputPath, `${JSON.stringify(app, null, 2)}\n`);
+
+    console.log(`✅ Written: apps/${slug}.json`);
+    console.log(`\n📝 Please review and fill in:`);
+    console.log(`   • description (currently auto-extracted)`);
+    console.log(`   • frappe_versions (if topics didn't include them)`);
+    console.log(`   • categories (may need adjustment)`);
+    console.log(`   • media.icon and media.screenshots`);
+    console.log(`   • links.docs`);
+    for (const warning of compatibilityWarnings) {
+      console.warn(`   ⚠ ${warning}`);
+    }
+    console.log(`\nThen run: npm run brewery:validate`);
+
+    if (latestRelease) {
+      console.log(
+        `\n📦 Latest release: ${latestRelease.tag_name} (${latestRelease.published_at.slice(0, 10)})`,
+      );
+    }
+  }
+
+  return app;
 }
 
-import { fileURLToPath } from "url";
-
-export async function extractAllApps(force: boolean = false) {
+export async function extractAllApps(
+  force: boolean = false,
+  options: Pick<ExtractAppOptions, "embedIcon"> = {},
+) {
   const files = fs
     .readdirSync(APPS_DIR)
     .filter((file) => file.endsWith(".json") && !file.startsWith("_"))
@@ -725,7 +503,7 @@ export async function extractAllApps(force: boolean = false) {
     }
 
     try {
-      await extractApp(data.repository, true, force);
+      await extractApp(data.repository, true, force, options);
       succeeded++;
     } catch (err: any) {
       console.error(`❌ Failed to extract ${file}: ${err.message}`);
@@ -743,18 +521,20 @@ export async function main() {
   const args = process.argv.slice(2);
   const force = args.includes("--force") || args.includes("-f");
   const all = args.includes("--all");
+  const embedIcon =
+    args.includes("--embed-icon") || args.includes("--embed-icons");
   if (all) {
-    await extractAllApps(force);
+    await extractAllApps(force, { embedIcon });
     return;
   }
   const repoUrl = args.find((arg) => !arg.startsWith("-"));
   if (!repoUrl) {
     console.error(
-      "Usage: npm run brewery:extract [--force] <https://github.com/owner/repo | --all>",
+      "Usage: npm run brewery:extract [--force] [--embed-icon] <https://github.com/owner/repo | --all>",
     );
     process.exit(1);
   }
-  await extractApp(repoUrl, true, force);
+  await extractApp(repoUrl, true, force, { embedIcon });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

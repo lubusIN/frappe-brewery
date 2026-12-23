@@ -13,6 +13,7 @@
     "brewery:build": "tsx scripts/generate-index.ts",
     "brewery:extract": "tsx scripts/extract.ts",
     "brewery:reextract-all": "tsx scripts/extract.ts --all --force",
+    "extract:build": "tsc -p packages/extract/tsconfig.json",
     "brewery:format": "tsx scripts/format-apps.ts",
     "brewery:validate": "tsx scripts/validate.ts",
     "brewery:sync": "tsx scripts/sync-issue-categories.ts"
