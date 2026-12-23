@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:35:40.690Z",
+  "generated_at": "2026-12-23T13:53:04.955Z",
   "categories": [
     {
       "name": "Accounting & Finance",
@@ -9,9 +9,9 @@
           "slug": "erpnext",
           "name": "erpnext",
           "title": "ERPNext",
-          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
+          "description": "\"",
           "repository": "https://github.com/frappe/erpnext",
-          "license": "GPL-3.0",
+          "license": "other",
           "min_frappe_version": "14.0.0",
           "frappe_versions": [
             "14",
@@ -59,7 +59,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]
@@ -72,9 +72,9 @@
           "slug": "insights",
           "name": "insights",
           "title": "Insights",
-          "description": "Open Source Business Intelligence Tool",
+          "description": "Powerful Reporting Tool for Frappe Apps",
           "repository": "https://github.com/frappe/insights",
-          "license": "AGPL-3.0",
+          "license": "other",
           "min_frappe_version": "15.0.0",
           "frappe_versions": [
             "15",
@@ -118,7 +118,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]
@@ -131,9 +131,9 @@
           "slug": "erpnext",
           "name": "erpnext",
           "title": "ERPNext",
-          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
+          "description": "\"",
           "repository": "https://github.com/frappe/erpnext",
-          "license": "GPL-3.0",
+          "license": "other",
           "min_frappe_version": "14.0.0",
           "frappe_versions": [
             "14",
@@ -181,16 +181,16 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         },
         {
           "slug": "hrms",
           "name": "hrms",
           "title": "Frappe HR",
-          "description": "Open Source HR and Payroll Software",
+          "description": "Modern HR and Payroll Software",
           "repository": "https://github.com/frappe/hrms",
-          "license": "GPL-3.0",
+          "license": "other",
           "min_frappe_version": "14.0.0",
           "frappe_versions": [
             "14",
@@ -237,16 +237,16 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         },
         {
           "slug": "insights",
           "name": "insights",
           "title": "Insights",
-          "description": "Open Source Business Intelligence Tool",
+          "description": "Powerful Reporting Tool for Frappe Apps",
           "repository": "https://github.com/frappe/insights",
-          "license": "AGPL-3.0",
+          "license": "other",
           "min_frappe_version": "15.0.0",
           "frappe_versions": [
             "15",
@@ -290,14 +290,14 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         },
         {
           "slug": "studio",
           "name": "studio",
           "title": "Studio",
-          "description": "Visual App Builder for the Frappe Framework",
+          "description": "Low-code app builder for Frappe Framework",
           "repository": "https://github.com/frappe/studio",
           "license": "MIT",
           "min_frappe_version": "15.0.0",
@@ -340,7 +340,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]
@@ -353,9 +353,9 @@
           "slug": "erpnext",
           "name": "erpnext",
           "title": "ERPNext",
-          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
+          "description": "\"",
           "repository": "https://github.com/frappe/erpnext",
-          "license": "GPL-3.0",
+          "license": "other",
           "min_frappe_version": "14.0.0",
           "frappe_versions": [
             "14",
@@ -403,16 +403,16 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         },
         {
           "slug": "crm",
           "name": "crm",
           "title": "Frappe CRM",
-          "description": "Fully featured, open source CRM",
+          "description": "Kick-ass Open Source CRM",
           "repository": "https://github.com/frappe/crm",
-          "license": "AGPL-3.0",
+          "license": "other",
           "min_frappe_version": "15.0.0",
           "frappe_versions": [
             "15",
@@ -456,16 +456,16 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         },
         {
           "slug": "helpdesk",
           "name": "helpdesk",
           "title": "Helpdesk",
-          "description": "Modern, Streamlined, Free and Open Source Customer Service Software",
+          "description": "Customer Service Software",
           "repository": "https://github.com/frappe/helpdesk",
-          "license": "AGPL-3.0",
+          "license": "other",
           "min_frappe_version": "14.0.0",
           "frappe_versions": [
             "14",
@@ -511,7 +511,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]
@@ -524,9 +524,9 @@
           "slug": "hrms",
           "name": "hrms",
           "title": "Frappe HR",
-          "description": "Open Source HR and Payroll Software",
+          "description": "Modern HR and Payroll Software",
           "repository": "https://github.com/frappe/hrms",
-          "license": "GPL-3.0",
+          "license": "other",
           "min_frappe_version": "14.0.0",
           "frappe_versions": [
             "14",
@@ -573,7 +573,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]
@@ -586,9 +586,9 @@
           "slug": "erpnext",
           "name": "erpnext",
           "title": "ERPNext",
-          "description": "Free and Open Source Enterprise Resource Planning (ERP)",
+          "description": "\"",
           "repository": "https://github.com/frappe/erpnext",
-          "license": "GPL-3.0",
+          "license": "other",
           "min_frappe_version": "14.0.0",
           "frappe_versions": [
             "14",
@@ -636,7 +636,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]
@@ -649,9 +649,9 @@
           "slug": "crm",
           "name": "crm",
           "title": "Frappe CRM",
-          "description": "Fully featured, open source CRM",
+          "description": "Kick-ass Open Source CRM",
           "repository": "https://github.com/frappe/crm",
-          "license": "AGPL-3.0",
+          "license": "other",
           "min_frappe_version": "15.0.0",
           "frappe_versions": [
             "15",
@@ -695,7 +695,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]
@@ -708,7 +708,7 @@
           "slug": "builder",
           "name": "builder",
           "title": "Frappe Builder",
-          "description": "Craft beautiful websites effortlessly with an intuitive visual builder and publish them instantly",
+          "description": "An easier way to build web pages for your needs!",
           "repository": "https://github.com/frappe/builder",
           "license": "MIT",
           "min_frappe_version": "15.0.0",
@@ -753,14 +753,14 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         },
         {
           "slug": "wiki",
           "name": "wiki",
           "title": "Wiki",
-          "description": "Free and Open Source Wiki built on top of Frappe",
+          "description": "Simple Wiki App",
           "repository": "https://github.com/frappe/wiki",
           "license": "MIT",
           "min_frappe_version": "14.0.0",
@@ -807,7 +807,7 @@
             "source": "extracted",
             "verified": false,
             "status": "active",
-            "added_at": "2026-12-21"
+            "added_at": "2026-12-23"
           }
         }
       ]

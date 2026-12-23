@@ -2,15 +2,15 @@
   "slug": "crm",
   "name": "crm",
   "title": "Frappe CRM",
-  "description": "Fully featured, open source CRM",
+  "description": "Kick-ass Open Source CRM",
   "repository": "https://github.com/frappe/crm",
-  "license": "AGPL-3.0",
+  "license": "other",
+  "min_frappe_version": "15.0.0",
   "frappe_versions": [
     "15",
     "16",
     "develop"
   ],
-  "min_frappe_version": "15.0.0",
   "install_branches": {
     "15": "version-15",
     "16": "version-16",
@@ -48,6 +48,6 @@
     "source": "extracted",
     "verified": false,
     "status": "active",
-    "added_at": "2026-12-21"
+    "added_at": "2026-12-23"
   }
 }
