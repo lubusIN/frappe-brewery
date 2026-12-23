@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 import {
   addDevelopInstallBranch,
   extractCiFrappeVersions,
   extractDependencyFrappeVersions,
   getFrappeVersionFromBranchName,
+  getMinFrappeVersion,
+  inspectDirectoryCompatibility,
   parseFrappeDependencyVersions,
   selectInstallBranches,
-} from "./frappe-compat.js";
+} from "../src/index.js";
 
 const supported = ["14", "15", "16", "17"];
 
@@ -116,4 +121,35 @@ test("falls back to a stable branch for Frappe develop", () => {
     addDevelopInstallBranch({ "16": "version-16" }, [], "trunk"),
     { "16": "version-16", develop: "trunk" },
   );
+});
+
+test("computes minimum stable Frappe version", () => {
+  assert.equal(getMinFrappeVersion(["16", "14", "15", "develop"]), "14.0.0");
+  assert.equal(getMinFrappeVersion(["develop"]), "16.0.0");
+  assert.equal(getMinFrappeVersion([], "15.0.0"), "15.0.0");
+});
+
+test("inspects local directory compatibility from pyproject and CI", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "frappe-extract-compat-"));
+  try {
+    fs.writeFileSync(
+      path.join(dir, "pyproject.toml"),
+      '[tool.bench.frappe-dependencies]\nfrappe = ">=15.0.0,<17.0.0"\n',
+    );
+    assert.deepEqual(inspectDirectoryCompatibility(dir, "main", supported), [
+      { branch: "main", versions: ["15", "16"], source: "dependency", score: 80 },
+    ]);
+
+    fs.rmSync(path.join(dir, "pyproject.toml"));
+    fs.mkdirSync(path.join(dir, ".github", "workflows"), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, ".github", "workflows", "ci.yml"),
+      "matrix:\n  frappe_branch: [version-14, version-15]\n",
+    );
+    assert.deepEqual(inspectDirectoryCompatibility(dir, "main", supported), [
+      { branch: "main", versions: ["14", "15"], source: "ci", score: 60 },
+    ]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

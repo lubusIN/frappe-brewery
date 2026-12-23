@@ -15,24 +15,22 @@ import { fileURLToPath } from "url";
 import {
   addDevelopInstallBranch,
   type BranchCompatibility,
-  extractAppLogoFromHooks,
-  extractCiFrappeVersions,
-  extractDependencyFrappeVersions,
   extractFromGit,
-  getFrappeVersionFromBranchName,
+  getMinFrappeVersion,
+  inspectDirectoryCompatibility,
   normalizeLicense,
   parseRepoUrl,
-  resolveAssetPath,
   selectInstallBranches,
-  toSlug,
 } from "../packages/extract/src/index.js";
-import { getAllowedFrappeVersions, getAllowedLicenses } from "./schema.js";
+import { inspectBranchCompatibility } from "./compatibility.js";
+import { formatApp } from "./format-apps.js";
+import {
+  APPS_DIR,
+  getAllowedFrappeVersions,
+  getAllowedLicenses,
+  listAppFiles,
+} from "./schema.js";
 import { githubFetch } from "./github.js";
-
-export { extractAppLogoFromHooks, parseRepoUrl, resolveAssetPath, toSlug };
-
-const ROOT = process.cwd();
-const APPS_DIR = path.join(ROOT, "apps");
 
 // ──────────────────────────────────────────────
 // Types
@@ -51,14 +49,6 @@ interface GitHubRepo {
 interface GitHubRelease {
   tag_name: string;
   published_at: string;
-}
-
-interface GitHubTree {
-  tree: Array<{
-    path: string;
-    type: "blob" | "tree";
-    size?: number;
-  }>;
 }
 
 export interface ExtractAppOptions {
@@ -90,106 +80,13 @@ function detectLicense(raw: string | null | undefined): string {
   return normalizeLicense(raw, getAllowedLicenses()) ?? "other";
 }
 
-export async function fetchRawFile(
-  owner: string,
-  repo: string,
-  branch: string,
-  filePath: string,
-): Promise<string | null> {
-  try {
-    const res = await fetch(
-      `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`,
-    );
-    return res.ok ? res.text() : null;
-  } catch {
-    return null;
-  }
-}
-
-export async function inspectBranchCompatibility(
-  owner: string,
-  repo: string,
-  branch: string,
-  allowedVersions: string[],
-): Promise<BranchCompatibility[]> {
-  const evidence: BranchCompatibility[] = [];
-  const namedVersion = getFrappeVersionFromBranchName(branch, allowedVersions);
-  if (namedVersion) {
-    evidence.push({
-      branch,
-      versions: [namedVersion],
-      source: "branch-name",
-      score: 100,
-    });
-  }
-
-  const pyproject = await fetchRawFile(owner, repo, branch, "pyproject.toml");
-  const dependencyVersions = pyproject
-    ? extractDependencyFrappeVersions(pyproject, allowedVersions)
-    : [];
-  if (dependencyVersions.length > 0) {
-    evidence.push({
-      branch,
-      versions: dependencyVersions,
-      source: "dependency",
-      score: 80,
-    });
-  }
-
-  // CI is the best available signal for apps that do not declare Frappe as a
-  // package dependency. Inspect only .github text files to keep API use bounded.
-  if (dependencyVersions.length === 0 && !namedVersion) {
-    let tree: GitHubTree | null = null;
-    try {
-      tree = (await githubFetch(
-        `/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`,
-      )) as GitHubTree | null;
-    } catch (err: any) {
-      console.warn(
-        `⚠️  Failed to fetch git tree for ${owner}/${repo}@${branch}: ${err.message}`,
-      );
-    }
-
-    const ciPaths = (tree?.tree ?? [])
-      .filter(
-        (item) =>
-          item.type === "blob" &&
-          item.path.startsWith(".github/") &&
-          /\.(?:ya?ml|sh)$/i.test(item.path) &&
-          (item.size ?? 0) <= 200_000,
-      )
-      .slice(0, 30)
-      .map((item) => item.path);
-
-    const ciContents = await Promise.all(
-      ciPaths.map((filePath) => fetchRawFile(owner, repo, branch, filePath)),
-    );
-    const ciVersions = new Set<string>();
-    for (const content of ciContents) {
-      if (!content) continue;
-      for (const version of extractCiFrappeVersions(content, allowedVersions)) {
-        ciVersions.add(version);
-      }
-    }
-    if (ciVersions.size > 0) {
-      evidence.push({
-        branch,
-        versions: [...ciVersions],
-        source: "ci",
-        score: 60,
-      });
-    }
-  }
-
-  return evidence;
-}
-
 async function detectInstallBranchesAsync(
   owner: string,
   repo: string,
   topicVersions: string[],
   branchNames: string[],
   defaultBranch: string,
+  localDefaultEvidence?: BranchCompatibility[],
 ): Promise<{
   installBranches: Record<string, string>;
   validFrappeVersions: string[];
@@ -206,18 +103,25 @@ async function detectInstallBranchesAsync(
   );
   candidates.add(defaultBranch);
 
-  const evidence = (
-    await Promise.all(
-      [...candidates].map((branch) =>
-        inspectBranchCompatibility(
-          owner,
-          repo,
-          branch,
-          getAllowedFrappeVersions(),
+  const remoteCandidates = [...candidates].filter(
+    (branch) => !(branch === defaultBranch && localDefaultEvidence),
+  );
+
+  const evidence = [
+    ...(localDefaultEvidence ?? []),
+    ...(
+      await Promise.all(
+        remoteCandidates.map((branch) =>
+          inspectBranchCompatibility(
+            owner,
+            repo,
+            branch,
+            getAllowedFrappeVersions(),
+          ),
         ),
-      ),
-    )
-  ).flat();
+      )
+    ).flat(),
+  ];
   const warnings: string[] = [];
   let installBranches = selectInstallBranches(
     evidence,
@@ -267,15 +171,6 @@ async function detectInstallBranchesAsync(
     ),
     warnings,
   };
-}
-
-function detectMinFrappeVersion(frappeVersions: string[]): string {
-  const stableVersions = frappeVersions
-    .map((version) => Number(version))
-    .filter(Number.isInteger);
-  if (stableVersions.length === 0) return "16.0.0";
-  const minV = stableVersions.sort((a, b) => a - b)[0];
-  return `${minV}.0.0`;
 }
 
 function topicsToCategories(topics: string[]): string[] {
@@ -342,7 +237,17 @@ export async function extractApp(
 
   // 1. Git-first extraction (no API rate limits)
   console.log(`📥 Cloning repository via git...`);
-  const gitInfo = await extractFromGit(repoUrl, { iconMode });
+  let defaultBranchEvidence: BranchCompatibility[] = [];
+  const gitInfo = await extractFromGit(repoUrl, {
+    iconMode,
+    onCheckout: (dir, info) => {
+      defaultBranchEvidence = inspectDirectoryCompatibility(
+        dir,
+        info.branch,
+        getAllowedFrappeVersions(),
+      );
+    },
+  });
 
   const branchNames = gitInfo.branches ?? [];
   const defaultBranch = gitInfo.branch;
@@ -390,9 +295,10 @@ export async function extractApp(
     frappeVersions,
     branchNames,
     defaultBranch,
+    defaultBranchEvidence,
   );
   frappeVersions = validFrappeVersions;
-  const minFrappeVersion = detectMinFrappeVersion(frappeVersions);
+  const minFrappeVersion = getMinFrappeVersion(frappeVersions);
   const requiredApps = gitInfo.requiredApps;
   const categories = topicsToCategories(topics).slice(0, 4);
   const tags = topics
@@ -420,7 +326,7 @@ export async function extractApp(
 
   const today = new Date().toISOString().slice(0, 10);
 
-  const app = {
+  const app = formatApp({
     slug,
     name: appName,
     title,
@@ -452,7 +358,7 @@ export async function extractApp(
       status: "active",
       added_at: today,
     },
-  };
+  });
 
   if (writeToFile) {
     fs.writeFileSync(outputPath, `${JSON.stringify(app, null, 2)}\n`);
@@ -483,10 +389,7 @@ export async function extractAllApps(
   force: boolean = false,
   options: Pick<ExtractAppOptions, "embedIcon"> = {},
 ) {
-  const files = fs
-    .readdirSync(APPS_DIR)
-    .filter((file) => file.endsWith(".json") && !file.startsWith("_"))
-    .sort();
+  const files = listAppFiles();
 
   let succeeded = 0;
   let failed = 0;

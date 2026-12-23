@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "scripts/app.schema.json"
+      - "shared/app.schema.json"
 
 permissions:
   contents: write

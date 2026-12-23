@@ -1,5 +1,9 @@
-import { extractApp, parseRepoUrl } from "./extract.js";
-import { checkValidFrappeApp, validateSingleApp } from "./validate.js";
+import {
+  getMinFrappeVersion,
+  parseRepoUrl,
+} from "../../packages/extract/src/index.js";
+import { extractApp } from "../../scripts/extract.js";
+import { checkValidFrappeApp, validateSingleApp } from "../../scripts/validate.js";
 import fs from "node:fs";
 
 async function main() {
@@ -110,9 +114,7 @@ async function main() {
     if (Object.keys(customBranches).length > 0) {
       app.install_branches = customBranches;
       app.frappe_versions = Object.keys(customBranches).sort();
-      app.min_frappe_version = app.frappe_versions[0]
-        ? `${app.frappe_versions[0]}.0.0`
-        : undefined;
+      app.min_frappe_version = getMinFrappeVersion(app.frappe_versions);
     }
   }
 

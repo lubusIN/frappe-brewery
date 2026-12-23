@@ -20,9 +20,11 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
+    "shared/**/*.ts",
     "*.d.ts",
     "vite.config.ts",
     "scripts/**/*.ts",
+    ".github/scripts/**/*.ts",
     "functions/**/*.ts"
   ]
 }

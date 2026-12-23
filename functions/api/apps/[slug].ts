@@ -3,15 +3,17 @@
  * Returns full app details by slug from /apps/{slug}.json
  */
 
+import schema from '../../../shared/app.schema.json'
+import { jsonResponse } from '../../../shared/http'
+
+const SLUG_PATTERN = new RegExp(schema.properties.slug.pattern)
+
 export const onRequestGet: PagesFunction<Record<string, unknown>, 'slug'> = async ({ request, params }) => {
   const { slug } = params
   const url = new URL(request.url)
 
-  if (!slug || typeof slug !== 'string' || !/^[a-z0-9-]+$/.test(slug)) {
-    return new Response(JSON.stringify({ error: 'Invalid slug' }), {
-      status: 400,
-      headers: corsHeaders(),
-    })
+  if (!slug || typeof slug !== 'string' || !SLUG_PATTERN.test(slug)) {
+    return jsonResponse({ error: 'Invalid slug' }, 400, 'public, max-age=300')
   }
 
   try {
@@ -19,26 +21,12 @@ export const onRequestGet: PagesFunction<Record<string, unknown>, 'slug'> = asyn
     const res = await fetch(assetUrl.toString())
 
     if (!res.ok) {
-      return new Response(JSON.stringify({ error: `App "${slug}" not found` }), {
-        status: 404,
-        headers: corsHeaders(),
-      })
+      return jsonResponse({ error: `App "${slug}" not found` }, 404, 'public, max-age=300')
     }
 
     const app = await res.json()
-    return new Response(JSON.stringify(app), { headers: corsHeaders() })
+    return jsonResponse(app, 200, 'public, max-age=300')
   } catch {
-    return new Response(JSON.stringify({ error: 'Internal error' }), {
-      status: 500,
-      headers: corsHeaders(),
-    })
-  }
-}
-
-function corsHeaders() {
-  return {
-    'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
-    'Cache-Control': 'public, max-age=300',
+    return jsonResponse({ error: 'Internal error' }, 500, 'public, max-age=300')
   }
 }

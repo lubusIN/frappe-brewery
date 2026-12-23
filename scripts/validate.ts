@@ -1,18 +1,22 @@
-import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "url";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
-import { inspectBranchCompatibility, parseRepoUrl } from "./extract.js";
 import {
+  getRemoteBranches,
+  getRemoteDefaultBranch,
+  parseRepoUrl,
+  toRawGitHubUrl,
+} from "../packages/extract/src/index.js";
+import { inspectBranchCompatibility } from "./compatibility.js";
+import {
+  APPS_DIR,
   getSchema,
   getAllowedCategories,
   getAllowedFrappeVersions,
+  listAppFiles,
   readJson,
 } from "./schema.js";
-import { getRemoteBranches, getDefaultBranch } from "./git.js";
-
-const ROOT = process.cwd();
-const APPS_DIR = path.join(ROOT, "apps");
 
 async function checkUrlAccessible(url: string): Promise<boolean> {
   try {
@@ -39,9 +43,13 @@ export async function checkValidFrappeApp(
   }
   const { owner, repo } = parsed;
 
-  const defaultBranch = getDefaultBranch(repoUrl);
+  const defaultBranch = await getRemoteDefaultBranch(repoUrl);
   if (defaultBranch) {
-    const hooksUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${defaultBranch}/${appName}/hooks.py`;
+    const hooksUrl = toRawGitHubUrl(
+      { owner, repo },
+      defaultBranch,
+      `${appName}/hooks.py`,
+    );
     const res = await fetch(hooksUrl, { method: "HEAD" });
     return res.ok;
   }
@@ -145,7 +153,7 @@ export async function validateSingleApp(
       } else {
         let remoteBranches: Set<string> | null = null;
         try {
-          remoteBranches = getRemoteBranches(repository);
+          remoteBranches = new Set(await getRemoteBranches(repository));
         } catch {
           fail(`failed to query repository branches using git ls-remote`);
         }
@@ -261,8 +269,6 @@ export async function validateSingleApp(
 // ──────────────────────────────────────────────
 // CLI Entry
 // ──────────────────────────────────────────────
-import { fileURLToPath } from "url";
-
 export async function main() {
   const args = process.argv.slice(2);
   let files: string[];
@@ -272,10 +278,7 @@ export async function main() {
       .map((arg) => path.basename(arg))
       .filter((f) => f.endsWith(".json") && !f.startsWith("_"));
   } else {
-    files = fs
-      .readdirSync(APPS_DIR)
-      .filter((file) => file.endsWith(".json") && !file.startsWith("_"))
-      .sort();
+    files = listAppFiles();
   }
 
   if (files.length === 0) {

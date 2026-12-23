@@ -44,6 +44,8 @@ export {
   extractCiFrappeVersions,
   extractDependencyFrappeVersions,
   getFrappeVersionFromBranchName,
+  getMinFrappeVersion,
+  inspectDirectoryCompatibility,
   parseFrappeDependencyVersions,
   selectInstallBranches,
 } from "./compat.js";

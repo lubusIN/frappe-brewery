@@ -30,14 +30,14 @@ jobs:
         continue-on-error: true
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
-        run: npx tsx scripts/process-issue.ts > process.log 2>&1
+        run: npx tsx .github/scripts/process-issue.ts > process.log 2>&1
 
       - name: Lint App
         id: lint
         continue-on-error: true
         run: |
           if [ -f "app.json" ]; then
-            npx tsx scripts/lint-app.ts app.json
+            npx tsx .github/scripts/lint-app.ts app.json
           else
             echo "Skipping linting (app.json not generated)."
           fi

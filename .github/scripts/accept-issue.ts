@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { formatApp } from "./format-apps.js";
+import { formatApp } from "../../scripts/format-apps.js";
 
 const COMMENTS_PATH = path.join(process.cwd(), "issue-comments.json");
 

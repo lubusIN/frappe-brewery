@@ -8,7 +8,8 @@
  *   q               — search query (title, description, tags)
  */
 
-import type { IndexResponse } from '../../src/types'
+import { jsonResponse } from '../../shared/http'
+import type { IndexResponse } from '../../shared/types'
 export const onRequestGet: PagesFunction = async ({ request }) => {
   const url = new URL(request.url)
 
@@ -21,10 +22,7 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
     if (!res.ok) throw new Error('Index not found')
     indexData = await res.json() as IndexResponse
   } catch {
-    return new Response(JSON.stringify({ error: 'Registry index unavailable' }), {
-      status: 503,
-      headers: corsHeaders(),
-    })
+    return jsonResponse({ error: 'Registry index unavailable' }, 503)
   }
 
   let apps = indexData.apps
@@ -57,20 +55,9 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
     )
   }
 
-  return new Response(
-    JSON.stringify({
-      generated_at: indexData.generated_at,
-      count: apps.length,
-      apps,
-    }),
-    { headers: corsHeaders() }
-  )
-}
-
-function corsHeaders() {
-  return {
-    'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
-    'Cache-Control': 'public, max-age=300, stale-while-revalidate=60',
-  }
+  return jsonResponse({
+    generated_at: indexData.generated_at,
+    count: apps.length,
+    apps,
+  })
 }

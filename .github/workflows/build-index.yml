@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - "apps/**/*.json"
+      - "packages/**"
       - "scripts/**"
+      - "shared/**"
 
 permissions:
   contents: write

@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-
-const ROOT = process.cwd();
-const APPS_DIR = path.join(ROOT, "apps");
+import { fileURLToPath } from "url";
+import { APPS_DIR, listAppFiles } from "./schema.js";
 
 export const KEY_ORDER = [
   "slug",
@@ -43,8 +42,6 @@ export function formatApp(data: any): any {
   return formatted;
 }
 
-import { fileURLToPath } from 'url';
-
 export async function main() {
   const args = process.argv.slice(2);
   let files: string[];
@@ -54,9 +51,7 @@ export async function main() {
       .map((arg) => path.basename(arg))
       .filter((f) => f.endsWith(".json"));
   } else {
-    files = fs
-      .readdirSync(APPS_DIR)
-      .filter((file) => file.endsWith(".json"));
+    files = listAppFiles({ includeTemplates: true });
   }
 
   for (const file of files) {

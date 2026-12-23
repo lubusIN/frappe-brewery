@@ -32,7 +32,7 @@ jobs:
         run: gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments?per_page=100" > issue-comments.json
 
       - name: Accept Issue
-        run: npx tsx scripts/accept-issue.ts
+        run: npx tsx .github/scripts/accept-issue.ts
 
       - name: Format and Validate
         run: |

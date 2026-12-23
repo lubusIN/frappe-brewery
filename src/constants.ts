@@ -1,5 +1,5 @@
 // Shared constants
-import schema from '../scripts/app.schema.json'
+import schema from '../shared/app.schema.json'
 
 export const CATEGORY_ICONS: Record<string, string> = {
   'Accounting & Finance': 'lucide-bar-chart-2',

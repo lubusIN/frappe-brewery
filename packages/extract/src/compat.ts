@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { BranchCompatibility } from "./types.js";
 
 interface ParsedVersion {
@@ -206,4 +208,127 @@ export function addDevelopInstallBranch(
   )!;
 
   return { ...installBranches, develop: developBranch };
+}
+
+export function getMinFrappeVersion(
+  frappeVersions: string[],
+  fallback = "16.0.0",
+): string {
+  const stableVersions = frappeVersions
+    .map((version) => Number(version))
+    .filter(Number.isInteger);
+  if (stableVersions.length === 0) return fallback;
+  const minV = stableVersions.sort((a, b) => a - b)[0];
+  return `${minV}.0.0`;
+}
+
+function collectCiFiles(dir: string, limit = 30, maxSize = 200_000): string[] {
+  const githubDir = path.join(dir, ".github");
+  if (!fs.existsSync(githubDir)) return [];
+
+  const results: string[] = [];
+  const stack: string[] = [githubDir];
+
+  while (stack.length > 0 && results.length < limit) {
+    const current = stack.pop()!;
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(current, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+
+    for (const entry of entries) {
+      if (results.length >= limit) break;
+      const fullPath = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        stack.push(fullPath);
+      } else if (
+        entry.isFile() &&
+        /\.(?:ya?ml|sh)$/i.test(entry.name)
+      ) {
+        try {
+          if (fs.statSync(fullPath).size <= maxSize) {
+            results.push(fullPath);
+          }
+        } catch {
+          // Ignore unreadable files
+        }
+      }
+    }
+  }
+
+  return results;
+}
+
+/**
+ * Inspect a local checkout directory for Frappe version compatibility signals
+ * without making any network or GitHub API calls.
+ */
+export function inspectDirectoryCompatibility(
+  dir: string,
+  branch: string,
+  allowedVersions: string[],
+): BranchCompatibility[] {
+  const evidence: BranchCompatibility[] = [];
+
+  const namedVersion = getFrappeVersionFromBranchName(branch, allowedVersions);
+  if (namedVersion) {
+    evidence.push({
+      branch,
+      versions: [namedVersion],
+      source: "branch-name",
+      score: 100,
+    });
+  }
+
+  const pyprojectPath = path.join(dir, "pyproject.toml");
+  let dependencyVersions: string[] = [];
+  if (fs.existsSync(pyprojectPath)) {
+    try {
+      const pyproject = fs.readFileSync(pyprojectPath, "utf8");
+      dependencyVersions = extractDependencyFrappeVersions(
+        pyproject,
+        allowedVersions,
+      );
+    } catch {
+      // Ignore unreadable pyproject.toml
+    }
+  }
+
+  if (dependencyVersions.length > 0) {
+    evidence.push({
+      branch,
+      versions: dependencyVersions,
+      source: "dependency",
+      score: 80,
+    });
+  }
+
+  // CI is the best available signal for apps that do not declare Frappe as a
+  // package dependency. Inspect only .github text files to stay bounded.
+  if (dependencyVersions.length === 0 && !namedVersion) {
+    const ciVersions = new Set<string>();
+    for (const filePath of collectCiFiles(dir)) {
+      try {
+        const content = fs.readFileSync(filePath, "utf8");
+        for (const version of extractCiFrappeVersions(content, allowedVersions)) {
+          ciVersions.add(version);
+        }
+      } catch {
+        // Ignore unreadable CI files
+      }
+    }
+
+    if (ciVersions.size > 0) {
+      evidence.push({
+        branch,
+        versions: [...ciVersions],
+        source: "ci",
+        score: 60,
+      });
+    }
+  }
+
+  return evidence;
 }

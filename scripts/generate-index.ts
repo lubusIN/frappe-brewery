@@ -2,13 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const APPS_DIR = path.join(ROOT, "apps");
 const INDEX_DIR = path.join(ROOT, "index");
 
-import type { App } from "../src/types";
+import type { App } from "../shared/types";
 import { formatApp as sharedFormatApp } from "./format-apps.js";
 import {
+  APPS_DIR,
   getAllowedFrappeVersions,
+  listAppFiles,
   readJson as readJsonFile,
 } from "./schema.js";
 
@@ -57,10 +58,7 @@ if (!fs.existsSync(INDEX_DIR)) {
 // ──────────────────────────────────────────────
 // Load apps
 // ──────────────────────────────────────────────
-const files = fs
-  .readdirSync(APPS_DIR)
-  .filter((file) => file.endsWith(".json") && !file.startsWith("_"))
-  .sort();
+const files = listAppFiles();
 
 const apps: App[] = files
   .map((file) => readJson(path.join(APPS_DIR, file)))

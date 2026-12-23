@@ -4,8 +4,11 @@ on:
   pull_request:
     paths:
       - "apps/**/*.json"
+      - "packages/**"
       - "scripts/**"
+      - "shared/**"
       - ".github/actions/**"
+      - ".github/scripts/**"
       - ".github/workflows/validate-app.yml"
       - "package.json"
       - "package-lock.json"
@@ -89,7 +92,7 @@ jobs:
           mapfile -d '' files < "$CHANGED_APPS_FILE"
           if [ "${#files[@]}" -eq 1 ] && [[ "${files[0]}" == apps/*.json ]]; then
             echo "Linting ${files[0]}..."
-            npx tsx scripts/lint-app.ts "${files[0]}"
+            npx tsx .github/scripts/lint-app.ts "${files[0]}"
           else
             echo "Skipping linting (either 0 or >1 apps changed, or not an app JSON)."
           fi

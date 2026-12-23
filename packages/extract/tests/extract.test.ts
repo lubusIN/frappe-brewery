@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { extractAppLogoFromHooks, resolveAssetPath } from "./extract.js";
+import {
+  extractAppLogoFromHooks,
+  resolveAssetPath,
+} from "../src/index.js";
 
 test("resolveAssetPath maps Frappe /assets/<app>/... URLs to <app>/public/...", () => {
   assert.equal(

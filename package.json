@@ -4,16 +4,20 @@
   "description": "Open app registry for the Frappe ecosystem",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "npm run brewery:build && vite build && cp -r index dist/index && cp -r apps dist/apps",
     "preview": "vite preview",
-    "test": "tsx --test scripts/*.test.ts",
+    "test": "tsx --test packages/*/tests/*.test.ts",
     "typecheck": "vue-tsc --noEmit",
     "brewery:build": "tsx scripts/generate-index.ts",
     "brewery:extract": "tsx scripts/extract.ts",
     "brewery:reextract-all": "tsx scripts/extract.ts --all --force",
     "extract:build": "tsc -p packages/extract/tsconfig.json",
+    "lint:build": "tsc -p packages/lint/tsconfig.json",
     "brewery:format": "tsx scripts/format-apps.ts",
     "brewery:validate": "tsx scripts/validate.ts",
     "brewery:sync": "tsx scripts/sync-issue-categories.ts"

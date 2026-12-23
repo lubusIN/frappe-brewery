@@ -1,9 +1,23 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SCHEMA_PATH = path.join(process.cwd(), "scripts", "app.schema.json");
+const SCHEMA_PATH = path.join(process.cwd(), "shared", "app.schema.json");
+export const APPS_DIR = path.join(process.cwd(), "apps");
 
 let _schema: any;
+
+export function listAppFiles(
+  options: { includeTemplates?: boolean } = {},
+): string[] {
+  const { includeTemplates = false } = options;
+  return fs
+    .readdirSync(APPS_DIR)
+    .filter(
+      (file) =>
+        file.endsWith(".json") && (includeTemplates || !file.startsWith("_")),
+    )
+    .sort();
+}
 
 export function getSchema(): any {
   if (!_schema) {
