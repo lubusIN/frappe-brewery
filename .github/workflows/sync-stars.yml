@@ -1,0 +1,41 @@
+name: Sync GitHub Stars
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registry-writes
+  cancel-in-progress: false
+
+jobs:
+  sync-stars:
+    name: Update stars in apps.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Environment
+        uses: ./.github/actions/setup-env
+
+      - name: Sync stars
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run brewery:sync-stars
+
+      - name: Rebuild index
+        run: npm run brewery:build
+
+      - name: Commit updated stars
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: sync GitHub stars [skip ci]"
+          file_pattern: "apps.json index/*.json"

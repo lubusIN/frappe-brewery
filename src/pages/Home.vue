@@ -89,10 +89,10 @@ onMounted(async () => {
 
       <!-- Cards -->
       <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <AppCard v-for="app in featuredApps" :key="app.slug" :app="app">
+        <AppCard v-for="app in featuredApps" :key="app.name" :app="app">
           <template #footer>
             <Badge v-for="cat in app.categories.slice(0, 1)" :key="cat" theme="gray" :label="cat" />
-            <span class="text-xs text-ink-gray-3 font-mono ml-auto">{{ app.frappe_versions.map(formatFrappeVersionBadge).join(', ') }}</span>
+            <span class="text-xs text-ink-gray-3 font-mono ml-auto">{{ (app.frappe_versions ?? []).map(formatFrappeVersionBadge).join(', ') }}</span>
           </template>
         </AppCard>
       </div>

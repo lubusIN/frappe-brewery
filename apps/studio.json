@@ -1,51 +1,12 @@
 {
-  "slug": "studio",
   "name": "studio",
-  "title": "Studio",
-  "description": "Low-code app builder for Frappe Framework",
-  "repository": "https://github.com/frappe/studio",
-  "license": "MIT",
-  "min_frappe_version": "15.0.0",
-  "frappe_versions": [
-    "15",
-    "16",
-    "develop"
-  ],
-  "install_branches": {
-    "15": "develop",
-    "16": "develop",
-    "develop": "develop"
-  },
-  "required_apps": [
-    "frappe"
-  ],
-  "category": "Developer Tools",
-  "categories": [
-    "Business & Operations"
-  ],
-  "tags": [
-    "app-builder",
-    "frappe-framework",
-    "frappe-ui",
-    "javascript"
-  ],
-  "install_commands": [
-    "bench get-app studio",
-    "bench --site [site-name] install-app studio",
-    "bench --site [site-name] migrate",
-    "bench restart"
-  ],
-  "links": {},
-  "media": {
-    "icon": "https://raw.githubusercontent.com/frappe/studio/refs/heads/develop/frontend/public/studio-logo.svg",
-    "screenshots": [
-      "https://github.com/user-attachments/assets/2177dba2-2d4d-4c4b-95bd-bdd6c875278e"
-    ]
-  },
-  "meta": {
-    "source": "extracted",
-    "verified": false,
-    "status": "active",
-    "added_at": "2026-12-23"
-  }
+  "releases": [
+    {
+      "version": "0.0.1",
+      "branch": "develop",
+      "commit": "5a0e17e372dfba2b9a56bcb8f624f2be4c56569c",
+      "frappe_core": ">=15.0.0,<=17.0.0-dev",
+      "channel": "nightly"
+    }
+  ]
 }

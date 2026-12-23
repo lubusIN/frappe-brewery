@@ -1,55 +1,47 @@
 {
-  "slug": "wiki",
   "name": "wiki",
-  "title": "Wiki",
-  "description": "Simple Wiki App",
-  "repository": "https://github.com/frappe/wiki",
-  "license": "MIT",
-  "min_frappe_version": "14.0.0",
-  "frappe_versions": [
-    "14",
-    "15",
-    "16",
-    "develop"
-  ],
-  "install_branches": {
-    "14": "version-14",
-    "15": "version-3",
-    "16": "version-3",
-    "develop": "develop"
-  },
-  "required_apps": [
-    "frappe"
-  ],
-  "category": "Applications",
-  "categories": [
-    "Utilities"
-  ],
-  "tags": [
-    "documentation",
-    "knowledge-base",
-    "rich-text",
-    "wiki"
-  ],
-  "install_commands": [
-    "bench get-app wiki",
-    "bench --site [site-name] install-app wiki",
-    "bench --site [site-name] migrate",
-    "bench restart"
-  ],
-  "links": {
-    "website": "https://frappe.io/wiki"
-  },
-  "media": {
-    "icon": "https://raw.githubusercontent.com/frappe/wiki/refs/heads/develop/wiki/public/images/frappe-wiki-logo.svg",
-    "screenshots": [
-      "https://frappe.io/files/W1%20(1).webp"
-    ]
-  },
-  "meta": {
-    "source": "extracted",
-    "verified": false,
-    "status": "active",
-    "added_at": "2026-12-23"
-  }
+  "releases": [
+    {
+      "version": "0.0.1",
+      "branch": "version-13",
+      "commit": "e66ff3958088e3035f2ae2d80cb19cd61ab652dd",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "2.0.0",
+      "branch": "version-14",
+      "commit": "2315dea80a73cb23f307a835fdda2b828791bc51",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "3.7.0",
+      "branch": "version-3",
+      "commit": "4ddc7dc06fcc4585eb293f5d3a5932abe43ab35c",
+      "frappe_core": ">=15.0.0,<=17.0.0-dev",
+      "channel": "stable"
+    },
+    {
+      "version": "2.0.0",
+      "branch": "master",
+      "commit": "3b894f5fe8d1f6e0dd630dea96d1787c8c576b1a",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "0.0.1",
+      "branch": "master",
+      "commit": "3fcf4867943739a3094c575b04234b52a828a69d",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "3.7.0",
+      "branch": "develop",
+      "commit": "1c78bfb888ee846e832823f5d97b3e65c212bd7d",
+      "frappe_core": ">=15.121.3,<=17.0.0-dev",
+      "channel": "nightly"
+    }
+  ]
 }

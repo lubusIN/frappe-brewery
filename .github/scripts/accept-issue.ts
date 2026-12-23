@@ -1,6 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { formatApp } from "../../scripts/format-apps.js";
+import {
+  APPS_DIR,
+  readAppsRegistry,
+  writeAppsRegistry,
+} from "../../scripts/schema.js";
 
 const COMMENTS_PATH = path.join(process.cwd(), "issue-comments.json");
 
@@ -17,7 +22,6 @@ async function main() {
     throw new Error("Issue comments payload must be an array.");
   }
 
-  // Find the latest comment containing the Raw JSON
   const botComment = comments
     .toReversed()
     .find(
@@ -39,26 +43,39 @@ async function main() {
     process.exit(1);
   }
 
-  const jsonStr = jsonMatch[1];
   let app;
   try {
-    app = JSON.parse(jsonStr);
-  } catch (err) {
+    app = JSON.parse(jsonMatch[1]);
+  } catch {
     console.error("Failed to parse extracted JSON.");
     process.exit(1);
   }
 
-  if (!app.slug) {
-    console.error("Extracted JSON is missing a slug.");
+  if (!app.name) {
+    console.error("Extracted JSON is missing a name.");
     process.exit(1);
   }
 
   const formatted = formatApp(app);
+  const registry = readAppsRegistry();
+  const idx = registry.findIndex((entry) => entry.name === formatted.name);
+  if (idx >= 0) {
+    registry[idx] = formatted;
+  } else {
+    registry.push(formatted);
+  }
+  writeAppsRegistry(registry);
 
-  const outputPath = path.join(process.cwd(), "apps", `${app.slug}.json`);
-  fs.writeFileSync(outputPath, JSON.stringify(formatted, null, 2) + "\n");
+  const manifestPath = path.join(APPS_DIR, `${formatted.name}.json`);
+  if (!fs.existsSync(manifestPath)) {
+    fs.writeFileSync(
+      manifestPath,
+      `${JSON.stringify({ name: formatted.name, releases: [] }, null, 2)}\n`,
+    );
+    console.log(`Successfully created apps/${formatted.name}.json`);
+  }
 
-  console.log(`Successfully wrote apps/${app.slug}.json`);
+  console.log(`Successfully updated apps.json with ${formatted.name}`);
 }
 
 main().catch((err) => {

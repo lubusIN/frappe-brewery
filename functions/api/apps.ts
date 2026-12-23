@@ -35,13 +35,13 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
   const query = url.searchParams.get('q')
 
   if (frappeVersion) {
-    apps = apps.filter(a => a.frappe_versions.includes(frappeVersion))
+    apps = apps.filter(a => (a.frappe_versions ?? []).includes(frappeVersion))
   }
   if (category) {
-    apps = apps.filter(a => a.categories.includes(category))
+    apps = apps.filter(a => a.categories.includes(category) || a.category === category)
   }
   if (requiresErpnext === 'true') {
-    apps = apps.filter(a => a.required_apps.includes('erpnext'))
+    apps = apps.filter(a => (a.required_apps ?? []).includes('erpnext'))
   }
   if (verifiedOnly === 'true') {
     apps = apps.filter(a => a.meta?.verified)

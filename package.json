@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "npm run brewery:build && vite build && cp -r index dist/index && cp -r apps dist/apps",
+    "build": "npm run brewery:build && vite build && cp apps.json dist/apps.json && cp -r index dist/index && cp -r apps dist/apps",
     "preview": "vite preview",
     "test": "tsx --test packages/*/tests/*.test.ts",
     "typecheck": "vue-tsc --noEmit",
@@ -20,7 +20,10 @@
     "lint:build": "tsc -p packages/lint/tsconfig.json",
     "brewery:format": "tsx scripts/format-apps.ts",
     "brewery:validate": "tsx scripts/validate.ts",
-    "brewery:sync": "tsx scripts/sync-issue-categories.ts"
+    "brewery:sync": "tsx scripts/sync-issue-categories.ts",
+    "brewery:sync-stars": "tsx scripts/sync-stars.ts",
+    "brewery:add-release": "tsx scripts/add-release.ts",
+    "brewery:sync-releases": "tsx scripts/sync-releases.ts"
   },
   "engines": {
     "node": ">=20"

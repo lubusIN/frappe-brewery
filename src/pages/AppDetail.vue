@@ -21,7 +21,7 @@ function openScreenshot(url: string) {
   showLightbox.value = true
 }
 
-watch(() => app.value?.media?.icon, () => {
+watch(() => app.value?.logo_url, () => {
   imageError.value = false
 })
 
@@ -97,8 +97,8 @@ watch(badgeTab, () => {
 })
 
 const badgeCode = computed(() => {
-  if (!app.value?.slug) return ''
-  const pageUrl = `${SITE_URL}/apps/${app.value.slug}`
+  if (!app.value?.name) return ''
+  const pageUrl = `${SITE_URL}/apps/${app.value.name}`
   const imgUrl = `${SITE_URL}${BADGE_PATH}`
   return badgeTab.value === 'markdown'
     ? `[![On Frappe Brewery](${imgUrl})](${pageUrl})`
@@ -146,7 +146,7 @@ watch(() => route.params.slug, s => s && loadApp(s as string))
       <!-- Hero bar -->
       <div class="flex flex-col sm:flex-row sm:items-start gap-5 pb-7 border-b border-outline-gray-1">
         <div class="w-16 h-16 rounded-6 bg-surface-gray-2 border border-outline-gray-1 overflow-hidden flex items-center justify-center shrink-0">
-          <img v-if="app.media?.icon && !imageError" :src="app.media.icon" :alt="app.title" class="w-full h-full object-cover" @error="imageError = true" />
+          <img v-if="app.logo_url && !imageError" :src="app.logo_url" :alt="app.title" class="w-full h-full object-cover" @error="imageError = true" />
           <span v-else class="text-3xl-bold text-ink-gray-4">{{ app.title[0] }}</span>
         </div>
         <div class="flex-1 min-w-0">
@@ -165,9 +165,9 @@ watch(() => route.params.slug, s => s && loadApp(s as string))
             </div>
             <!-- Action buttons -->
             <div class="flex gap-2 shrink-0 flex-wrap">
-              <Button :href="app.repository" variant="outline" icon-left="lucide-external-link">GitHub</Button>
-              <Button v-if="app.links?.docs" :href="app.links.docs" variant="outline" icon-left="lucide-book-open">Docs</Button>
-              <Button v-if="app.links?.demo" :href="app.links.demo" variant="solid" theme="gray" icon-left="lucide-external-link">Live Demo</Button>
+              <Button :href="app.repo" variant="outline" icon-left="lucide-external-link">GitHub</Button>
+              <Button v-if="app.documentation" :href="app.documentation" variant="outline" icon-left="lucide-book-open">Docs</Button>
+              <Button v-if="app.demo" :href="app.demo" variant="solid" theme="gray" icon-left="lucide-external-link">Live Demo</Button>
             </div>
           </div>
         </div>
@@ -180,14 +180,14 @@ watch(() => route.params.slug, s => s && loadApp(s as string))
         <div class="lg:col-span-2 space-y-8">
 
           <!-- Screenshots -->
-          <section v-if="app.media?.screenshots?.length" aria-labelledby="screenshots-heading">
+          <section v-if="app.screenshots?.length" aria-labelledby="screenshots-heading">
             <h2 id="screenshots-heading" class="text-base-semibold text-ink-gray-8 mb-4 flex items-center gap-2">
               <Icon icon="lucide-image" class="w-4 h-4 text-ink-gray-4" />
               Screenshots
             </h2>
-            <div class="grid grid-cols-1 gap-4" :class="{ 'sm:grid-cols-2': app.media.screenshots.length > 1 }">
+            <div class="grid grid-cols-1 gap-4" :class="{ 'sm:grid-cols-2': app.screenshots.length > 1 }">
               <button 
-                v-for="(screenshot, idx) in app.media.screenshots" 
+                v-for="(screenshot, idx) in app.screenshots" 
                 :key="idx" 
                 @click="openScreenshot(screenshot)"
                 class="rounded-6 border border-outline-gray-2 overflow-hidden bg-surface-gray-2 hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-ink-gray-9 aspect-video relative flex items-center justify-center"
@@ -279,7 +279,7 @@ watch(() => route.params.slug, s => s && loadApp(s as string))
                   Add this badge to your README or website.
                 </p>
                 <a
-                  :href="`${SITE_URL}/apps/${app.slug}`"
+                  :href="`${SITE_URL}/apps/${app.name}`"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex rounded-4 focus:outline-none focus:ring-2 focus:ring-ink-gray-3 shrink-0 hover:opacity-90 transition-opacity"
@@ -366,21 +366,21 @@ watch(() => route.params.slug, s => s && loadApp(s as string))
           </div>
 
           <!-- Links card -->
-          <div v-if="app.links?.website || app.links?.docs || app.links?.demo" class="rounded-6 border border-outline-gray-2 bg-surface-base overflow-hidden">
+          <div v-if="app.website || app.documentation || app.demo" class="rounded-6 border border-outline-gray-2 bg-surface-base overflow-hidden">
             <div class="px-4 py-3 border-b border-outline-gray-2 bg-surface-gray-1">
               <h2 class="text-xs-semibold text-ink-gray-4 uppercase tracking-widest">Links</h2>
             </div>
-              <a v-if="app.links?.website" :href="app.links.website" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 w-full hover:bg-surface-gray-2 transition-colors py-3 px-4 text-ink-gray-7 text-base-medium">
+              <a v-if="app.website" :href="app.website" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 w-full hover:bg-surface-gray-2 transition-colors py-3 px-4 text-ink-gray-7 text-base-medium">
                 <Icon icon="lucide-globe" class="w-4 h-4 text-ink-gray-5 shrink-0" />
                 <span class="truncate">Website</span>
                 <Icon icon="lucide-external-link" class="w-3.5 h-3.5 text-ink-gray-3 ml-auto shrink-0" />
               </a>
-              <a v-if="app.links?.docs" :href="app.links.docs" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 w-full hover:bg-surface-gray-2 transition-colors py-3 px-4 text-ink-gray-7 text-base-medium">
+              <a v-if="app.documentation" :href="app.documentation" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 w-full hover:bg-surface-gray-2 transition-colors py-3 px-4 text-ink-gray-7 text-base-medium">
                 <Icon icon="lucide-book" class="w-4 h-4 text-ink-gray-5 shrink-0" />
                 <span class="truncate">Documentation</span>
                 <Icon icon="lucide-external-link" class="w-3.5 h-3.5 text-ink-gray-3 ml-auto shrink-0" />
               </a>
-              <a v-if="app.links?.demo" :href="app.links.demo" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 w-full hover:bg-surface-gray-2 transition-colors py-3 px-4 text-ink-gray-7 text-base-medium">
+              <a v-if="app.demo" :href="app.demo" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 w-full hover:bg-surface-gray-2 transition-colors py-3 px-4 text-ink-gray-7 text-base-medium">
                 <Icon icon="lucide-play-circle" class="w-4 h-4 text-ink-gray-5 shrink-0" />
                 <span class="truncate">Live Demo</span>
                 <Icon icon="lucide-external-link" class="w-3.5 h-3.5 text-ink-gray-3 ml-auto shrink-0" />

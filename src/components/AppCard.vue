@@ -1,11 +1,11 @@
 <template>
   <RouterLink
-    :to="`/apps/${app.slug}`"
+    :to="`/apps/${app.name}`"
     class="group flex flex-col gap-3 p-5 rounded-6 border border-outline-gray-1 bg-surface-base hover:border-outline-gray-4 transition-colors duration-200"
     :aria-label="`View ${app.title}`"
   >
     <div class="flex items-start justify-between gap-3">
-      <Avatar shape="square" size="2xl" :image="app.media?.icon" :label="app.title" />
+      <Avatar shape="square" size="2xl" :image="app.logo_url" :label="app.title" />
       <div class="flex gap-1.5 flex-wrap">
         <Badge v-if="app.meta?.verified" theme="green" label="Verified">
           <template #prefix><Icon icon="lucide-check" class="w-3 h-3" /></template>

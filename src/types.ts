@@ -1,8 +1,8 @@
 export type {
   App,
-  AppLinks,
-  AppMedia,
   AppMeta,
+  AppRelease,
+  AppReleaseManifest,
   CategoriesResponse,
   CategoryEntry,
   IndexResponse,

@@ -1,54 +1,40 @@
 {
-  "slug": "insights",
   "name": "insights",
-  "title": "Insights",
-  "description": "Powerful Reporting Tool for Frappe Apps",
-  "repository": "https://github.com/frappe/insights",
-  "license": "other",
-  "min_frappe_version": "15.0.0",
-  "frappe_versions": [
-    "15",
-    "16",
-    "develop"
-  ],
-  "install_branches": {
-    "15": "version-3",
-    "16": "version-3",
-    "develop": "develop"
-  },
-  "required_apps": [
-    "frappe"
-  ],
-  "category": "Applications",
-  "categories": [
-    "Analytics & AI",
-    "Business & Operations"
-  ],
-  "tags": [
-    "analytics",
-    "bi",
-    "business-intelligence",
-    "dashboard"
-  ],
-  "install_commands": [
-    "bench get-app insights",
-    "bench --site [site-name] install-app insights",
-    "bench --site [site-name] migrate",
-    "bench restart"
-  ],
-  "links": {
-    "website": "https://frappe.io/insights"
-  },
-  "media": {
-    "icon": "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/frontend/public/insights-logo.png",
-    "screenshots": [
-      "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/.github/hero-image.png"
-    ]
-  },
-  "meta": {
-    "source": "extracted",
-    "verified": false,
-    "status": "active",
-    "added_at": "2026-12-23"
-  }
+  "releases": [
+    {
+      "version": "3.52.2",
+      "branch": "version-3",
+      "commit": "92b117a039cf0fbb075f3c39661140f4d83474dc",
+      "frappe_core": ">=15.0.0,<18.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "2.2.14",
+      "branch": "main",
+      "commit": "bc2f2bab3fb7206e7424417c333af9aaad01ac4f",
+      "frappe_core": ">=15.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "1.2.9",
+      "branch": "main",
+      "commit": "6a488fc459a2c8e0d21f47b92a044e621be75449",
+      "frappe_core": ">=15.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "1.x.x",
+      "branch": "main",
+      "commit": "e8bb30708e18002dab7f3c1f08ad1cba428480ab",
+      "frappe_core": ">=15.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "3.50.0-dev",
+      "branch": "develop",
+      "commit": "a5580d641be6c691548f8bc14e8e6cc04bcc244a",
+      "frappe_core": ">=15.0.0,<18.0.0",
+      "channel": "nightly"
+    }
+  ]
 }

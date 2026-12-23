@@ -1,22 +1,33 @@
 {
-  "generated_at": "2026-12-23T14:02:21.594Z",
+  "generated_at": "2026-12-23T14:55:24.755Z",
   "frappe_version": "16",
   "count": 8,
   "apps": [
     {
-      "slug": "erpnext",
       "name": "erpnext",
       "title": "ERPNext",
       "description": "\"",
-      "repository": "https://github.com/frappe/erpnext",
+      "repo": "https://github.com/frappe/erpnext",
+      "logo_url": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
+      "website": "https://frappe.io/erpnext",
+      "documentation": "",
+      "categories": [
+        "Accounting & Finance",
+        "CRM & Support",
+        "Business & Operations",
+        "Industry Specific"
+      ],
+      "category": "Applications",
+      "stars": 0,
+      "releases": "apps/erpnext.json",
       "license": "other",
-      "min_frappe_version": "14.0.0",
       "frappe_versions": [
         "14",
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "14.0.0",
       "install_branches": {
         "14": "version-14",
         "15": "version-15",
@@ -25,13 +36,6 @@
       },
       "required_apps": [
         "frappe"
-      ],
-      "category": "Applications",
-      "categories": [
-        "Accounting & Finance",
-        "CRM & Support",
-        "Business & Operations",
-        "Industry Specific"
       ],
       "tags": [
         "accounting",
@@ -45,15 +49,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {
-        "website": "https://frappe.io/erpnext"
-      },
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
-        "screenshots": [
-          "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
-        ]
-      },
+      "screenshots": [
+        "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,
@@ -62,18 +60,26 @@
       }
     },
     {
-      "slug": "builder",
       "name": "builder",
       "title": "Frappe Builder",
       "description": "An easier way to build web pages for your needs!",
-      "repository": "https://github.com/frappe/builder",
+      "repo": "https://github.com/frappe/builder",
+      "logo_url": "https://raw.githubusercontent.com/frappe/builder/refs/heads/develop/frontend/public/builder_logo.png",
+      "website": "https://frappe.io/builder",
+      "documentation": "",
+      "categories": [
+        "Utilities"
+      ],
+      "category": "Applications",
+      "stars": 0,
+      "releases": "apps/builder.json",
       "license": "MIT",
-      "min_frappe_version": "15.0.0",
       "frappe_versions": [
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "15.0.0",
       "install_branches": {
         "15": "master",
         "16": "master",
@@ -81,10 +87,6 @@
       },
       "required_apps": [
         "frappe"
-      ],
-      "category": "Applications",
-      "categories": [
-        "Utilities"
       ],
       "tags": [
         "ai-website-builder",
@@ -98,15 +100,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {
-        "website": "https://frappe.io/builder"
-      },
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/builder/refs/heads/develop/frontend/public/builder_logo.png",
-        "screenshots": [
-          "https://github.com/user-attachments/assets/d20cec8a-9e30-4ad5-9fc0-9c136fffa916"
-        ]
-      },
+      "screenshots": [
+        "https://github.com/user-attachments/assets/d20cec8a-9e30-4ad5-9fc0-9c136fffa916"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,
@@ -115,18 +111,27 @@
       }
     },
     {
-      "slug": "crm",
       "name": "crm",
       "title": "Frappe CRM",
       "description": "Kick-ass Open Source CRM",
-      "repository": "https://github.com/frappe/crm",
+      "repo": "https://github.com/frappe/crm",
+      "logo_url": "https://raw.githubusercontent.com/frappe/crm/refs/heads/develop/crm/public/images/logo.svg",
+      "website": "https://frappe.io/crm",
+      "documentation": "",
+      "categories": [
+        "CRM & Support",
+        "Marketing"
+      ],
+      "category": "Applications",
+      "stars": 0,
+      "releases": "apps/crm.json",
       "license": "other",
-      "min_frappe_version": "15.0.0",
       "frappe_versions": [
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "15.0.0",
       "install_branches": {
         "15": "version-15",
         "16": "version-16",
@@ -134,11 +139,6 @@
       },
       "required_apps": [
         "frappe"
-      ],
-      "category": "Applications",
-      "categories": [
-        "CRM & Support",
-        "Marketing"
       ],
       "tags": [
         "agent-first",
@@ -152,15 +152,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {
-        "website": "https://frappe.io/crm"
-      },
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/crm/refs/heads/develop/crm/public/images/logo.svg",
-        "screenshots": [
-          "https://raw.githubusercontent.com/frappe/crm/develop/.github/screenshots/FrappeCRMHeroImage.png"
-        ]
-      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/frappe/crm/develop/.github/screenshots/FrappeCRMHeroImage.png"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,
@@ -169,19 +163,28 @@
       }
     },
     {
-      "slug": "hrms",
       "name": "hrms",
       "title": "Frappe HR",
       "description": "Modern HR and Payroll Software",
-      "repository": "https://github.com/frappe/hrms",
+      "repo": "https://github.com/frappe/hrms",
+      "logo_url": "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/hrms/public/images/frappe-hr-logo.svg",
+      "website": "https://frappe.io/hr",
+      "documentation": "",
+      "categories": [
+        "Business & Operations",
+        "Human Resources"
+      ],
+      "category": "Applications",
+      "stars": 0,
+      "releases": "apps/hrms.json",
       "license": "other",
-      "min_frappe_version": "14.0.0",
       "frappe_versions": [
         "14",
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "14.0.0",
       "install_branches": {
         "14": "version-14",
         "15": "version-15",
@@ -191,11 +194,6 @@
       "required_apps": [
         "frappe",
         "erpnext"
-      ],
-      "category": "Applications",
-      "categories": [
-        "Business & Operations",
-        "Human Resources"
       ],
       "tags": [
         "attendance",
@@ -209,15 +207,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {
-        "website": "https://frappe.io/hr"
-      },
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/hrms/public/images/frappe-hr-logo.svg",
-        "screenshots": [
-          "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/.github/hrms-hero.png"
-        ]
-      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/.github/hrms-hero.png"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,
@@ -226,19 +218,27 @@
       }
     },
     {
-      "slug": "helpdesk",
       "name": "helpdesk",
       "title": "Helpdesk",
       "description": "Customer Service Software",
-      "repository": "https://github.com/frappe/helpdesk",
+      "repo": "https://github.com/frappe/helpdesk",
+      "logo_url": "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/desk/public/favicon.svg",
+      "website": "https://frappe.io/helpdesk",
+      "documentation": "",
+      "categories": [
+        "CRM & Support"
+      ],
+      "category": "Applications",
+      "stars": 0,
+      "releases": "apps/helpdesk.json",
       "license": "other",
-      "min_frappe_version": "14.0.0",
       "frappe_versions": [
         "14",
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "14.0.0",
       "install_branches": {
         "14": "version-14",
         "15": "version-15",
@@ -248,10 +248,6 @@
       "required_apps": [
         "frappe",
         "telephony"
-      ],
-      "category": "Applications",
-      "categories": [
-        "CRM & Support"
       ],
       "tags": [
         "customer-support",
@@ -265,15 +261,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {
-        "website": "https://frappe.io/helpdesk"
-      },
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/desk/public/favicon.svg",
-        "screenshots": [
-          "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/.github/Hero2.png"
-        ]
-      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/.github/Hero2.png"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,
@@ -282,18 +272,27 @@
       }
     },
     {
-      "slug": "insights",
       "name": "insights",
       "title": "Insights",
       "description": "Powerful Reporting Tool for Frappe Apps",
-      "repository": "https://github.com/frappe/insights",
+      "repo": "https://github.com/frappe/insights",
+      "logo_url": "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/frontend/public/insights-logo.png",
+      "website": "https://frappe.io/insights",
+      "documentation": "",
+      "categories": [
+        "Analytics & AI",
+        "Business & Operations"
+      ],
+      "category": "Applications",
+      "stars": 0,
+      "releases": "apps/insights.json",
       "license": "other",
-      "min_frappe_version": "15.0.0",
       "frappe_versions": [
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "15.0.0",
       "install_branches": {
         "15": "version-3",
         "16": "version-3",
@@ -301,11 +300,6 @@
       },
       "required_apps": [
         "frappe"
-      ],
-      "category": "Applications",
-      "categories": [
-        "Analytics & AI",
-        "Business & Operations"
       ],
       "tags": [
         "analytics",
@@ -319,15 +313,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {
-        "website": "https://frappe.io/insights"
-      },
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/frontend/public/insights-logo.png",
-        "screenshots": [
-          "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/.github/hero-image.png"
-        ]
-      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/.github/hero-image.png"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,
@@ -336,18 +324,26 @@
       }
     },
     {
-      "slug": "studio",
       "name": "studio",
       "title": "Studio",
       "description": "Low-code app builder for Frappe Framework",
-      "repository": "https://github.com/frappe/studio",
+      "repo": "https://github.com/frappe/studio",
+      "logo_url": "https://raw.githubusercontent.com/frappe/studio/refs/heads/develop/frontend/public/studio-logo.svg",
+      "website": "",
+      "documentation": "",
+      "categories": [
+        "Business & Operations"
+      ],
+      "category": "Developer Tools",
+      "stars": 0,
+      "releases": "apps/studio.json",
       "license": "MIT",
-      "min_frappe_version": "15.0.0",
       "frappe_versions": [
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "15.0.0",
       "install_branches": {
         "15": "develop",
         "16": "develop",
@@ -355,10 +351,6 @@
       },
       "required_apps": [
         "frappe"
-      ],
-      "category": "Developer Tools",
-      "categories": [
-        "Business & Operations"
       ],
       "tags": [
         "app-builder",
@@ -372,13 +364,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {},
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/studio/refs/heads/develop/frontend/public/studio-logo.svg",
-        "screenshots": [
-          "https://github.com/user-attachments/assets/2177dba2-2d4d-4c4b-95bd-bdd6c875278e"
-        ]
-      },
+      "screenshots": [
+        "https://github.com/user-attachments/assets/2177dba2-2d4d-4c4b-95bd-bdd6c875278e"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,
@@ -387,19 +375,27 @@
       }
     },
     {
-      "slug": "wiki",
       "name": "wiki",
       "title": "Wiki",
       "description": "Simple Wiki App",
-      "repository": "https://github.com/frappe/wiki",
+      "repo": "https://github.com/frappe/wiki",
+      "logo_url": "https://raw.githubusercontent.com/frappe/wiki/refs/heads/develop/wiki/public/images/frappe-wiki-logo.svg",
+      "website": "https://frappe.io/wiki",
+      "documentation": "",
+      "categories": [
+        "Utilities"
+      ],
+      "category": "Applications",
+      "stars": 0,
+      "releases": "apps/wiki.json",
       "license": "MIT",
-      "min_frappe_version": "14.0.0",
       "frappe_versions": [
         "14",
         "15",
         "16",
         "develop"
       ],
+      "min_frappe_version": "14.0.0",
       "install_branches": {
         "14": "version-14",
         "15": "version-3",
@@ -408,10 +404,6 @@
       },
       "required_apps": [
         "frappe"
-      ],
-      "category": "Applications",
-      "categories": [
-        "Utilities"
       ],
       "tags": [
         "documentation",
@@ -425,15 +417,9 @@
         "bench --site [site-name] migrate",
         "bench restart"
       ],
-      "links": {
-        "website": "https://frappe.io/wiki"
-      },
-      "media": {
-        "icon": "https://raw.githubusercontent.com/frappe/wiki/refs/heads/develop/wiki/public/images/frappe-wiki-logo.svg",
-        "screenshots": [
-          "https://frappe.io/files/W1%20(1).webp"
-        ]
-      },
+      "screenshots": [
+        "https://frappe.io/files/W1%20(1).webp"
+      ],
       "meta": {
         "source": "extracted",
         "verified": false,

@@ -126,7 +126,7 @@ async function main() {
   }
 
   if (screenshot && screenshot !== "_No response_") {
-    app.media.screenshots = [screenshot];
+    app.screenshots = [screenshot];
   }
 
   // Write markdown comment
@@ -139,13 +139,13 @@ async function main() {
   const descStr = (app.description || "").replace(/\n/g, " ");
 
   const mediaPreview = [];
-  if (app.media?.icon)
+  if (app.logo_url)
     mediaPreview.push(
-      `**Icon:** <br><img src="${app.media.icon}" height="50" align="top"/>`,
+      `**Icon:** <br><img src="${app.logo_url}" height="50" align="top"/>`,
     );
-  if (app.media?.screenshots?.[0])
+  if (app.screenshots?.[0])
     mediaPreview.push(
-      `**Screenshot:** <br><img src="${app.media.screenshots[0]}" width="500"/>`,
+      `**Screenshot:** <br><img src="${app.screenshots[0]}" width="500"/>`,
     );
 
   const { errors, warnings } = await validateSingleApp(app);
@@ -177,7 +177,7 @@ We have automatically extracted your app's details from the repository. Please r
 | **App Name** | \`${app.name}\` |
 | **Title** | ${app.title} |
 | **Description** | ${descStr} |
-| **Repository** | ${app.repository} |
+| **Repository** | ${app.repo} |
 | **Versions** | ${app.frappe_versions.join(", ")} |
 | **Min Version** | ${app.min_frappe_version || "Not specified"} |
 | **License** | ${app.license} |

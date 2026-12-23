@@ -1,30 +1,35 @@
 /**
  * GET /api/apps/:slug
- * Returns full app details by slug from /apps/{slug}.json
+ * Returns full app details from /apps.json matched by name (or kebab-case slug)
  */
 
-import schema from '../../../shared/app.schema.json'
 import { jsonResponse } from '../../../shared/http'
-
-const SLUG_PATTERN = new RegExp(schema.properties.slug.pattern)
+import type { App } from '../../../shared/types'
 
 export const onRequestGet: PagesFunction<Record<string, unknown>, 'slug'> = async ({ request, params }) => {
   const { slug } = params
   const url = new URL(request.url)
 
-  if (!slug || typeof slug !== 'string' || !SLUG_PATTERN.test(slug)) {
-    return jsonResponse({ error: 'Invalid slug' }, 400, 'public, max-age=300')
+  if (!slug || typeof slug !== 'string' || !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(slug)) {
+    return jsonResponse({ error: 'Invalid app name' }, 400, 'public, max-age=300')
   }
 
   try {
-    const assetUrl = new URL(`/apps/${slug}.json`, url.origin)
+    const assetUrl = new URL('/apps.json', url.origin)
     const res = await fetch(assetUrl.toString())
 
     if (!res.ok) {
+      return jsonResponse({ error: 'Registry unavailable' }, 503, 'public, max-age=60')
+    }
+
+    const apps = (await res.json()) as App[]
+    const normalized = slug.replace(/-/g, '_')
+    const app = apps.find((entry) => entry.name === slug || entry.name === normalized)
+
+    if (!app) {
       return jsonResponse({ error: `App "${slug}" not found` }, 404, 'public, max-age=300')
     }
 
-    const app = await res.json()
     return jsonResponse(app, 200, 'public, max-age=300')
   } catch {
     return jsonResponse({ error: 'Internal error' }, 500, 'public, max-age=300')

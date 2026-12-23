@@ -1,24 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { App } from "../shared/types";
+import { formatApp as sharedFormatApp } from "./format-apps.js";
+import { getAllowedFrappeVersions, readAppsRegistry } from "./schema.js";
 
 const ROOT = process.cwd();
 const INDEX_DIR = path.join(ROOT, "index");
-
-import type { App } from "../shared/types";
-import { formatApp as sharedFormatApp } from "./format-apps.js";
-import {
-  APPS_DIR,
-  getAllowedFrappeVersions,
-  listAppFiles,
-  readJson as readJsonFile,
-} from "./schema.js";
-
-// ──────────────────────────────────────────────
-// Helpers
-// ──────────────────────────────────────────────
-function readJson(filePath: string): App {
-  return readJsonFile(filePath) as App;
-}
 
 function writeJson(filePath: string, data: Record<string, any>): void {
   if (fs.existsSync(filePath)) {
@@ -48,40 +35,28 @@ function formatApp(app: App): App {
   return sharedFormatApp(app) as App;
 }
 
-// ──────────────────────────────────────────────
-// Ensure output directory exists
-// ──────────────────────────────────────────────
 if (!fs.existsSync(INDEX_DIR)) {
   fs.mkdirSync(INDEX_DIR, { recursive: true });
 }
 
-// ──────────────────────────────────────────────
-// Load apps
-// ──────────────────────────────────────────────
-const files = listAppFiles();
-
-const apps: App[] = files
-  .map((file) => readJson(path.join(APPS_DIR, file)))
-  .sort((a, b) => a.title.localeCompare(b.title));
+const apps: App[] = (readAppsRegistry() as App[]).sort((a, b) =>
+  a.title.localeCompare(b.title),
+);
 
 const generatedAt = new Date().toISOString();
 const appSummaries = apps.map(formatApp);
 
 console.log(`\n📦 Generating index for ${apps.length} app(s)…\n`);
 
-// ──────────────────────────────────────────────
-// index/apps.json — full list of all apps
-// ──────────────────────────────────────────────
+// index/apps.json — wrapped registry list for the Brewery frontend
 writeJson(path.join(INDEX_DIR, "apps.json"), {
   generated_at: generatedAt,
   count: appSummaries.length,
   apps: appSummaries,
 });
 
-// ──────────────────────────────────────────────
 // index/categories.json — grouped by category
-// ──────────────────────────────────────────────
-const categoryMap: Record<string, ReturnType<typeof formatApp>[]> = {};
+const categoryMap: Record<string, App[]> = {};
 
 for (const app of apps) {
   for (const category of app.categories ?? []) {
@@ -103,14 +78,12 @@ writeJson(path.join(INDEX_DIR, "categories.json"), {
     })),
 });
 
-// ──────────────────────────────────────────────
-// index/frappe-{14,15,16}.json — filtered by version
-// ──────────────────────────────────────────────
+// index/frappe-{14,15,16,develop}.json — filtered by version
 const frappeVersions = getAllowedFrappeVersions();
 
 for (const version of frappeVersions) {
   const compatibleApps = apps
-    .filter((app) => app.frappe_versions.includes(version))
+    .filter((app) => (app.frappe_versions ?? []).includes(version))
     .map(formatApp);
 
   writeJson(path.join(INDEX_DIR, `frappe-${version}.json`), {
@@ -121,9 +94,7 @@ for (const version of frappeVersions) {
   });
 }
 
-// ──────────────────────────────────────────────
 // index/stats.json — aggregate statistics
-// ──────────────────────────────────────────────
 writeJson(path.join(INDEX_DIR, "stats.json"), {
   generated_at: generatedAt,
   total_apps: apps.length,
@@ -131,7 +102,7 @@ writeJson(path.join(INDEX_DIR, "stats.json"), {
   by_frappe_version: frappeVersions.reduce<Record<string, number>>(
     (acc, version) => {
       acc[version] = apps.filter((app) =>
-        app.frappe_versions.includes(version),
+        (app.frappe_versions ?? []).includes(version),
       ).length;
       return acc;
     },

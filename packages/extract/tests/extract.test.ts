@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   extractAppLogoFromHooks,
+  extractFrappeDependencies,
+  extractInitVersion,
+  extractPyprojectVersion,
   resolveAssetPath,
 } from "../src/index.js";
 
@@ -85,4 +88,37 @@ add_to_apps_screen = [
 test("extractAppLogoFromHooks returns null when neither hook is present", () => {
   assert.equal(extractAppLogoFromHooks('app_title = "Demo"', "demo"), null);
   assert.equal(extractAppLogoFromHooks("", "demo"), null);
+});
+
+test("extracts package version from pyproject.toml and __init__.py", () => {
+  const pyproject = `
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+
+[project]
+name = "helpdesk"
+version = "1.27.0"
+
+[tool.some-other]
+version = "9.9.9"
+`;
+  assert.equal(extractPyprojectVersion(pyproject), "1.27.0");
+  assert.equal(extractInitVersion('__version__ = "2.3.4"\n'), "2.3.4");
+  assert.equal(extractPyprojectVersion('[project]\nname = "demo"\n'), null);
+});
+
+test("extracts frappe_core and dependencies from tool.bench.frappe-dependencies", () => {
+  const pyproject = `
+[project]
+name = "helpdesk"
+version = "1.27.0"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.109.0,<17.0.0"
+telephony = ">=0.0.1,<1.0.0"
+`;
+  assert.deepEqual(extractFrappeDependencies(pyproject), {
+    frappeCore: ">=15.109.0,<17.0.0",
+    dependencies: { telephony: ">=0.0.1,<1.0.0" },
+  });
 });

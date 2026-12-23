@@ -75,3 +75,37 @@ export async function getCurrentBranch(
   const branch = result.stdout.trim();
   return branch || null;
 }
+
+/**
+ * List remote git tag names via `git ls-remote --tags --refs`.
+ */
+export async function getRemoteTags(
+  repoUrl: string,
+  git: GitRunner = systemGitRunner,
+  cwd: string = process.cwd(),
+): Promise<string[]> {
+  const result = await git(["ls-remote", "--tags", "--refs", "--", repoUrl], cwd);
+  if (result.exitCode !== 0) {
+    throw new Error(
+      `Failed to query repository tags using git ls-remote: ${result.stderr || result.stdout}`,
+    );
+  }
+  return result.stdout
+    .split("\n")
+    .filter((line) => line.includes("refs/tags/"))
+    .map((line) => line.split("refs/tags/")[1].trim())
+    .filter(Boolean);
+}
+
+/**
+ * Resolve the full HEAD commit SHA of a local git checkout.
+ */
+export async function getHeadCommit(
+  localPath: string,
+  git: GitRunner = systemGitRunner,
+): Promise<string | null> {
+  const result = await git(["rev-parse", "HEAD"], localPath);
+  if (result.exitCode !== 0) return null;
+  const sha = result.stdout.trim().toLowerCase();
+  return /^[a-f0-9]{40}$/.test(sha) ? sha : null;
+}

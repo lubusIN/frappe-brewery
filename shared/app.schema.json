@@ -1,36 +1,27 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://frappe-brewery.lubus.in/scripts/app.schema.json",
+  "$id": "https://frappe-brewery.lubus.in/shared/app.schema.json",
   "title": "Frappe App",
-  "description": "Schema for a Frappe Brewery entry",
+  "description": "Schema for a Frappe Marketplace & Brewery app entry in apps.json",
   "type": "object",
   "required": [
-    "slug",
     "name",
     "title",
     "description",
-    "repository",
-    "license",
-    "frappe_versions",
-    "min_frappe_version",
-    "install_branches",
-    "required_apps",
-    "category",
+    "repo",
+    "logo_url",
+    "website",
+    "documentation",
     "categories",
-    "install_commands",
-    "meta"
+    "category",
+    "stars",
+    "releases"
   ],
   "additionalProperties": false,
   "properties": {
-    "slug": {
-      "type": "string",
-      "description": "URL-friendly unique identifier (must match filename)",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-      "minLength": 1
-    },
     "name": {
       "type": "string",
-      "description": "Python package name (snake_case)",
+      "description": "Unique Python package name (snake_case)",
       "pattern": "^[a-z][a-z0-9_]*$",
       "minLength": 1
     },
@@ -42,18 +33,89 @@
     "description": {
       "type": "string",
       "description": "Short description of what the app does",
-      "minLength": 10,
+      "minLength": 1,
       "maxLength": 500
     },
-    "repository": {
+    "repo": {
       "type": "string",
       "description": "Public GitHub repository URL",
       "format": "uri"
     },
+    "logo_url": {
+      "type": "string",
+      "description": "Direct URL to a square PNG or SVG app logo"
+    },
+    "website": {
+      "type": "string",
+      "description": "App or project homepage URL"
+    },
+    "documentation": {
+      "type": "string",
+      "description": "Official documentation URL"
+    },
+    "categories": {
+      "type": "array",
+      "description": "Allowed category tags shown in the UI",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Accounting & Finance",
+          "Analytics & AI",
+          "Business & Operations",
+          "CRM & Support",
+          "Developer Tools",
+          "E-Commerce & Retail",
+          "Human Resources",
+          "Industry Specific",
+          "Marketing",
+          "Mobile",
+          "Website & Themes",
+          "Utilities"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary Marketplace category",
+      "enum": [
+        "Applications",
+        "Compliance",
+        "Developer Tools",
+        "Extensions",
+        "Integrations",
+        "Utilities"
+      ]
+    },
+    "stars": {
+      "type": "integer",
+      "description": "GitHub repository star count",
+      "minimum": 0,
+      "default": 0
+    },
+    "releases": {
+      "type": "string",
+      "description": "Relative path to the release manifest (apps/<name>.json)",
+      "pattern": "^apps/[a-z][a-z0-9_]*\\.json$"
+    },
     "license": {
       "type": "string",
       "description": "SPDX license identifier",
-      "enum": ["MIT", "Apache-2.0", "GPL-3.0", "LGPL-3.0", "AGPL-3.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "proprietary", "other"]
+      "enum": [
+        "MIT",
+        "Apache-2.0",
+        "GPL-3.0",
+        "LGPL-3.0",
+        "AGPL-3.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC",
+        "MPL-2.0",
+        "proprietary",
+        "other"
+      ]
     },
     "frappe_versions": {
       "type": "array",
@@ -94,42 +156,6 @@
         "const": "frappe"
       }
     },
-    "category": {
-      "type": "string",
-      "description": "Primary Marketplace category",
-      "enum": [
-        "Applications",
-        "Compliance",
-        "Developer Tools",
-        "Extensions",
-        "Integrations",
-        "Utilities"
-      ]
-    },
-    "categories": {
-      "type": "array",
-      "description": "Allowed category list",
-      "items": {
-        "type": "string",
-        "enum": [
-          "Accounting & Finance",
-          "Analytics & AI",
-          "Business & Operations",
-          "CRM & Support",
-          "Developer Tools",
-          "E-Commerce & Retail",
-          "Human Resources",
-          "Industry Specific",
-          "Marketing",
-          "Mobile",
-          "Website & Themes",
-          "Utilities"
-        ]
-      },
-      "minItems": 1,
-      "maxItems": 4,
-      "uniqueItems": true
-    },
     "tags": {
       "type": "array",
       "description": "Free-form tags for discoverability",
@@ -150,47 +176,19 @@
       },
       "minItems": 1
     },
-    "links": {
-      "type": "object",
-      "description": "Useful links for the app",
-      "additionalProperties": false,
-      "properties": {
-        "docs": {
-          "type": "string",
-          "format": "uri",
-          "description": "Documentation URL"
-        },
-        "demo": {
-          "type": "string",
-          "format": "uri",
-          "description": "Live demo URL"
-        },
-        "website": {
-          "type": "string",
-          "format": "uri",
-          "description": "Official website URL"
-        }
-      }
+    "demo": {
+      "type": "string",
+      "description": "Live demo URL",
+      "format": "uri"
     },
-    "media": {
-      "type": "object",
-      "description": "Visual assets",
-      "additionalProperties": false,
-      "properties": {
-        "icon": {
-          "type": "string",
-          "description": "URL to app icon (square, min 128x128)"
-        },
-        "screenshots": {
-          "type": "array",
-          "description": "URLs to screenshots",
-          "items": {
-            "type": "string",
-            "format": "uri"
-          },
-          "default": []
-        }
-      }
+    "screenshots": {
+      "type": "array",
+      "description": "URLs to screenshots",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "default": []
     },
     "meta": {
       "type": "object",

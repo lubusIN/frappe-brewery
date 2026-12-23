@@ -1,57 +1,49 @@
 {
-  "slug": "hrms",
   "name": "hrms",
-  "title": "Frappe HR",
-  "description": "Modern HR and Payroll Software",
-  "repository": "https://github.com/frappe/hrms",
-  "license": "other",
-  "min_frappe_version": "14.0.0",
-  "frappe_versions": [
-    "14",
-    "15",
-    "16",
-    "develop"
-  ],
-  "install_branches": {
-    "14": "version-14",
-    "15": "version-15",
-    "16": "version-16",
-    "develop": "develop"
-  },
-  "required_apps": [
-    "frappe",
-    "erpnext"
-  ],
-  "category": "Applications",
-  "categories": [
-    "Business & Operations",
-    "Human Resources"
-  ],
-  "tags": [
-    "attendance",
-    "employee",
-    "exits",
-    "frappe-framework"
-  ],
-  "install_commands": [
-    "bench get-app hrms",
-    "bench --site [site-name] install-app hrms",
-    "bench --site [site-name] migrate",
-    "bench restart"
-  ],
-  "links": {
-    "website": "https://frappe.io/hr"
-  },
-  "media": {
-    "icon": "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/hrms/public/images/frappe-hr-logo.svg",
-    "screenshots": [
-      "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/.github/hrms-hero.png"
-    ]
-  },
-  "meta": {
-    "source": "extracted",
-    "verified": false,
-    "status": "active",
-    "added_at": "2026-12-23"
-  }
+  "releases": [
+    {
+      "version": "16.62.0",
+      "branch": "version-16",
+      "commit": "e1cfb4c16c6370ef857a32c7898effe4c5387c2d",
+      "frappe_core": ">=16.60.0,<17.0.0",
+      "dependencies": {
+        "erpnext": ">=16.50.0,<17.0.0"
+      },
+      "channel": "stable"
+    },
+    {
+      "version": "15.64.14",
+      "branch": "version-15",
+      "commit": "d3234063835fc4d1612ba0db2e2ce3ad7211a7b2",
+      "frappe_core": ">=15.0.0,<16.0.0",
+      "dependencies": {
+        "erpnext": ">=15.0.0,<16.0.0"
+      },
+      "channel": "stable"
+    },
+    {
+      "version": "14.38.2",
+      "branch": "version-14",
+      "commit": "7e7855a529b1a3bad44e0d4dd207cc6435215b10",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "0.0.1",
+      "branch": "develop",
+      "commit": "ead75c60bf6036d4070ad873afc7b7ea4a53f4a8",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "17.0.0-dev",
+      "branch": "develop",
+      "commit": "740d08f52b48adebb2e44ceae254a21861c2a7dc",
+      "frappe_core": ">=17.0.0-dev,<18.0.0",
+      "dependencies": {
+        "erpnext": ">=17.0.0-dev,<18.0.0"
+      },
+      "channel": "nightly"
+    }
+  ]
 }

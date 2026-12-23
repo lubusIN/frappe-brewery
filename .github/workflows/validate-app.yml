@@ -3,6 +3,7 @@ name: Validate App Submission
 on:
   pull_request:
     paths:
+      - "apps.json"
       - "apps/**/*.json"
       - "packages/**"
       - "scripts/**"

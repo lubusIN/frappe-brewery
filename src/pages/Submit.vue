@@ -46,11 +46,17 @@ const requiredFields = [
 ]
 
 const schemaExample = `{
-  "slug": "my-app",
   "name": "my_app",
   "title": "My App",
   "description": "What your app does.",
-  "repository": "https://github.com/your-org/my-app",
+  "repo": "https://github.com/your-org/my-app",
+  "logo_url": "https://raw.githubusercontent.com/your-org/my-app/main/my_app/public/logo.svg",
+  "website": "https://example.com",
+  "documentation": "https://docs.example.com",
+  "categories": ["Utilities"],
+  "category": "Applications",
+  "stars": 0,
+  "releases": "apps/my_app.json",
   "license": "MIT",
   "frappe_versions": ["15", "16", "develop"],
   "min_frappe_version": "15.0.0",
@@ -60,8 +66,6 @@ const schemaExample = `{
     "develop": "develop"
   },
   "required_apps": ["frappe"],
-  "category": "Applications",
-  "categories": ["Utilities"],
   "tags": ["awesome", "tool"],
   "install_commands": [
     "bench get-app https://github.com/your-org/my-app",

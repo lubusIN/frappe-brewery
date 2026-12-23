@@ -1,58 +1,89 @@
 {
-  "slug": "erpnext",
   "name": "erpnext",
-  "title": "ERPNext",
-  "description": "\"",
-  "repository": "https://github.com/frappe/erpnext",
-  "license": "other",
-  "min_frappe_version": "14.0.0",
-  "frappe_versions": [
-    "14",
-    "15",
-    "16",
-    "develop"
-  ],
-  "install_branches": {
-    "14": "version-14",
-    "15": "version-15",
-    "16": "version-16",
-    "develop": "develop"
-  },
-  "required_apps": [
-    "frappe"
-  ],
-  "category": "Applications",
-  "categories": [
-    "Accounting & Finance",
-    "CRM & Support",
-    "Business & Operations",
-    "Industry Specific"
-  ],
-  "tags": [
-    "accounting",
-    "asset-management",
-    "crm",
-    "distribution"
-  ],
-  "install_commands": [
-    "bench get-app erpnext",
-    "bench --site [site-name] install-app erpnext",
-    "bench --site [site-name] migrate",
-    "bench restart"
-  ],
-  "links": {
-    "website": "https://frappe.io/erpnext"
-  },
-  "media": {
-    "icon": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
-    "screenshots": [
-      "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
-    ]
-  },
-  "meta": {
-    "source": "extracted",
-    "verified": false,
-    "status": "active",
-    "added_at": "2026-12-23"
-  }
+  "releases": [
+    {
+      "version": "16.64.0",
+      "branch": "version-16",
+      "commit": "d22758970c61af330a666f1e2720eb8ed78750c4",
+      "frappe_core": ">=16.60.0,<17.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "15.129.3",
+      "branch": "version-15",
+      "commit": "cd8b39d3787f17594137fa5a09a24ccd09989d6a",
+      "frappe_core": ">=15.111.0,<16.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "14.92.15",
+      "branch": "version-14",
+      "commit": "bf3fbb938848ccf64423eb660188bbf1481e60d1",
+      "frappe_core": ">=14.0.0,<15.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "13.55.2",
+      "branch": "version-13",
+      "commit": "37e00a66da7f38107ee31141c43154a4615ff568",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "12.31.0",
+      "branch": "version-12",
+      "commit": "d6da1a93ae43b3ceb7f2088d4d2d00d99b4f391f",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "11.1.77",
+      "branch": "version-11",
+      "commit": "927d14e021550e97621ad2bc527a11025603f3af",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "10.1.81",
+      "branch": "master",
+      "commit": "898977bda8ed0084b560fa4b23323eb13c2cf226",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "9.2.24",
+      "branch": "master",
+      "commit": "537db4c2c794f5327e6f2edc2dc8f63e6730f338",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "8.11.6",
+      "branch": "master",
+      "commit": "a0b85cd1ec0ad2e404226f01d86e66647a9663fe",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "7.2.32",
+      "branch": "master",
+      "commit": "c4894a5287443b04895b60ad38e9ea483c03fbcf",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "6.27.26",
+      "branch": "master",
+      "commit": "6060499ef2394ee88a77c643478463a53cfc3e92",
+      "frappe_core": ">=14.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "17.0.0-dev",
+      "branch": "develop",
+      "commit": "e8178ccbdb3f021636f43a4f0e7c47d9ea9218d6",
+      "frappe_core": ">=17.0.0-dev,<18.0.0",
+      "channel": "nightly"
+    }
+  ]
 }

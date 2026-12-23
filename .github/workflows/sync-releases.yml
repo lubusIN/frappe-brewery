@@ -1,0 +1,36 @@
+name: Sync App Releases
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registry-writes
+  cancel-in-progress: false
+
+jobs:
+  sync-releases:
+    name: Sync release manifests in apps/
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Environment
+        uses: ./.github/actions/setup-env
+
+      - name: Sync releases
+        run: npm run brewery:sync-releases
+
+      - name: Commit updated release manifests
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: sync app releases [skip ci]"
+          file_pattern: "apps/*.json"

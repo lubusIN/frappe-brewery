@@ -18,7 +18,7 @@ const allAppsCategory = computed<CategoryEntry>(() => {
   const allApps = new Map<string, any>()
   for (const cat of allCategories.value) {
     for (const app of cat.apps) {
-      allApps.set(app.slug, app)
+      allApps.set(app.name, app)
     }
   }
   return {
@@ -142,7 +142,7 @@ onMounted(async () => {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            <AppCard v-for="app in activeCategory.apps" :key="app.slug" :app="app">
+            <AppCard v-for="app in activeCategory.apps" :key="app.name" :app="app">
               <template #footer>
                 <Badge v-for="v in app.frappe_versions" :key="v" theme="gray" :label="formatFrappeVersionBadge(v)" class="font-mono" />
                 <span class="ml-auto text-xs text-ink-gray-3">{{ app.license }}</span>

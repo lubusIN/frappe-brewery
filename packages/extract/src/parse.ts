@@ -222,6 +222,68 @@ export function extractPyprojectName(pyprojectContent: string): string | null {
 }
 
 /**
+ * Extract package version from the `[project]` table of `pyproject.toml`.
+ */
+export function extractPyprojectVersion(pyprojectContent: string): string | null {
+  const sectionMatch = pyprojectContent.match(
+    /^\[project\][ \t]*\r?\n([\s\S]*?)(?=^\[|(?![\s\S]))/m,
+  );
+  if (!sectionMatch) return null;
+  const versionMatch = sectionMatch[1].match(
+    /^[ \t]*version\s*=\s*["']([^"']+)["']/m,
+  );
+  return versionMatch?.[1]?.trim() || null;
+}
+
+/**
+ * Extract `__version__` from a Frappe app's `<app>/__init__.py` file.
+ */
+export function extractInitVersion(initContent: string): string | null {
+  const match = initContent.match(
+    /^[ \t]*__version__\s*=\s*["']([^"']+)["']/m,
+  );
+  return match?.[1]?.trim() || null;
+}
+
+/**
+ * Extract `[tool.bench.frappe-dependencies]` from `pyproject.toml`.
+ * Returns `frappeCore` (the `frappe` constraint string, if declared) and
+ * `dependencies` (all other Frappe app constraints).
+ */
+export function extractFrappeDependencies(pyprojectContent: string): {
+  frappeCore: string | null;
+  dependencies: Record<string, string>;
+} {
+  let frappeCore: string | null = null;
+  const dependencies: Record<string, string> = {};
+
+  const sectionMatch = pyprojectContent.match(
+    /^\[tool\.bench\.frappe-dependencies\][ \t]*\r?\n([\s\S]*?)(?=^\[|(?![\s\S]))/m,
+  );
+  if (!sectionMatch) {
+    return { frappeCore, dependencies };
+  }
+
+  for (const rawLine of sectionMatch[1].split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const match = line.match(
+      /^([a-zA-Z0-9_-]+)\s*=\s*(?:\{\s*version\s*=\s*)?["']([^"']+)["']/,
+    );
+    if (!match) continue;
+    const key = match[1].replace(/-/g, "_");
+    const constraint = match[2].trim();
+    if (key === "frappe") {
+      frappeCore = constraint;
+    } else {
+      dependencies[key] = constraint;
+    }
+  }
+
+  return { frappeCore, dependencies };
+}
+
+/**
  * Extract license string from `pyproject.toml` (supports inline string and `{ text = "..." }`).
  */
 export function extractPyprojectLicense(pyprojectContent: string): string | null {

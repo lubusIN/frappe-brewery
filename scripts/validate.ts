@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "url";
 import Ajv from "ajv";
@@ -11,17 +12,17 @@ import {
 import { inspectBranchCompatibility } from "./compatibility.js";
 import {
   APPS_DIR,
+  getReleaseSchema,
   getSchema,
   getAllowedCategories,
   getAllowedFrappeVersions,
   getAllowedPrimaryCategories,
-  listAppFiles,
+  readAppsRegistry,
   readJson,
 } from "./schema.js";
 
 async function checkUrlAccessible(url: string): Promise<boolean> {
   try {
-    // Some servers reject HEAD, so fallback to GET
     let res = await fetch(url, { method: "HEAD" });
     if (res.status === 405 || res.status === 403) {
       res = await fetch(url, { method: "GET" });
@@ -59,12 +60,12 @@ export async function checkValidFrappeApp(
 }
 
 // ──────────────────────────────────────────────
-// Setup AJV & Schema
+// Setup AJV & Schemas
 // ──────────────────────────────────────────────
-const schema = getSchema();
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
-const validateSchema = ajv.compile(schema as object);
+const validateSchema = ajv.compile(getSchema() as object);
+const validateReleaseSchema = ajv.compile(getReleaseSchema() as object);
 
 const allowedPrimaryCategories = getAllowedPrimaryCategories();
 const allowedCategories = getAllowedCategories();
@@ -83,11 +84,28 @@ export function validateAppAgainstSchema(app: any): {
   return { valid: false, errors };
 }
 
-// ──────────────────────────────────────────────
+export function validateReleaseManifest(
+  manifest: any,
+  expectedName?: string,
+): { valid: boolean; errors: string[] } {
+  const errors: string[] = [];
+  if (!validateReleaseSchema(manifest)) {
+    for (const e of validateReleaseSchema.errors ?? []) {
+      errors.push(`${e.instancePath || "(root)"}: ${e.message}`);
+    }
+  }
+  if (expectedName && manifest?.name !== expectedName) {
+    errors.push(
+      `manifest name "${manifest?.name}" must match filename "${expectedName}.json"`,
+    );
+  }
+  return { valid: errors.length === 0, errors };
+}
 
+// ──────────────────────────────────────────────
 export async function validateSingleApp(
   app: any,
-  expectedSlug?: string,
+  options: { checkManifest?: boolean } = {},
 ): Promise<{ errors: string[]; warnings: string[] }> {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -103,21 +121,22 @@ export async function validateSingleApp(
     }
   }
 
-  const slug = app.slug as string;
   const name = app.name as string;
-  const repository = app.repository as string;
+  const repo = app.repo as string;
   const required_apps = (app.required_apps as string[]) || [];
   const frappe_versions = (app.frappe_versions as string[]) || [];
-  const install_branches = app.install_branches as Record<string, string>;
+  const install_branches = app.install_branches as
+    | Record<string, string>
+    | undefined;
   const category = app.category as string;
   const categories = (app.categories as string[]) || [];
   const tags = (app.tags as string[]) || [];
-  const media = app.media as
-    | { icon?: string; screenshots?: string[] }
-    | undefined;
-  const links = app.links as { docs?: string } | undefined;
+  const logoUrl = app.logo_url as string | undefined;
+  const screenshots = (app.screenshots as string[]) || [];
+  const docs = app.documentation as string | undefined;
+  const website = app.website as string | undefined;
+  const releasesPath = app.releases as string | undefined;
 
-  // Explicit check for limits
   if (categories.length > 4) {
     fail(
       `categories list exceeds the maximum limit of 4 (found ${categories.length})`,
@@ -127,26 +146,41 @@ export async function validateSingleApp(
     fail(`tags list exceeds the maximum limit of 4 (found ${tags.length})`);
   }
 
-  // slug must match filename
-  if (expectedSlug && slug !== expectedSlug) {
-    fail(`slug "${slug}" must match filename "${expectedSlug}.json"`);
+  if (releasesPath && releasesPath !== `apps/${name}.json`) {
+    fail(`releases path "${releasesPath}" must equal "apps/${name}.json"`);
+  }
+
+  if (options.checkManifest && name) {
+    const fullManifestPath = path.join(APPS_DIR, `${name}.json`);
+    if (!fs.existsSync(fullManifestPath)) {
+      fail(`missing release manifest at apps/${name}.json`);
+    } else {
+      try {
+        const manifest = readJson(fullManifestPath);
+        const res = validateReleaseManifest(manifest, name);
+        for (const err of res.errors) {
+          fail(`apps/${name}.json: ${err}`);
+        }
+      } catch (err) {
+        fail(`apps/${name}.json: ${(err as Error).message}`);
+      }
+    }
   }
 
   let parsedRepo: { owner: string; repo: string } | null = null;
   try {
-    parsedRepo = parseRepoUrl(repository);
+    parsedRepo = parseRepoUrl(repo);
   } catch {}
 
-  // repository must be a GitHub URL and valid app
-  if (!repository || !parsedRepo) {
-    fail(`repository must be a valid GitHub URL (got: ${repository})`);
+  if (!repo || !parsedRepo) {
+    fail(`repo must be a valid GitHub URL (got: ${repo})`);
   } else {
-    const isValidApp = await checkValidFrappeApp(repository, name);
+    const isValidApp = await checkValidFrappeApp(repo, name);
     if (!isValidApp) {
       fail(
-        `repository is either not public or not a valid Frappe app (missing ${name}/hooks.py on default branch)`,
+        `repo is either not public or not a valid Frappe app (missing ${name}/hooks.py on default branch)`,
       );
-    } else if (install_branches && frappe_versions) {
+    } else if (install_branches && frappe_versions.length > 0) {
       const matrix_keys = Object.keys(install_branches).sort();
       const sorted_versions = [...frappe_versions].sort();
       if (matrix_keys.join(",") !== sorted_versions.join(",")) {
@@ -156,7 +190,7 @@ export async function validateSingleApp(
       } else {
         let remoteBranches: Set<string> | null = null;
         try {
-          remoteBranches = new Set(await getRemoteBranches(repository));
+          remoteBranches = new Set(await getRemoteBranches(repo));
         } catch {
           fail(`failed to query repository branches using git ls-remote`);
         }
@@ -171,10 +205,6 @@ export async function validateSingleApp(
               );
               continue;
             }
-            if (!owner || !repoName) continue;
-
-            // Develop compatibility is intentionally optimistic: prefer an
-            // app's develop branch, then allow its stable/default branch.
             if (version === "develop") continue;
 
             try {
@@ -206,44 +236,35 @@ export async function validateSingleApp(
     }
   }
 
-  // required_apps must include "frappe"
-  if (!required_apps.includes("frappe")) {
+  if (required_apps.length > 0 && !required_apps.includes("frappe")) {
     fail(`required_apps must include "frappe"`);
   }
 
-  // primary category must be from the allowed Marketplace list
   if (!category || !allowedPrimaryCategories.includes(category)) {
     fail(
       `unknown primary category "${category}" — allowed: ${allowedPrimaryCategories.join(", ")}`,
     );
   }
 
-  // categories must be from the allowed list
-  for (const category of categories) {
-    if (
-      !allowedCategories.includes(
-        category as (typeof allowedCategories)[number],
-      )
-    ) {
+  for (const cat of categories) {
+    if (!allowedCategories.includes(cat)) {
       fail(
-        `unknown category "${category}" — allowed: ${allowedCategories.join(", ")}`,
+        `unknown category "${cat}" — allowed: ${allowedCategories.join(", ")}`,
       );
     }
   }
 
-  // Network check 2: App logo/icon URL
-  if (!media?.icon) {
-    fail(`app logo/icon (media.icon) is mandatory`);
+  if (!logoUrl) {
+    fail(`app logo (logo_url) is mandatory`);
   } else {
-    const isIconValid = await checkUrlAccessible(media.icon);
-    if (!isIconValid)
-      fail(`app logo/icon URL is not accessible: ${media.icon}`);
+    const isIconValid = await checkUrlAccessible(logoUrl);
+    if (!isIconValid) {
+      fail(`app logo_url is not accessible: ${logoUrl}`);
+    }
   }
 
-  // Network check 3: Screenshots
-  const screenshots = media?.screenshots || [];
   if (screenshots.length < 1) {
-    fail(`at least 1 screenshot is mandatory in media.screenshots`);
+    warn(`no screenshots provided`);
   } else {
     if (screenshots.length < 2) {
       warn(`2 screenshots are recommended (found ${screenshots.length})`);
@@ -254,22 +275,18 @@ export async function validateSingleApp(
     }
   }
 
-  if (!links?.docs) {
-    warn(`no docs link provided`);
+  if (!docs) {
+    warn(`no documentation link provided`);
   }
-  // Verify links.website is accessible if present
-  if (
-    app.links?.website &&
-    typeof app.links.website === "string" &&
-    app.links.website.trim() !== ""
-  ) {
+
+  if (website && website.trim() !== "") {
     try {
-      const accessible = await checkUrlAccessible(app.links.website);
+      const accessible = await checkUrlAccessible(website);
       if (!accessible) {
-        warn(`website ${app.links.website} could not be accessed`);
+        warn(`website ${website} could not be accessed`);
       }
     } catch {
-      warn(`website ${app.links.website} could not be accessed`);
+      warn(`website ${website} could not be accessed`);
     }
   }
 
@@ -281,61 +298,54 @@ export async function validateSingleApp(
 // ──────────────────────────────────────────────
 export async function main() {
   const args = process.argv.slice(2);
-  let files: string[];
+  const registry = readAppsRegistry();
 
-  if (args.length > 0) {
-    files = args
-      .map((arg) => path.basename(arg))
-      .filter((f) => f.endsWith(".json") && !f.startsWith("_"));
-  } else {
-    files = listAppFiles();
-  }
-
-  if (files.length === 0) {
-    console.warn("⚠️  No app JSON files found in apps/");
+  if (registry.length === 0) {
+    console.warn("⚠️  No apps found in apps.json");
     process.exit(0);
   }
 
+  // Filter targets if specific app names or apps/<name>.json paths are passed
+  const requestedNames = new Set(
+    args
+      .filter((arg) => arg !== "apps.json")
+      .map((arg) => path.basename(arg).replace(/\.json$/, "")),
+  );
+  const targets =
+    requestedNames.size > 0
+      ? registry.filter((app) => requestedNames.has(app.name))
+      : registry;
+
   let hasError = false;
   let warningCount = 0;
-  const slugs = new Set<string>();
-  // Validate each app file
-  for (const file of files) {
-    const filePath = path.join(APPS_DIR, file);
-    const expectedSlug = file.replace(".json", "");
+  const names = new Set<string>();
 
-    // Parse JSON
-    let app: Record<string, unknown>;
-    try {
-      app = readJson(filePath) as Record<string, unknown>;
-    } catch (err) {
+  for (const app of registry) {
+    if (names.has(app.name)) {
       hasError = true;
-      console.error(`❌ ${file}: invalid JSON — ${(err as Error).message}`);
-      continue;
+      console.error(`❌ apps.json: duplicate app name "${app.name}"`);
     }
+    names.add(app.name);
+  }
 
-    if (slugs.has(app.slug as string)) {
-      hasError = true;
-      console.error(`❌ ${file}: duplicate slug "${app.slug}"`);
-    }
-    slugs.add(app.slug as string);
-
-    const { errors, warnings } = await validateSingleApp(app, expectedSlug);
+  for (const app of targets) {
+    const label = app.name || "(unnamed)";
+    const { errors, warnings } = await validateSingleApp(app, {
+      checkManifest: true,
+    });
 
     for (const error of errors) {
       hasError = true;
-      console.error(`❌ ${file}: ${error}`);
+      console.error(`❌ ${label}: ${error}`);
     }
-
     for (const warning of warnings) {
       warningCount++;
-      console.warn(`⚠️  ${file}: ${warning}`);
+      console.warn(`⚠️  ${label}: ${warning}`);
     }
   }
 
-  // Summary
   console.log("");
-  console.log(`📦 Checked ${files.length} app file(s)`);
+  console.log(`📦 Checked ${targets.length} app(s)`);
 
   if (warningCount > 0) {
     console.log(`⚠️  ${warningCount} warning(s) — see above`);
@@ -348,7 +358,7 @@ export async function main() {
     process.exit(1);
   }
 
-  console.log(`✅ All ${files.length} app(s) passed validation`);
+  console.log(`✅ All ${targets.length} app(s) passed validation`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

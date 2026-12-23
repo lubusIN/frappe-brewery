@@ -11,7 +11,7 @@ export function lintApp(appJsonPath: string): boolean {
   }
 
   const app = JSON.parse(fs.readFileSync(absolutePath, "utf-8"));
-  const repository = app.repository;
+  const repository = app.repo ?? app.repository;
   const installBranches = app.install_branches || {};
 
   if (!repository) {

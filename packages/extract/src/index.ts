@@ -7,8 +7,10 @@ export {
 
 export {
   getCurrentBranch,
+  getHeadCommit,
   getRemoteBranches,
   getRemoteDefaultBranch,
+  getRemoteTags,
   systemGitRunner,
 } from "./git.js";
 
@@ -26,9 +28,12 @@ export {
   extractAppLogoFromHooks,
   extractAppName,
   extractAppTitle,
+  extractFrappeDependencies,
   extractHooksLicense,
+  extractInitVersion,
   extractPyprojectLicense,
   extractPyprojectName,
+  extractPyprojectVersion,
   extractRepoNameFromSource,
   extractRequiredApps,
   normalizeLicense,

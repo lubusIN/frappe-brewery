@@ -1,15 +1,5 @@
-// Shared types matching shared/app.schema.json
-
-export interface AppLinks {
-  docs?: string
-  demo?: string
-  website?: string
-}
-
-export interface AppMedia {
-  icon?: string
-  screenshots?: string[]
-}
+// Shared types matching shared/app.schema.json and shared/release.schema.json
+// (official frappe/marketplace layout + optional Brewery extension fields)
 
 export interface AppMeta {
   source?: 'manual' | 'extracted'
@@ -19,23 +9,44 @@ export interface AppMeta {
   updated_at?: string
 }
 
+export interface AppRelease {
+  version: string
+  branch: string
+  commit: string
+  frappe_core: string
+  dependencies?: Record<string, string>
+  channel: 'stable' | 'beta' | 'nightly'
+}
+
+export interface AppReleaseManifest {
+  name: string
+  releases: AppRelease[]
+}
+
 export interface App {
-  slug: string
+  // Official frappe/marketplace fields
   name: string
   title: string
   description: string
-  repository: string
-  license: string
-  frappe_versions: string[]
-  min_frappe_version: string
-  install_branches: Record<string, string>
-  required_apps: string[]
-  category: string
+  repo: string
+  logo_url: string
+  website: string
+  documentation: string
   categories: string[]
+  category: string
+  stars: number
+  releases: string
+
+  // Optional Brewery extension fields
+  license?: string
+  frappe_versions?: string[]
+  min_frappe_version?: string
+  install_branches?: Record<string, string>
+  required_apps?: string[]
   tags?: string[]
-  install_commands: string[]
-  links?: AppLinks
-  media?: AppMedia
+  install_commands?: string[]
+  demo?: string
+  screenshots?: string[]
   meta?: AppMeta
 }
 

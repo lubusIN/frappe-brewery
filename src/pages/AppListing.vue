@@ -63,7 +63,7 @@ const filteredApps = computed(() => {
       a.tags?.some(t => t.toLowerCase().includes(q))
     )
   }
-  if (selectedVersion.value) apps = apps.filter(a => a.frappe_versions.includes(selectedVersion.value))
+  if (selectedVersion.value) apps = apps.filter(a => (a.frappe_versions ?? []).includes(selectedVersion.value))
   if (selectedCategory.value) apps = apps.filter(a => a.categories.includes(selectedCategory.value))
   if (selectedLicense.value) apps = apps.filter(a => a.license === selectedLicense.value)
   if (showVerifiedOnly.value) apps = apps.filter(a => a.meta?.verified)
@@ -191,7 +191,7 @@ onMounted(async () => {
 
       <!-- Apps -->
       <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <AppCard v-for="app in filteredApps" :key="app.slug" :app="app">
+        <AppCard v-for="app in filteredApps" :key="app.name" :app="app">
           <template #badges>
             <Badge v-if="app.meta?.status !== 'active'" theme="gray" :label="app.meta?.status || 'active'" />
           </template>

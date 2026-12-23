@@ -78,15 +78,15 @@ const searchGroups = computed(() => {
       component: markRaw(PaletteAppItem),
       items: filtered.slice(0, 10).map(app => ({
         ...app,
-        name: app.slug, // required unique key for CommandPalette
+        name: app.name, // unique key for CommandPalette
       }))
     }
   ]
 })
 
 const onSearchSelect = (item: any) => {
-  if (item && item.slug) {
-    router.push(`/apps/${item.slug}`)
+  if (item && item.name) {
+    router.push(`/apps/${item.name}`)
   }
 }
 </script>

@@ -22,13 +22,20 @@ import {
   parseRepoUrl,
   selectInstallBranches,
 } from "../packages/extract/src/index.js";
+import type { AppRelease } from "../shared/types.js";
+import {
+  appendReleaseToManifest,
+  extractReleaseFromDirectory,
+  syncHybridReleasesForApp,
+} from "./add-release.js";
 import { inspectBranchCompatibility } from "./compatibility.js";
 import { formatApp } from "./format-apps.js";
 import {
   APPS_DIR,
   getAllowedFrappeVersions,
   getAllowedLicenses,
-  listAppFiles,
+  readAppsRegistry,
+  writeAppsRegistry,
 } from "./schema.js";
 import { githubFetch } from "./github.js";
 
@@ -269,14 +276,27 @@ export async function extractApp(
   // 1. Git-first extraction (no API rate limits)
   console.log(`📥 Cloning repository via git...`);
   let defaultBranchEvidence: BranchCompatibility[] = [];
+  const checkoutResult: { release: AppRelease | null; warning: string | null } =
+    { release: null, warning: null };
   const gitInfo = await extractFromGit(repoUrl, {
     iconMode,
-    onCheckout: (dir, info) => {
+    onCheckout: async (dir, info) => {
       defaultBranchEvidence = inspectDirectoryCompatibility(
         dir,
         info.branch,
         getAllowedFrappeVersions(),
       );
+      try {
+        checkoutResult.release = await extractReleaseFromDirectory({
+          appName: info.name,
+          dir,
+          branch: info.branch,
+          channel: info.branch === "develop" ? "nightly" : "stable",
+          fallbackFrappeCore: "__FALLBACK__",
+        });
+      } catch (err: any) {
+        checkoutResult.warning = err.message;
+      }
     },
   });
 
@@ -306,7 +326,6 @@ export async function extractApp(
   }
 
   const appName = gitInfo.name;
-  const slug = gitInfo.slug;
   const title = gitInfo.title;
   const description =
     gitInfo.description ||
@@ -337,40 +356,44 @@ export async function extractApp(
     .filter((t) => !["frappe", "erpnext", "python"].includes(t))
     .slice(0, 4);
 
-  const outputPath = path.join(APPS_DIR, `${slug}.json`);
+  const manifestPath = path.join(APPS_DIR, `${appName}.json`);
+  const registry = readAppsRegistry();
+  const existingIndex = registry.findIndex((entry) => entry.name === appName);
+  const existing = existingIndex >= 0 ? registry[existingIndex] : undefined;
 
   let existingScreenshots: string[] = [];
-  if (writeToFile && fs.existsSync(outputPath)) {
+  if (writeToFile && existing) {
     if (!force) {
-      console.warn(`⚠️  ${slug}.json already exists — NOT overwriting.`);
+      console.warn(`⚠️  ${appName} already exists in apps.json — NOT overwriting.`);
       console.warn(
-        `   Re-run with --force, edit manually, or delete ${outputPath} first.`,
+        `   Re-run with --force or edit apps.json manually first.`,
       );
-      return JSON.parse(fs.readFileSync(outputPath, "utf8"));
+      return existing;
     }
-    try {
-      const existing = JSON.parse(fs.readFileSync(outputPath, "utf8"));
-      if (Array.isArray(existing?.media?.screenshots)) {
-        existingScreenshots = existing.media.screenshots;
-      }
-    } catch {}
+    if (Array.isArray(existing?.screenshots)) {
+      existingScreenshots = existing.screenshots;
+    }
   }
 
   const today = new Date().toISOString().slice(0, 10);
 
   const app = formatApp({
-    slug,
     name: appName,
     title,
     description: description.slice(0, 500),
-    repository: `https://github.com/${owner}/${repo}`,
+    repo: `https://github.com/${owner}/${repo}`,
+    logo_url: gitInfo.icon || "",
+    website: repoData?.homepage ?? existing?.website ?? "",
+    documentation: existing?.documentation ?? "",
+    categories,
+    category,
+    stars: repoData?.stargazers_count ?? existing?.stars ?? 0,
+    releases: `apps/${appName}.json`,
     license,
     frappe_versions: frappeVersions,
     min_frappe_version: minFrappeVersion,
     install_branches: installBranches,
     required_apps: requiredApps,
-    category,
-    categories,
     tags,
     install_commands: [
       `bench get-app ${owner === "frappe" ? repo : repoUrl}`,
@@ -378,31 +401,85 @@ export async function extractApp(
       `bench --site [site-name] migrate`,
       `bench restart`,
     ],
-    links: {
-      ...(repoData?.homepage ? { website: repoData.homepage } : {}),
-    },
-    media: {
-      icon: gitInfo.icon || "",
-      screenshots: existingScreenshots,
-    },
+    ...(existing?.demo ? { demo: existing.demo } : {}),
+    ...(existingScreenshots.length > 0
+      ? { screenshots: existingScreenshots }
+      : {}),
     meta: {
       source: "extracted",
-      verified: false,
-      status: "active",
-      added_at: today,
+      verified: existing?.meta?.verified ?? false,
+      status: existing?.meta?.status ?? "active",
+      added_at: existing?.meta?.added_at ?? today,
+      ...(existing ? { updated_at: today } : {}),
     },
   });
 
   if (writeToFile) {
-    fs.writeFileSync(outputPath, `${JSON.stringify(app, null, 2)}\n`);
+    if (existingIndex >= 0) {
+      registry[existingIndex] = app;
+    } else {
+      registry.push(app);
+    }
+    writeAppsRegistry(registry);
 
-    console.log(`✅ Written: apps/${slug}.json`);
+    if (!fs.existsSync(manifestPath)) {
+      fs.writeFileSync(
+        manifestPath,
+        `${JSON.stringify({ name: appName, releases: [] }, null, 2)}\n`,
+      );
+      console.log(`✅ Created: apps/${appName}.json`);
+    }
+
+    if (checkoutResult.release) {
+      const release: AppRelease = { ...checkoutResult.release };
+      if (release.frappe_core === "__FALLBACK__") {
+        release.frappe_core = `>=${minFrappeVersion}`;
+      }
+      const { added } = await appendReleaseToManifest(appName, release);
+      if (added) {
+        console.log(
+          `✅ Added release: ${appName} ${release.version} (${release.commit.slice(0, 7)})`,
+        );
+      }
+    } else if (checkoutResult.warning) {
+      console.warn(
+        `⚠️  Skipped initial release entry for ${appName}: ${checkoutResult.warning}`,
+      );
+    }
+
+    // Hybrid sync: prefer latest stable semver tags per major line, then fall
+    // back to uncovered release branches (main, master, version-*, v-*, etc.).
+    const { results: releaseResults, warnings: releaseWarnings } =
+      await syncHybridReleasesForApp({
+        appName,
+        repoUrl: `https://github.com/${owner}/${repo}`,
+        branchNames,
+        defaultBranch,
+        installBranches,
+        fallbackFrappeCore: `>=${minFrappeVersion}`,
+        skipBranches: checkoutResult.release
+          ? new Set([defaultBranch])
+          : undefined,
+      });
+
+    for (const item of releaseResults) {
+      if (item.added) {
+        console.log(
+          `✅ Added release: ${appName} (${item.source}:${item.ref} → ${item.release.branch}) ${item.release.version} (${item.release.commit.slice(0, 7)})`,
+        );
+      }
+    }
+    for (const warning of releaseWarnings) {
+      console.warn(`⚠️  Release sync warning for ${appName}: ${warning}`);
+    }
+
+    console.log(`✅ Updated: apps.json (${appName})`);
     console.log(`\n📝 Please review and fill in:`);
     console.log(`   • description (currently auto-extracted)`);
     console.log(`   • frappe_versions (if topics didn't include them)`);
-    console.log(`   • categories (may need adjustment)`);
-    console.log(`   • media.icon and media.screenshots`);
-    console.log(`   • links.docs`);
+    console.log(`   • category and categories (may need adjustment)`);
+    console.log(`   • logo_url and screenshots`);
+    console.log(`   • website and documentation`);
     for (const warning of compatibilityWarnings) {
       console.warn(`   ⚠ ${warning}`);
     }
@@ -422,27 +499,23 @@ export async function extractAllApps(
   force: boolean = false,
   options: Pick<ExtractAppOptions, "embedIcon"> = {},
 ) {
-  const files = listAppFiles();
+  const entries = readAppsRegistry();
 
   let succeeded = 0;
   let failed = 0;
 
-  for (const file of files) {
-    const filePath = path.join(APPS_DIR, file);
-    const data = JSON.parse(fs.readFileSync(filePath, "utf8")) as {
-      repository?: string;
-    };
-    if (!data.repository) {
-      console.warn(`⚠️  Skipping ${file}: missing repository URL`);
+  for (const data of entries) {
+    if (!data.repo) {
+      console.warn(`⚠️  Skipping ${data.name ?? "(unknown)"}: missing repo URL`);
       failed++;
       continue;
     }
 
     try {
-      await extractApp(data.repository, true, force, options);
+      await extractApp(data.repo, true, force, options);
       succeeded++;
     } catch (err: any) {
-      console.error(`❌ Failed to extract ${file}: ${err.message}`);
+      console.error(`❌ Failed to extract ${data.name}: ${err.message}`);
       failed++;
     }
   }
