@@ -39,13 +39,6 @@
       "channel": "stable"
     },
     {
-      "version": "0.10.0",
-      "branch": "main",
-      "commit": "2e5c5ed818ca6101b57834b6d951591f63e7063d",
-      "frappe_core": ">=14.0.0",
-      "channel": "stable"
-    },
-    {
       "version": "17.0.0-dev",
       "branch": "develop",
       "commit": "5e1853875e60c480a2758f6d4e96e5170e9ce03d",

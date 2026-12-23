@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  getMinFrappeVersion,
-  parseFrappeDependencyVersions,
+  deriveCompatibilityFromReleases,
 } from "../packages/extract/src/index.js";
 import type { App, AppReleaseManifest } from "../shared/types";
 import { formatApp as sharedFormatApp } from "./format-apps.js";
@@ -15,10 +14,6 @@ import {
 
 const ROOT = process.cwd();
 const INDEX_DIR = path.join(ROOT, "index");
-
-const STABLE_VERSIONS = getAllowedFrappeVersions().filter(
-  (v) => v !== "develop",
-);
 
 function writeJson(filePath: string, data: Record<string, any>): void {
   if (fs.existsSync(filePath)) {
@@ -56,45 +51,18 @@ function enrichFromManifest(app: App): App {
 
   const manifest = readJson(manifestPath) as AppReleaseManifest;
   const releases = Array.isArray(manifest?.releases) ? manifest.releases : [];
-  if (releases.length === 0) return base;
-
-  const installBranches: Record<string, string> = {};
-  const requiredApps = new Set<string>(["frappe"]);
-
-  for (const release of releases) {
-    if (release.dependencies) {
-      for (const dep of Object.keys(release.dependencies)) {
-        requiredApps.add(dep);
-      }
-    }
-
-    if (release.branch === "develop") {
-      installBranches.develop = "develop";
-      continue;
-    }
-
-    const matchedVersions = parseFrappeDependencyVersions(
-      release.frappe_core,
-      STABLE_VERSIONS,
-    );
-    for (const version of matchedVersions) {
-      if (!installBranches[version]) {
-        installBranches[version] = release.branch;
-      }
-    }
-  }
-
-  const frappeVersions = getAllowedFrappeVersions().filter(
-    (v) => v in installBranches,
+  const derived = deriveCompatibilityFromReleases(
+    releases,
+    getAllowedFrappeVersions(),
   );
-  if (frappeVersions.length === 0) return base;
+  if (!derived) return base;
 
   return {
     ...base,
-    frappe_versions: frappeVersions,
-    min_frappe_version: getMinFrappeVersion(frappeVersions),
-    install_branches: installBranches,
-    required_apps: [...requiredApps],
+    frappe_versions: derived.frappeVersions,
+    min_frappe_version: derived.minFrappeVersion,
+    install_branches: derived.installBranches,
+    required_apps: derived.requiredApps,
   };
 }
 

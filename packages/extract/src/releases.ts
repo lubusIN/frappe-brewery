@@ -356,9 +356,31 @@ export async function extractReleasesFromGit(
   return { releases, results, warnings };
 }
 
+function scoreReleaseForVersion(
+  release: AppRelease,
+  version: string,
+  matchedCount: number,
+): number {
+  const branch = release.branch.trim().toLowerCase();
+  const isExactBranch =
+    branch === `version-${version}` ||
+    branch === `v-${version}` ||
+    branch === `v${version}`;
+
+  if (isExactBranch) return 100;
+  if (matchedCount === 1) return 80;
+  if (matchedCount === 2) return 50;
+  if (branch === "main" || branch === "master") return 30;
+  return 20;
+}
+
 /**
  * Derive `frappeVersions`, `minFrappeVersion`, `installBranches`, and
  * `requiredApps` from extracted release entries.
+ *
+ * Scores candidates per Frappe major version so exact/bounded releases
+ * (e.g. `version-16` with `>=16.0.0,<17.0.0`) always beat open-ended legacy
+ * releases (e.g. `version-14` with `>=14.0.0`).
  */
 export function deriveCompatibilityFromReleases(
   releases: AppRelease[],
@@ -367,7 +389,7 @@ export function deriveCompatibilityFromReleases(
   if (releases.length === 0) return null;
 
   const stableVersions = allowedVersions.filter((v) => v !== "develop");
-  const installBranches: Record<string, string> = {};
+  const selected: Record<string, { branch: string; score: number }> = {};
   const requiredApps = new Set<string>(["frappe"]);
 
   for (const release of releases) {
@@ -378,7 +400,7 @@ export function deriveCompatibilityFromReleases(
     }
 
     if (release.branch === "develop") {
-      installBranches.develop = "develop";
+      selected.develop = { branch: "develop", score: 100 };
       continue;
     }
 
@@ -387,9 +409,21 @@ export function deriveCompatibilityFromReleases(
       stableVersions,
     );
     for (const version of matchedVersions) {
-      if (!installBranches[version]) {
-        installBranches[version] = release.branch;
+      const score = scoreReleaseForVersion(
+        release,
+        version,
+        matchedVersions.length,
+      );
+      if (!selected[version] || score > selected[version].score) {
+        selected[version] = { branch: release.branch, score };
       }
+    }
+  }
+
+  const installBranches: Record<string, string> = {};
+  for (const version of allowedVersions) {
+    if (selected[version]) {
+      installBranches[version] = selected[version].branch;
     }
   }
 

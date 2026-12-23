@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:49:53.066Z",
+  "generated_at": "2026-12-23T19:23:52.064Z",
   "count": 8,
   "apps": [
     {
@@ -206,8 +206,8 @@
       "min_frappe_version": "14.0.0",
       "install_branches": {
         "14": "version-14",
-        "15": "version-14",
-        "16": "version-14",
+        "15": "version-15",
+        "16": "version-16",
         "develop": "develop"
       },
       "required_apps": [
@@ -325,9 +325,9 @@
       ],
       "min_frappe_version": "14.0.0",
       "install_branches": {
-        "14": "version-13",
-        "15": "version-13",
-        "16": "version-13",
+        "14": "version-14",
+        "15": "version-3",
+        "16": "version-3",
         "develop": "develop"
       },
       "required_apps": [
