@@ -387,9 +387,7 @@ async function main() {
     | "nightly";
 
   const app = readAppsRegistry().find((entry) => entry.name === appName);
-  const fallbackFrappeCore = app?.min_frappe_version
-    ? `>=${app.min_frappe_version}`
-    : undefined;
+  const fallbackFrappeCore = undefined;
 
   if (dir) {
     const release = await extractReleaseFromDirectory({

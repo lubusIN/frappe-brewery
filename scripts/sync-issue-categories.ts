@@ -1,9 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import {
-  getAllowedCategories,
-  getAllowedPrimaryCategories,
-} from "./schema.js";
+import { getAllowedPrimaryCategories } from "./schema.js";
 
 const TEMPLATE_PATH = path.join(
   process.cwd(),
@@ -38,16 +35,17 @@ function main() {
   }
 
   const primaryCategories = getAllowedPrimaryCategories();
-  const categories = getAllowedCategories();
-
   const templateStr = fs.readFileSync(TEMPLATE_PATH, "utf8");
-  let nextStr = syncDropdownOptions(templateStr, "category", primaryCategories);
-  nextStr = syncDropdownOptions(nextStr, "categories", categories);
+  const nextStr = syncDropdownOptions(
+    templateStr,
+    "category",
+    primaryCategories,
+  );
 
   if (templateStr !== nextStr) {
     fs.writeFileSync(TEMPLATE_PATH, nextStr);
     console.log(
-      `✅ Synced ${primaryCategories.length} primary categories and ${categories.length} secondary categories to submit-app.yml`,
+      `✅ Synced ${primaryCategories.length} primary categories to submit-app.yml`,
     );
   } else {
     console.log("✅ submit-app.yml categories are already up to date.");

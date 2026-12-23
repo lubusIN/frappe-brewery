@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  extractAppDescription,
   extractAppLogoFromHooks,
   extractFrappeDependencies,
   extractInitVersion,
@@ -121,4 +122,23 @@ telephony = ">=0.0.1,<1.0.0"
     frappeCore: ">=15.109.0,<17.0.0",
     dependencies: { telephony: ">=0.0.1,<1.0.0" },
   });
+});
+
+test("extracts triple-quoted app_description from hooks.py", () => {
+  const hooks = `
+app_name = "erpnext"
+app_description = """ERP made simple"""
+`;
+  assert.equal(extractAppDescription(hooks), "ERP made simple");
+
+  const multiline = `
+app_description = '''
+  Free and Open Source
+  Enterprise Resource Planning
+'''
+`;
+  assert.equal(
+    extractAppDescription(multiline),
+    "Free and Open Source Enterprise Resource Planning",
+  );
 });

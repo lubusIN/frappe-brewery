@@ -14,7 +14,6 @@ import {
   APPS_DIR,
   getReleaseSchema,
   getSchema,
-  getAllowedCategories,
   getAllowedFrappeVersions,
   getAllowedPrimaryCategories,
   readAppsRegistry,
@@ -68,7 +67,6 @@ const validateSchema = ajv.compile(getSchema() as object);
 const validateReleaseSchema = ajv.compile(getReleaseSchema() as object);
 
 const allowedPrimaryCategories = getAllowedPrimaryCategories();
-const allowedCategories = getAllowedCategories();
 const allowedFrappeVersions = getAllowedFrappeVersions();
 
 export function validateAppAgainstSchema(app: any): {
@@ -123,27 +121,16 @@ export async function validateSingleApp(
 
   const name = app.name as string;
   const repo = app.repo as string;
-  const required_apps = (app.required_apps as string[]) || [];
-  const frappe_versions = (app.frappe_versions as string[]) || [];
-  const install_branches = app.install_branches as
-    | Record<string, string>
-    | undefined;
   const category = app.category as string;
   const categories = (app.categories as string[]) || [];
-  const tags = (app.tags as string[]) || [];
   const logoUrl = app.logo_url as string | undefined;
   const screenshots = (app.screenshots as string[]) || [];
   const docs = app.documentation as string | undefined;
   const website = app.website as string | undefined;
   const releasesPath = app.releases as string | undefined;
 
-  if (categories.length > 4) {
-    fail(
-      `categories list exceeds the maximum limit of 4 (found ${categories.length})`,
-    );
-  }
-  if (tags.length > 4) {
-    fail(`tags list exceeds the maximum limit of 4 (found ${tags.length})`);
+  if (categories.length === 0) {
+    fail(`categories must contain at least 1 entry`);
   }
 
   if (releasesPath && releasesPath !== `apps/${name}.json`) {
@@ -180,14 +167,9 @@ export async function validateSingleApp(
       fail(
         `repo is either not public or not a valid Frappe app (missing ${name}/hooks.py on default branch)`,
       );
-    } else if (install_branches && frappe_versions.length > 0) {
-      const matrix_keys = Object.keys(install_branches).sort();
-      const sorted_versions = [...frappe_versions].sort();
-      if (matrix_keys.join(",") !== sorted_versions.join(",")) {
-        fail(
-          `install_branches keys (${matrix_keys.join(", ")}) do not match frappe_versions (${sorted_versions.join(", ")})`,
-        );
-      } else {
+    } else if (options.checkManifest && parsedRepo) {
+      const fullManifestPath = path.join(APPS_DIR, `${name}.json`);
+      if (fs.existsSync(fullManifestPath)) {
         let remoteBranches: Set<string> | null = null;
         try {
           remoteBranches = new Set(await getRemoteBranches(repo));
@@ -195,36 +177,32 @@ export async function validateSingleApp(
           fail(`failed to query repository branches using git ls-remote`);
         }
 
-        if (remoteBranches && parsedRepo) {
+        if (remoteBranches) {
+          const manifest = readJson(fullManifestPath) as {
+            releases?: Array<{ branch: string; version: string }>;
+          };
           const { owner, repo: repoName } = parsedRepo;
-
-          for (const [version, branch] of Object.entries(install_branches)) {
-            if (!remoteBranches.has(branch)) {
+          const checkedBranches = new Set<string>();
+          for (const release of manifest.releases ?? []) {
+            if (checkedBranches.has(release.branch)) continue;
+            checkedBranches.add(release.branch);
+            if (!remoteBranches.has(release.branch)) {
               fail(
-                `install_branches branch "${branch}" does not exist in repository`,
+                `apps/${name}.json release "${release.version}" references missing branch "${release.branch}"`,
               );
               continue;
             }
-            if (version === "develop") continue;
-
+            if (release.branch === "develop") continue;
             try {
               const evidence = await inspectBranchCompatibility(
                 owner,
                 repoName,
-                branch,
+                release.branch,
                 allowedFrappeVersions,
               );
-
-              const verifiable = evidence.length > 0;
-              const valid = evidence.some((e) => e.versions.includes(version));
-
-              if (!valid && verifiable) {
-                fail(
-                  `install_branches branch "${branch}" declares compatibility that does not include Frappe ${version}`,
-                );
-              } else if (!verifiable) {
+              if (evidence.length === 0) {
                 warn(
-                  `branch "${branch}" (mapped to ${version}) has no machine-readable Frappe compatibility evidence`,
+                  `branch "${release.branch}" has no machine-readable Frappe compatibility evidence`,
                 );
               }
             } catch (err: any) {
@@ -236,22 +214,10 @@ export async function validateSingleApp(
     }
   }
 
-  if (required_apps.length > 0 && !required_apps.includes("frappe")) {
-    fail(`required_apps must include "frappe"`);
-  }
-
   if (!category || !allowedPrimaryCategories.includes(category)) {
     fail(
       `unknown primary category "${category}" — allowed: ${allowedPrimaryCategories.join(", ")}`,
     );
-  }
-
-  for (const cat of categories) {
-    if (!allowedCategories.includes(cat)) {
-      fail(
-        `unknown category "${cat}" — allowed: ${allowedCategories.join(", ")}`,
-      );
-    }
   }
 
   if (!logoUrl) {

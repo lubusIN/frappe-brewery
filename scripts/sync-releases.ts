@@ -26,17 +26,11 @@ async function main() {
       console.warn(`  ⚠️  ${app.name}: could not list branches: ${err.message}`);
     }
 
-    const fallbackFrappeCore = app.min_frappe_version
-      ? `>=${app.min_frappe_version}`
-      : undefined;
-
     const { results, warnings } = await syncHybridReleasesForApp({
       appName: app.name,
       repoUrl: app.repo,
       branchNames,
       defaultBranch,
-      installBranches: app.install_branches as Record<string, string> | undefined,
-      fallbackFrappeCore,
     });
 
     for (const item of results) {

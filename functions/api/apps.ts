@@ -51,7 +51,7 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
     apps = apps.filter(a =>
       a.title.toLowerCase().includes(q) ||
       a.description.toLowerCase().includes(q) ||
-      (a.tags && a.tags.some(t => t.toLowerCase().includes(q)))
+      a.categories.some(c => c.toLowerCase().includes(q))
     )
   }
 

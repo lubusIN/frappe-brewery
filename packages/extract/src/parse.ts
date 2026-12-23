@@ -86,37 +86,58 @@ export function resolveAssetPath(assetUrl: string): string | null {
 }
 
 /**
+ * Extract a string assignment from `hooks.py`, supporting triple-quoted
+ * strings (`"""..."""`, `'''...'''`), standard quotes, and optional `_("...")`.
+ */
+function extractHooksString(content: string, fieldName: string): string | null {
+  const tripleMatch = content.match(
+    new RegExp(
+      `^[ \\t]*${fieldName}\\s*=\\s*(?:_\\()?("""|''')([\\s\\S]*?)\\1`,
+      "m",
+    ),
+  );
+  if (tripleMatch?.[2] !== undefined) {
+    const value = tripleMatch[2].replace(/\s+/g, " ").trim();
+    return value || null;
+  }
+
+  const singleMatch = content.match(
+    new RegExp(
+      `^[ \\t]*${fieldName}\\s*=\\s*(?:_\\()?(["'])(.+?)\\1`,
+      "m",
+    ),
+  );
+  return singleMatch?.[2]?.trim() || null;
+}
+
+/**
  * Extract an app title from `hooks.py` content.
  * Handles optional Frappe translation wrapper `_("...")`.
  */
 export function extractAppTitle(content: string): string | null {
-  const match = content.match(/^[ \t]*app_title\s*=\s*(?:_\()?["'](.+?)["']/m);
-  return match?.[1] ?? null;
+  return extractHooksString(content, "app_title");
 }
 
 /**
  * Extract an app description from `hooks.py` content.
- * Handles optional Frappe translation wrapper `_("...")`.
+ * Handles triple-quoted strings and optional Frappe translation wrapper `_("...")`.
  */
 export function extractAppDescription(content: string): string | null {
-  const match = content.match(/^[ \t]*app_description\s*=\s*(?:_\()?["'](.+?)["']/m);
-  return match?.[1] ?? null;
+  return extractHooksString(content, "app_description");
 }
 
 /**
  * Extract the canonical `app_name` from `hooks.py` content.
  */
 export function extractAppName(content: string): string | null {
-  const match = content.match(/^[ \t]*app_name\s*=\s*["'](.+?)["']/m);
-  return match?.[1] ?? null;
+  return extractHooksString(content, "app_name");
 }
 
 /**
  * Extract `app_license` from `hooks.py` content.
  */
 export function extractHooksLicense(content: string): string | null {
-  const match = content.match(/^[ \t]*app_license\s*=\s*(?:_\()?["'](.+?)["']/m);
-  return match?.[1] ? match[1].trim() : null;
+  return extractHooksString(content, "app_license");
 }
 
 /**

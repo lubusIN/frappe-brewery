@@ -3,24 +3,28 @@ import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Icon, Badge, Button } from 'frappe-ui'
 import { fetchStats, fetchApps } from '../api'
-import { CATEGORY_ICONS, formatFrappeVersionBadge } from '../constants'
+import {
+  PRIMARY_CATEGORIES,
+  PRIMARY_CATEGORY_ICONS,
+  formatFrappeVersionBadge,
+} from '../constants'
 import AppCard from '../components/AppCard.vue'
 import type { App } from '../types'
 
 const featuredApps = ref<App[]>([])
 const loading = ref(true)
 
-const categories = [
-  'Accounting & Finance', 'Human Resources', 'E-Commerce & Retail', 'Business & Operations',
-  'Industry Specific', 'Developer Tools', 'CRM & Support', 'Analytics & AI',
-].map(name => ({ name, icon: CATEGORY_ICONS[name] || 'lucide-box' }))
+const categories = PRIMARY_CATEGORIES.map(name => ({
+  name,
+  icon: PRIMARY_CATEGORY_ICONS[name] || 'lucide-box',
+}))
 
 const apiEndpoints = [
-  { path: '/index/apps.json' },
-  { path: '/index/frappe-15.json' },
+  { path: '/apps.json' },
   { path: '/apps/erpnext.json' },
-  { path: '/api/apps?category=CRM' },
-  { path: '/api/apps/:slug' },
+  { path: '/index/apps.json' },
+  { path: '/api/apps?frappe_version=15' },
+  { path: '/api/apps/:name' },
 ]
 
 onMounted(async () => {
@@ -106,21 +110,21 @@ onMounted(async () => {
       <div class="mb-6 flex items-end justify-between">
         <div>
           <p class="text-xs-semibold uppercase tracking-widest text-ink-gray-4 mb-1">Brewery</p>
-          <h2 class="text-2xl-semibold text-ink-gray-9">Featured Categories</h2>
+          <h2 class="text-2xl-semibold text-ink-gray-9">Categories</h2>
         </div>
         <Button :route="{ path: '/categories' }" variant="ghost" theme="gray" icon-right="lucide-arrow-right">
           View all
         </Button>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <RouterLink
           v-for="cat in categories"
           :key="cat.name"
-          :to="`/categories?cat=${encodeURIComponent(cat.name)}`"
-          class="flex flex-col items-center gap-2.5 py-5 px-3 rounded-6 border border-outline-gray-1 bg-surface-base hover:border-outline-gray-4 transition-colors duration-200 text-center group"
+          :to="`/apps?primary=${encodeURIComponent(cat.name)}`"
+          class="flex flex-col items-center justify-center gap-2.5 py-6 px-4 rounded-6 border border-outline-gray-1 bg-surface-base hover:border-outline-gray-4 transition-colors duration-200 text-center group"
         >
-          <Icon :icon="cat.icon" class="w-6 h-6 text-ink-gray-8 mb-1" />
-          <span class="text-xs-medium text-ink-gray-6 leading-tight">{{ cat.name }}</span>
+          <Icon :icon="cat.icon" class="w-6 h-6 text-ink-gray-8" />
+          <span class="text-sm-medium text-ink-gray-7 group-hover:text-ink-gray-9 transition-colors">{{ cat.name }}</span>
         </RouterLink>
       </div>
     </section>
@@ -139,7 +143,7 @@ onMounted(async () => {
               Frappe Local, hosting platforms, and community tools can consume the brewery directly. No auth, no rate limits, no database.
             </p>
             <Button :route="{ path: '/docs' }" variant="outline" theme="gray" class="mt-6" icon-left="lucide-book">
-              API Docs
+              Docs
             </Button>
           </div>
           <div class="rounded-6 border border-outline-gray-2 bg-surface-base overflow-hidden">

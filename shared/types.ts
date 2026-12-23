@@ -1,5 +1,5 @@
 // Shared types matching shared/app.schema.json and shared/release.schema.json
-// (official frappe/marketplace layout + optional Brewery extension fields)
+// (official frappe/marketplace layout + minimal Brewery extension fields)
 
 export interface AppMeta {
   source?: 'manual' | 'extracted'
@@ -24,7 +24,7 @@ export interface AppReleaseManifest {
 }
 
 export interface App {
-  // Official frappe/marketplace fields
+  // Official frappe/marketplace fields (stored in apps.json)
   name: string
   title: string
   description: string
@@ -37,17 +37,17 @@ export interface App {
   stars: number
   releases: string
 
-  // Optional Brewery extension fields
+  // Minimal Brewery extension fields (stored in apps.json)
   license?: string
+  demo?: string
+  screenshots?: string[]
+  meta?: AppMeta
+
+  // Computed fields (derived from apps/<name>.json into index/*.json)
   frappe_versions?: string[]
   min_frappe_version?: string
   install_branches?: Record<string, string>
   required_apps?: string[]
-  tags?: string[]
-  install_commands?: string[]
-  demo?: string
-  screenshots?: string[]
-  meta?: AppMeta
 }
 
 export interface IndexResponse {

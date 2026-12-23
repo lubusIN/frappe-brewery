@@ -23,7 +23,7 @@ const usageExamples = [
   },
   {
     title: 'Get install commands (curl + jq)',
-    code: `curl https://frappe-brewery.lubus.in/apps/erpnext.json | jq '.install_commands'`,
+    code: `curl https://frappe-brewery.lubus.in/apps/erpnext.json | jq '.releases[0]'`,
   },
   {
     title: 'Filter CRM apps via Pages Function',
@@ -42,13 +42,13 @@ const endpoints = [
 }`,
   },
   {
-    method: 'GET', path: '/index/frappe-15.json',
-    desc: 'Apps compatible with Frappe 15 (also: frappe-14.json, frappe-16.json)',
+    method: 'GET', path: '/apps.json',
+    desc: 'Marketplace-compatible array of all listed apps',
     example: null,
   },
   {
-    method: 'GET', path: '/apps/:slug.json',
-    desc: 'Full app details by slug (all fields)',
+    method: 'GET', path: '/apps/:name.json',
+    desc: 'Release manifest for an app (version, branch, commit, frappe_core, dependencies, channel)',
     example: null,
   },
   {

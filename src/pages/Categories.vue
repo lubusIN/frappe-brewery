@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { Icon, Badge, Dropdown } from 'frappe-ui'
 import { fetchCategories } from '../api'
-import { CATEGORY_ICONS, formatFrappeVersionBadge } from '../constants'
+import { formatFrappeVersionBadge } from '../constants'
 import AppCard from '../components/AppCard.vue'
 import type { CategoriesResponse, CategoryEntry } from '../types'
 
@@ -36,11 +36,6 @@ const displayCategories = computed<CategoryEntry[]>(() => [
 const activeCategory = computed<CategoryEntry | undefined>(() =>
   selected.value ? displayCategories.value.find(c => c.name === selected.value) : undefined
 )
-
-function categoryIcon(name: string): string {
-  if (name === 'All') return 'lucide-layers'
-  return CATEGORY_ICONS[name] ?? 'lucide-box'
-}
 
 const categoryOptions = computed(() => displayCategories.value.map(c => ({
   label: c.name,
@@ -89,16 +84,9 @@ onMounted(async () => {
                 <button
                   class="w-full flex items-center justify-between px-3 py-[7px] text-base sm:text-sm rounded-5 border border-outline-gray-2 bg-surface-base text-ink-gray-8 hover:bg-surface-gray-1 focus:outline-none focus:ring-2 focus:ring-outline-gray-3 transition-colors"
                 >
-                  <div class="flex items-center gap-2">
-                    <Icon :icon="categoryIcon(selected || 'All')" class="w-4 h-4 text-ink-gray-5" />
-                    <span>{{ selected || 'All' }}</span>
-                  </div>
+                  <span>{{ selected || 'All' }}</span>
                   <Icon icon="lucide-chevron-down" class="w-4 h-4 text-ink-gray-4" />
                 </button>
-              </template>
-              
-              <template #item-prefix="{ item }">
-                <Icon :icon="categoryIcon(item.value)" class="w-4 h-4 text-ink-gray-5" />
               </template>
               
               <template #item-suffix="{ item }">
@@ -116,10 +104,7 @@ onMounted(async () => {
               class="w-full flex items-center justify-between px-2.5 py-1.5 text-sm rounded-5 transition-colors duration-200"
               :class="selected === cat.name ? 'bg-surface-gray-2 text-ink-gray-9 font-medium' : 'text-ink-gray-6 hover:bg-surface-gray-2'"
             >
-              <div class="flex items-center gap-2.5">
-                <Icon :icon="categoryIcon(cat.name)" class="w-4 h-4" :class="selected === cat.name ? 'text-ink-gray-9' : 'text-ink-gray-5'" />
-                <span>{{ cat.name }}</span>
-              </div>
+              <span>{{ cat.name }}</span>
               <span class="text-xs" :class="selected === cat.name ? 'text-ink-gray-9 font-medium' : 'text-ink-gray-4'">{{ cat.count }}</span>
             </button>
           </nav>
@@ -134,10 +119,7 @@ onMounted(async () => {
 
         <template v-else-if="activeCategory">
           <div class="flex items-center justify-between mb-5">
-            <div class="flex items-center gap-2">
-              <Icon :icon="categoryIcon(activeCategory.name)" class="w-6 h-6 text-ink-gray-8" />
-              <h2 class="text-lg-semibold text-ink-gray-9">{{ activeCategory.name }}</h2>
-            </div>
+            <h2 class="text-lg-semibold text-ink-gray-9">{{ activeCategory.name }}</h2>
             <Badge size="lg" theme="gray" :label="`${activeCategory.count} app${activeCategory.count !== 1 ? 's' : ''}`" />
           </div>
 

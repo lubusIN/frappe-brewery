@@ -11,8 +11,7 @@ export function lintApp(appJsonPath: string): boolean {
   }
 
   const app = JSON.parse(fs.readFileSync(absolutePath, "utf-8"));
-  const repository = app.repo ?? app.repository;
-  const installBranches = app.install_branches || {};
+  const repository = app.repo;
 
   if (!repository) {
     throw new Error("Repository URL not found in JSON.");
@@ -20,7 +19,19 @@ export function lintApp(appJsonPath: string): boolean {
 
   const { owner, repo } = parseRepoUrl(repository);
   const repoUrl = `https://github.com/${owner}/${repo}.git`;
-  const branches = Object.values(installBranches as Record<string, string>);
+
+  let branches: string[] = [];
+  if (app.name) {
+    const manifestPath = path.resolve(process.cwd(), "apps", `${app.name}.json`);
+    if (fs.existsSync(manifestPath)) {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
+      if (Array.isArray(manifest.releases)) {
+        branches = manifest.releases
+          .map((r: { branch?: string }) => r.branch)
+          .filter((b: unknown): b is string => typeof b === "string" && b.length > 0);
+      }
+    }
+  }
 
   const result = lintRepository({
     repoUrl,

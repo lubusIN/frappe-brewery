@@ -21,14 +21,8 @@ export const KEY_ORDER = [
   "category",
   "stars",
   "releases",
-  // Optional Brewery extension keys
+  // Minimal Brewery extension keys
   "license",
-  "frappe_versions",
-  "min_frappe_version",
-  "install_branches",
-  "required_apps",
-  "tags",
-  "install_commands",
   "demo",
   "screenshots",
   "meta",

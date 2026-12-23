@@ -66,16 +66,14 @@ export function getAllowedLicenses(): string[] {
   return getSchema().properties.license.enum as string[];
 }
 
+export const SUPPORTED_FRAPPE_VERSIONS = ["14", "15", "16", "develop"];
+
 export function getAllowedFrappeVersions(): string[] {
-  return getSchema().properties.frappe_versions.items.enum as string[];
+  return SUPPORTED_FRAPPE_VERSIONS;
 }
 
 export function getAllowedPrimaryCategories(): string[] {
   return getSchema().properties.category.enum as string[];
-}
-
-export function getAllowedCategories(): string[] {
-  return getSchema().properties.categories.items.enum as string[];
 }
 
 export function readJson(filePath: string): unknown {

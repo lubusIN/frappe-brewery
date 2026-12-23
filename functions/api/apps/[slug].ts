@@ -4,7 +4,7 @@
  */
 
 import { jsonResponse } from '../../../shared/http'
-import type { App } from '../../../shared/types'
+import type { IndexResponse } from '../../../shared/types'
 
 export const onRequestGet: PagesFunction<Record<string, unknown>, 'slug'> = async ({ request, params }) => {
   const { slug } = params
@@ -15,16 +15,16 @@ export const onRequestGet: PagesFunction<Record<string, unknown>, 'slug'> = asyn
   }
 
   try {
-    const assetUrl = new URL('/apps.json', url.origin)
+    const assetUrl = new URL('/index/apps.json', url.origin)
     const res = await fetch(assetUrl.toString())
 
     if (!res.ok) {
       return jsonResponse({ error: 'Registry unavailable' }, 503, 'public, max-age=60')
     }
 
-    const apps = (await res.json()) as App[]
+    const indexData = (await res.json()) as IndexResponse
     const normalized = slug.replace(/-/g, '_')
-    const app = apps.find((entry) => entry.name === slug || entry.name === normalized)
+    const app = indexData.apps.find((entry) => entry.name === slug || entry.name === normalized)
 
     if (!app) {
       return jsonResponse({ error: `App "${slug}" not found` }, 404, 'public, max-age=300')

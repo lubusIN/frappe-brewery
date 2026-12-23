@@ -1,7 +1,4 @@
-import {
-  getMinFrappeVersion,
-  parseRepoUrl,
-} from "../../packages/extract/src/index.js";
+import { parseRepoUrl } from "../../packages/extract/src/index.js";
 import { extractApp } from "../../scripts/extract.js";
 import { checkValidFrappeApp, validateSingleApp } from "../../scripts/validate.js";
 import fs from "node:fs";
@@ -18,19 +15,11 @@ async function main() {
   const repoMatch = issueBody.match(/### GitHub Repository\s+([^\n]+)/);
   const categoryMatch = issueBody.match(/### Category\s+([^\n]+)/);
   const categoriesMatch = issueBody.match(/### Categories\s+([^\n]+)/);
-  const tagsMatch = issueBody.match(/### Tags\s+([^\n]+)/);
-  const installBranchesMatch = issueBody.match(
-    /### Install Branches\s+([^\n]+)/,
-  );
   const screenshotMatch = issueBody.match(/### Main Screenshot URL\s+([^\n]+)/);
 
   const repository = repoMatch ? repoMatch[1].trim() : "";
   let categoryStr = categoryMatch ? categoryMatch[1].trim() : "";
   let categoriesStr = categoriesMatch ? categoriesMatch[1].trim() : "";
-  const tagsStr = tagsMatch ? tagsMatch[1].trim() : "";
-  const installBranchesStr = installBranchesMatch
-    ? installBranchesMatch[1].trim()
-    : "";
   let screenshot = screenshotMatch ? screenshotMatch[1].trim() : "";
   if (screenshot) {
     const mdImageMatch = screenshot.match(/!\[.*?\]\((.+?)\)/);
@@ -97,45 +86,12 @@ async function main() {
       .slice(0, 4);
   }
 
-  if (tagsStr && tagsStr !== "_No response_") {
-    // Override auto-extracted tags with user provided tags, limited to 4
-    app.tags = tagsStr
-      .split(",")
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean)
-      .slice(0, 4);
-  }
-
-  if (installBranchesStr && installBranchesStr !== "_No response_") {
-    const pairs = installBranchesStr
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const customBranches: Record<string, string> = {};
-    for (const pair of pairs) {
-      const parts = pair.split(":");
-      if (parts.length === 2) {
-        customBranches[parts[0].trim()] = parts[1].trim();
-      }
-    }
-    if (Object.keys(customBranches).length > 0) {
-      app.install_branches = customBranches;
-      app.frappe_versions = Object.keys(customBranches).sort();
-      app.min_frappe_version = getMinFrappeVersion(app.frappe_versions);
-    }
-  }
-
   if (screenshot && screenshot !== "_No response_") {
     app.screenshots = [screenshot];
   }
 
   // Write markdown comment
   const jsonStr = JSON.stringify(app, null, 2);
-
-  const branchesStr = Object.entries(app.install_branches || {})
-    .map(([v, b]) => `**${v}**: \`${b}\``)
-    .join("<br>");
-  const reqAppsStr = (app.required_apps || []).join(", ");
   const descStr = (app.description || "").replace(/\n/g, " ");
 
   const mediaPreview = [];
@@ -178,14 +134,9 @@ We have automatically extracted your app's details from the repository. Please r
 | **Title** | ${app.title} |
 | **Description** | ${descStr} |
 | **Repository** | ${app.repo} |
-| **Versions** | ${app.frappe_versions.join(", ")} |
-| **Min Version** | ${app.min_frappe_version || "Not specified"} |
 | **License** | ${app.license} |
 | **Category** | ${app.category} |
 | **Categories** | ${(app.categories || []).join(", ")} |
-| **Tags** | ${(app.tags || []).join(", ")} |
-| **Required Apps** | ${reqAppsStr} |
-| **Install Branches** | ${branchesStr} |
 
 ${mediaPreview.length ? "### Media Preview\n\n" + mediaPreview.join("\n\n") + "\n\n" : ""}### Validation Results
 

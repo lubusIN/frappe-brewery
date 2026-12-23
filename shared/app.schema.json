@@ -55,26 +55,12 @@
     },
     "categories": {
       "type": "array",
-      "description": "Allowed category tags shown in the UI",
+      "description": "UI/filter category tags (non-empty list, matching frappe/marketplace)",
       "items": {
         "type": "string",
-        "enum": [
-          "Accounting & Finance",
-          "Analytics & AI",
-          "Business & Operations",
-          "CRM & Support",
-          "Developer Tools",
-          "E-Commerce & Retail",
-          "Human Resources",
-          "Industry Specific",
-          "Marketing",
-          "Mobile",
-          "Website & Themes",
-          "Utilities"
-        ]
+        "minLength": 1
       },
       "minItems": 1,
-      "maxItems": 4,
       "uniqueItems": true
     },
     "category": {
@@ -116,65 +102,6 @@
         "proprietary",
         "other"
       ]
-    },
-    "frappe_versions": {
-      "type": "array",
-      "description": "Frappe major versions this app supports",
-      "items": {
-        "type": "string",
-        "enum": ["14", "15", "16", "develop"]
-      },
-      "minItems": 1,
-      "uniqueItems": true
-    },
-    "min_frappe_version": {
-      "type": "string",
-      "description": "Explicit minimum Frappe version required (e.g. '14.0.0')",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+.*$"
-    },
-    "install_branches": {
-      "type": "object",
-      "description": "Matrix mapping supported Frappe versions to specific installation branches",
-      "patternProperties": {
-        "^(14|15|16|develop)$": {
-          "type": "string",
-          "description": "The branch name to install for this Frappe version"
-        }
-      },
-      "additionalProperties": false,
-      "minProperties": 1
-    },
-    "required_apps": {
-      "type": "array",
-      "description": "Other Frappe apps required by this app (must include 'frappe')",
-      "items": {
-        "type": "string",
-        "pattern": "^[a-z][a-z0-9_]*$"
-      },
-      "minItems": 1,
-      "contains": {
-        "const": "frappe"
-      }
-    },
-    "tags": {
-      "type": "array",
-      "description": "Free-form tags for discoverability",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "maxItems": 4,
-      "uniqueItems": true,
-      "default": []
-    },
-    "install_commands": {
-      "type": "array",
-      "description": "List of bench installation commands",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 1
     },
     "demo": {
       "type": "string",

@@ -22,13 +22,13 @@ An open app registry for the Frappe Apps.
 The registry exposes a static JSON API via Cloudflare Pages:
 
 ```bash
-# All apps
+# All apps (enriched index)
 GET https://frappe-brewery.lubus.in/index/apps.json
 
-# Apps compatible with Frappe 15
-GET https://frappe-brewery.lubus.in/index/frappe-15.json
+# Marketplace-compatible apps list
+GET https://frappe-brewery.lubus.in/apps.json
 
-# App by slug
+# Release manifest by app name
 GET https://frappe-brewery.lubus.in/apps/erpnext.json
 
 # Categories
@@ -44,7 +44,7 @@ Dynamic API endpoints (via Cloudflare Pages Functions):
 GET /api/apps
 GET /api/apps?frappe_version=15
 GET /api/apps?category=CRM
-GET /api/apps/:slug
+GET /api/apps/:name
 GET /api/categories
 ```
 
@@ -53,25 +53,28 @@ You can submit an app using either GitHub Issues (recommended) or a manual Pull 
 
 **Method 1: Via GitHub Issues (Recommended)**
 1. Open a new [App Submission Issue](https://github.com/lubusIN/frappe-brewery/issues/new?template=submit-app.yml)
-2. Provide your repository URL, select categories, and add tags
+2. Provide your repository URL and select primary and secondary categories
 3. The registry bot will automatically extract metadata and create a Pull Request once accepted.
 
 **Method 2: Via Pull Request**
 1. Fork this repository
-2. Copy `apps/_example-app.json` → `apps/your-app-slug.json`
-3. Fill in required fields and run `npm run brewery:validate` locally
+2. Add your app entry to `apps.json` and create its release manifest at `apps/<name>.json` (matching `frappe/marketplace`)
+3. Run `npm run brewery:validate` locally
 4. Open a Pull Request
 
 ## Repository Structure
 
 ```
 frappe-brewery/
-├── apps/               # Individual app JSON files (one per app)
-├── index/              # Generated index files (auto-committed by CI)
-├── scripts/            # TypeScript scripts and JSON schema
+├── apps.json           # Marketplace-compatible app registry
+├── apps/               # Release manifests (apps/<name>.json)
+├── index/              # Generated enriched index files (auto-committed by CI)
+├── packages/           # Shared packages (@lubusin/frappe-extract, @lubusin/frappe-lint)
+├── shared/             # Shared JSON schemas, types, and HTTP helpers
+├── scripts/            # Maintainer CLI, build, and sync scripts
 ├── src/                # Vue 3 SPA frontend code
 ├── functions/          # Cloudflare Pages Functions (API endpoints)
-└── .github/            # Workflows and Issue templates
+└── .github/            # Workflows, CI scripts, actions, and Issue templates
 ```
 
 ## Local Development

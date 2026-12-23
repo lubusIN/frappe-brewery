@@ -30,9 +30,7 @@ export async function fetchStats(): Promise<StatsResponse> {
 }
 
 export async function fetchApp(nameOrSlug: string): Promise<App> {
-  const res = await fetch(`${BASE}/apps.json`)
-  if (!res.ok) throw new Error('Failed to fetch apps registry')
-  const apps = (await res.json()) as App[]
+  const { apps } = await fetchApps()
   const normalized = nameOrSlug.replace(/-/g, '_')
   const app = apps.find(
     (entry) => entry.name === nameOrSlug || entry.name === normalized,

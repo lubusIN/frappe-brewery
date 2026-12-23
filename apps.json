@@ -14,32 +14,6 @@
     "stars": 2542,
     "releases": "apps/builder.json",
     "license": "MIT",
-    "frappe_versions": [
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "15.0.0",
-    "install_branches": {
-      "15": "master",
-      "16": "master",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe"
-    ],
-    "tags": [
-      "ai-website-builder",
-      "cms",
-      "deployment",
-      "erpnext-website"
-    ],
-    "install_commands": [
-      "bench get-app builder",
-      "bench --site [site-name] install-app builder",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://github.com/user-attachments/assets/d20cec8a-9e30-4ad5-9fc0-9c136fffa916"
     ],
@@ -67,32 +41,6 @@
     "stars": 4173,
     "releases": "apps/crm.json",
     "license": "other",
-    "frappe_versions": [
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "15.0.0",
-    "install_branches": {
-      "15": "version-15",
-      "16": "version-16",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe"
-    ],
-    "tags": [
-      "agent-first",
-      "agentic-crm",
-      "crm",
-      "crm-connections"
-    ],
-    "install_commands": [
-      "bench get-app crm",
-      "bench --site [site-name] install-app crm",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://raw.githubusercontent.com/frappe/crm/develop/.github/screenshots/FrappeCRMHeroImage.png"
     ],
@@ -107,7 +55,7 @@
   {
     "name": "erpnext",
     "title": "ERPNext",
-    "description": "\"",
+    "description": "Free and Open Source Enterprise Resource Planning (ERP)",
     "repo": "https://github.com/frappe/erpnext",
     "logo_url": "https://raw.githubusercontent.com/frappe/erpnext/refs/heads/develop/erpnext/public/images/erpnext-logo.svg",
     "website": "https://frappe.io/erpnext",
@@ -122,34 +70,6 @@
     "stars": 42399,
     "releases": "apps/erpnext.json",
     "license": "other",
-    "frappe_versions": [
-      "14",
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "14.0.0",
-    "install_branches": {
-      "14": "version-14",
-      "15": "version-15",
-      "16": "version-16",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe"
-    ],
-    "tags": [
-      "accounting",
-      "asset-management",
-      "crm",
-      "distribution"
-    ],
-    "install_commands": [
-      "bench get-app erpnext",
-      "bench --site [site-name] install-app erpnext",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://github.com/frappe/erpnext/blob/develop/erpnext/public/images/v16/hero_image.png?raw=true"
     ],
@@ -176,35 +96,6 @@
     "stars": 3563,
     "releases": "apps/helpdesk.json",
     "license": "other",
-    "frappe_versions": [
-      "14",
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "14.0.0",
-    "install_branches": {
-      "14": "version-14",
-      "15": "version-15",
-      "16": "version-16",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe",
-      "telephony"
-    ],
-    "tags": [
-      "customer-support",
-      "foss",
-      "helpdesk",
-      "helpscout"
-    ],
-    "install_commands": [
-      "bench get-app helpdesk",
-      "bench --site [site-name] install-app helpdesk",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://raw.githubusercontent.com/frappe/helpdesk/refs/heads/develop/.github/Hero2.png"
     ],
@@ -232,35 +123,6 @@
     "stars": 9327,
     "releases": "apps/hrms.json",
     "license": "other",
-    "frappe_versions": [
-      "14",
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "14.0.0",
-    "install_branches": {
-      "14": "version-14",
-      "15": "version-15",
-      "16": "version-16",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe",
-      "erpnext"
-    ],
-    "tags": [
-      "attendance",
-      "employee",
-      "exits",
-      "frappe-framework"
-    ],
-    "install_commands": [
-      "bench get-app hrms",
-      "bench --site [site-name] install-app hrms",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://raw.githubusercontent.com/frappe/hrms/refs/heads/develop/.github/hrms-hero.png"
     ],
@@ -288,32 +150,6 @@
     "stars": 1068,
     "releases": "apps/insights.json",
     "license": "other",
-    "frappe_versions": [
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "15.0.0",
-    "install_branches": {
-      "15": "version-3",
-      "16": "version-3",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe"
-    ],
-    "tags": [
-      "analytics",
-      "bi",
-      "business-intelligence",
-      "dashboard"
-    ],
-    "install_commands": [
-      "bench get-app insights",
-      "bench --site [site-name] install-app insights",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://raw.githubusercontent.com/frappe/insights/refs/heads/develop/.github/hero-image.png"
     ],
@@ -340,32 +176,6 @@
     "stars": 299,
     "releases": "apps/studio.json",
     "license": "MIT",
-    "frappe_versions": [
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "15.0.0",
-    "install_branches": {
-      "15": "develop",
-      "16": "develop",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe"
-    ],
-    "tags": [
-      "app-builder",
-      "frappe-framework",
-      "frappe-ui",
-      "javascript"
-    ],
-    "install_commands": [
-      "bench get-app studio",
-      "bench --site [site-name] install-app studio",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://github.com/user-attachments/assets/2177dba2-2d4d-4c4b-95bd-bdd6c875278e"
     ],
@@ -392,34 +202,6 @@
     "stars": 474,
     "releases": "apps/wiki.json",
     "license": "MIT",
-    "frappe_versions": [
-      "14",
-      "15",
-      "16",
-      "develop"
-    ],
-    "min_frappe_version": "14.0.0",
-    "install_branches": {
-      "14": "version-14",
-      "15": "version-3",
-      "16": "version-3",
-      "develop": "develop"
-    },
-    "required_apps": [
-      "frappe"
-    ],
-    "tags": [
-      "documentation",
-      "knowledge-base",
-      "rich-text",
-      "wiki"
-    ],
-    "install_commands": [
-      "bench get-app wiki",
-      "bench --site [site-name] install-app wiki",
-      "bench --site [site-name] migrate",
-      "bench restart"
-    ],
     "screenshots": [
       "https://frappe.io/files/W1%20(1).webp"
     ],

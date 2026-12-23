@@ -349,12 +349,8 @@ export async function extractApp(
   );
   frappeVersions = validFrappeVersions;
   const minFrappeVersion = getMinFrappeVersion(frappeVersions);
-  const requiredApps = gitInfo.requiredApps;
   const categories = topicsToCategories(topics).slice(0, 4);
   const category = detectPrimaryCategory(topics, categories);
-  const tags = topics
-    .filter((t) => !["frappe", "erpnext", "python"].includes(t))
-    .slice(0, 4);
 
   const manifestPath = path.join(APPS_DIR, `${appName}.json`);
   const registry = readAppsRegistry();
@@ -390,17 +386,6 @@ export async function extractApp(
     stars: repoData?.stargazers_count ?? existing?.stars ?? 0,
     releases: `apps/${appName}.json`,
     license,
-    frappe_versions: frappeVersions,
-    min_frappe_version: minFrappeVersion,
-    install_branches: installBranches,
-    required_apps: requiredApps,
-    tags,
-    install_commands: [
-      `bench get-app ${owner === "frappe" ? repo : repoUrl}`,
-      `bench --site [site-name] install-app ${appName}`,
-      `bench --site [site-name] migrate`,
-      `bench restart`,
-    ],
     ...(existing?.demo ? { demo: existing.demo } : {}),
     ...(existingScreenshots.length > 0
       ? { screenshots: existingScreenshots }

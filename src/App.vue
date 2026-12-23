@@ -13,7 +13,7 @@ const menuOpen = ref(false)
 const navLinks = [
   { to: '/apps',       label: 'Browse' },
   { to: '/categories', label: 'Categories' },
-  { to: '/docs',       label: 'API' },
+  { to: '/docs',       label: 'Docs' },
   { to: '/submit',     label: 'Submit' },
 ]
 
@@ -67,7 +67,7 @@ const searchGroups = computed(() => {
       app.title.toLowerCase().includes(query) || 
       (app.description && app.description.toLowerCase().includes(query)) ||
       (app.categories && app.categories.some((c: string) => c.toLowerCase().includes(query))) ||
-      (app.tags && app.tags.some((t: string) => t.toLowerCase().includes(query)))
+      app.categories.some((c: string) => c.toLowerCase().includes(query))
     )
   }
 

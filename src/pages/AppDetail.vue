@@ -56,22 +56,23 @@ const versionOptions = computed(() => {
 })
 
 const displayCommands = computed(() => {
-  if (!app.value?.install_commands) return []
-  return app.value.install_commands.map(cmd => {
-    let finalCmd = cmd
-    const match = cmd.match(/^bench get-app https:\/\/github\.com\/frappe\/([^/]+?)(?:\.git)?\/?$/)
-    if (match) {
-      finalCmd = `bench get-app ${match[1]}`
-    }
-    
-    if (finalCmd.startsWith('bench get-app ') && selectedVersion.value && app.value?.install_branches) {
-      const branch = app.value.install_branches[selectedVersion.value]
-      if (branch && !finalCmd.includes('--branch')) {
-        finalCmd = `${finalCmd} --branch ${branch}`
-      }
-    }
-    return finalCmd
-  })
+  if (!app.value) return []
+  const { repo, name, install_branches } = app.value
+  const match = repo.match(/^https:\/\/github\.com\/frappe\/([^/]+?)(?:\.git)?\/?$/)
+  const getAppTarget = match ? match[1] : repo
+  const branch = selectedVersion.value && install_branches
+    ? install_branches[selectedVersion.value]
+    : undefined
+  const getAppCmd = branch
+    ? `bench get-app ${getAppTarget} --branch ${branch}`
+    : `bench get-app ${getAppTarget}`
+
+  return [
+    getAppCmd,
+    `bench --site [site-name] install-app ${name}`,
+    `bench --site [site-name] migrate`,
+    `bench restart`,
+  ]
 })
 
 async function copyCommand() {
@@ -299,23 +300,23 @@ watch(() => route.params.slug, s => s && loadApp(s as string))
               <h2 class="text-xs-semibold text-ink-gray-4 uppercase tracking-widest">Details</h2>
             </div>
             <dl class="divide-y divide-outline-gray-1 text-sm">
+              <div v-if="app.category" class="flex items-center gap-3 px-4 py-3">
+                <dt class="text-ink-gray-4 w-24 shrink-0">Category</dt>
+                <dd>
+                  <RouterLink :to="`/apps?primary=${encodeURIComponent(app.category)}`" class="text-ink-gray-7 font-medium hover:text-ink-gray-9 hover:underline transition-colors">
+                    {{ app.category }}
+                  </RouterLink>
+                </dd>
+              </div>
               <div class="flex items-start gap-3 px-4 py-3">
-                <dt class="text-ink-gray-4 w-24 shrink-0 pt-0.5">Categories</dt>
+                <dt class="text-ink-gray-4 w-24 shrink-0 pt-0.5">Topics</dt>
                 <dd class="flex gap-x-1.5 gap-y-1 flex-wrap pt-0.5">
                   <RouterLink v-for="(cat, index) in app.categories" :key="cat" :to="`/categories?cat=${encodeURIComponent(cat)}`" class="text-ink-gray-7 hover:text-ink-gray-9 hover:underline transition-colors">
                     {{ cat }}<span v-if="index !== app.categories.length - 1" class="text-ink-gray-4 no-underline">,</span>
                   </RouterLink>
                 </dd>
               </div>
-              <div v-if="app.tags?.length" class="flex items-start gap-3 px-4 py-3">
-                <dt class="text-ink-gray-4 w-24 shrink-0 pt-0.5">Tags</dt>
-                <dd class="flex gap-x-1.5 gap-y-1 flex-wrap pt-0.5">
-                  <span v-for="(tag, index) in app.tags" :key="tag" class="text-ink-gray-7">
-                    {{ tag }}<span v-if="index !== app.tags.length - 1" class="text-ink-gray-4">,</span>
-                  </span>
-                </dd>
-              </div>
-              <div class="flex items-center gap-3 px-4 py-3">
+              <div v-if="app.license" class="flex items-center gap-3 px-4 py-3">
                 <dt class="text-ink-gray-4 w-24 shrink-0">License</dt>
                 <dd class="text-ink-gray-7 font-medium">{{ app.license }}</dd>
               </div>

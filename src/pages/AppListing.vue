@@ -4,7 +4,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { Icon, FormControl, Button, Badge, Switch } from 'frappe-ui'
 import { fetchApps } from '../api'
 import AppCard from '../components/AppCard.vue'
-import { CATEGORIES, FRAPPE_VERSIONS, LICENSES, formatFrappeVersion } from '../constants'
+import {
+  FRAPPE_VERSIONS,
+  LICENSES,
+  PRIMARY_CATEGORIES,
+  formatFrappeVersion,
+} from '../constants'
 import type { App, IndexResponse } from '../types'
 
 const route = useRoute()
@@ -16,6 +21,7 @@ const error = ref('')
 
 const searchQuery = ref((route.query.q as string) || '')
 const selectedVersion = ref((route.query.version as string) || '')
+const selectedPrimaryCategory = ref((route.query.primary as string) || '')
 const selectedCategory = ref((route.query.category as string) || '')
 
 const selectedLicense = ref((route.query.license as string) || '')
@@ -27,6 +33,22 @@ const versionOptions = [
   ...FRAPPE_VERSIONS.map(v => ({ label: `Frappe ${formatFrappeVersion(v)}`, value: v }))
 ]
 
+const primaryCategoryOptions = computed(() => {
+  const counts = new Map<string, number>()
+  for (const app of allApps.value) {
+    if (app.category) {
+      counts.set(app.category, (counts.get(app.category) || 0) + 1)
+    }
+  }
+  return [
+    { label: 'All types', value: '' },
+    ...PRIMARY_CATEGORIES.map(c => ({
+      label: counts.get(c) ? `${c} (${counts.get(c)})` : c,
+      value: c,
+    })),
+  ]
+})
+
 const categoryOptions = computed(() => {
   const categoryCounts = new Map<string, number>()
   for (const app of allApps.value) {
@@ -36,7 +58,7 @@ const categoryOptions = computed(() => {
       }
     }
   }
-  const sortedActive = CATEGORIES.filter(c => categoryCounts.has(c))
+  const sortedActive = [...categoryCounts.keys()].sort((a, b) => a.localeCompare(b))
   return [
     { label: 'All categories', value: '', description: String(allApps.value.length) },
     ...sortedActive.map(c => ({ label: c, value: c, description: String(categoryCounts.get(c)) }))
@@ -49,8 +71,8 @@ const licenseOptions = [
 ]
 
 const hasFilters = computed(() =>
-  searchQuery.value || selectedVersion.value || selectedCategory.value ||
-  selectedLicense.value || showVerifiedOnly.value
+  searchQuery.value || selectedVersion.value || selectedPrimaryCategory.value ||
+  selectedCategory.value || selectedLicense.value || showVerifiedOnly.value
 )
 
 const filteredApps = computed(() => {
@@ -60,10 +82,12 @@ const filteredApps = computed(() => {
     apps = apps.filter(a =>
       a.title.toLowerCase().includes(q) ||
       a.description.toLowerCase().includes(q) ||
-      a.tags?.some(t => t.toLowerCase().includes(q))
+      a.category.toLowerCase().includes(q) ||
+      a.categories.some(c => c.toLowerCase().includes(q))
     )
   }
   if (selectedVersion.value) apps = apps.filter(a => (a.frappe_versions ?? []).includes(selectedVersion.value))
+  if (selectedPrimaryCategory.value) apps = apps.filter(a => a.category === selectedPrimaryCategory.value)
   if (selectedCategory.value) apps = apps.filter(a => a.categories.includes(selectedCategory.value))
   if (selectedLicense.value) apps = apps.filter(a => a.license === selectedLicense.value)
   if (showVerifiedOnly.value) apps = apps.filter(a => a.meta?.verified)
@@ -73,16 +97,18 @@ const filteredApps = computed(() => {
 function resetFilters() {
   searchQuery.value = ''
   selectedVersion.value = ''
+  selectedPrimaryCategory.value = ''
   selectedCategory.value = ''
   selectedLicense.value = ''
   showVerifiedOnly.value = false
 }
 
-watch([searchQuery, selectedVersion, selectedCategory, selectedLicense, showVerifiedOnly], () => {
+watch([searchQuery, selectedVersion, selectedPrimaryCategory, selectedCategory, selectedLicense, showVerifiedOnly], () => {
   router.replace({
     query: {
       ...(searchQuery.value && { q: searchQuery.value }),
       ...(selectedVersion.value && { version: selectedVersion.value }),
+      ...(selectedPrimaryCategory.value && { primary: selectedPrimaryCategory.value }),
       ...(selectedCategory.value && { category: selectedCategory.value }),
       ...(selectedLicense.value && { license: selectedLicense.value }),
       ...(showVerifiedOnly.value && { verified: 'true' }),
@@ -116,6 +142,12 @@ onMounted(async () => {
     <!-- Filters Topbar -->
     <div class="flex flex-col md:flex-row gap-3 mb-4 w-full">
       <div class="grid grid-cols-2 md:flex items-center gap-3 w-full md:w-auto shrink-0">
+        <FormControl
+          type="select"
+          :options="primaryCategoryOptions"
+          v-model="selectedPrimaryCategory"
+          class="w-full md:w-auto [&_button]:w-full [&_select]:w-full"
+        />
         <FormControl
           type="combobox"
           trigger="button"

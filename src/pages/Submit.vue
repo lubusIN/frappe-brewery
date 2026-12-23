@@ -9,9 +9,9 @@ const steps = [
     icon: 'lucide-git-branch',
   },
   {
-    title: 'Create your app JSON',
-    desc: 'Copy apps/_example-app.json to apps/your-app-slug.json and fill in your details.',
-    code: 'cp apps/_example-app.json apps/my-app.json',
+    title: 'Add your app entry',
+    desc: 'Add your app to apps.json and create its release manifest at apps/<name>.json.',
+    code: 'npm run brewery:extract https://github.com/your-org/my-app',
     icon: 'lucide-file-plus',
   },
   {
@@ -29,20 +29,17 @@ const steps = [
 ]
 
 const requiredFields = [
-  { name: 'slug', type: 'string', desc: 'URL-safe ID matching the filename (e.g. my-app)' },
-  { name: 'name', type: 'string', desc: 'Python package name in snake_case' },
+  { name: 'name', type: 'string', desc: 'Unique Python package name in snake_case' },
   { name: 'title', type: 'string', desc: 'Human-readable display name' },
-  { name: 'description', type: 'string', desc: 'Short description (10–500 characters)' },
-  { name: 'repository', type: 'uri', desc: 'Public GitHub repository URL' },
-  { name: 'license', type: 'string', desc: 'SPDX identifier (MIT, GPL-3.0, AGPL-3.0…)' },
-  { name: 'frappe_versions', type: 'string[]', desc: 'Supported versions: "14", "15", "16", "develop"' },
-  { name: 'required_apps', type: 'string[]', desc: 'Must include "frappe"; add "erpnext" if needed' },
+  { name: 'description', type: 'string', desc: 'Short description (max 500 characters)' },
+  { name: 'repo', type: 'uri', desc: 'Public GitHub repository URL' },
+  { name: 'logo_url', type: 'string', desc: 'Direct URL to a square PNG or SVG logo' },
+  { name: 'website', type: 'string', desc: 'App or project homepage URL' },
+  { name: 'documentation', type: 'string', desc: 'Official documentation URL' },
+  { name: 'stars', type: 'integer', desc: 'Initialize with 0 (synced automatically from GitHub)' },
   { name: 'category', type: 'string', desc: 'Primary Marketplace category (Applications, Compliance, Developer Tools, Extensions, Integrations, Utilities)' },
-  { name: 'categories', type: 'string[]', desc: 'From allowed list (CRM, HR, Accounting…) (max 4)' },
-  { name: 'tags', type: 'string[]', desc: 'Free-form tags (max 4) to describe the app.' },
-  { name: 'install_commands', type: 'string[]', desc: 'List of bench installation commands' },
-  { name: 'min_frappe_version', type: 'string', desc: 'Minimum Frappe version required (e.g., "14.0.0")' },
-  { name: 'install_branches', type: 'object', desc: 'Maps Frappe versions to specific installation branches' },
+  { name: 'categories', type: 'string[]', desc: 'Non-empty list of UI/filter tags (e.g. Support, Accounting, AI)' },
+  { name: 'releases', type: 'string', desc: 'Relative path to the release manifest (apps/<name>.json)' },
 ]
 
 const schemaExample = `{
@@ -58,21 +55,6 @@ const schemaExample = `{
   "stars": 0,
   "releases": "apps/my_app.json",
   "license": "MIT",
-  "frappe_versions": ["15", "16", "develop"],
-  "min_frappe_version": "15.0.0",
-  "install_branches": {
-    "15": "version-15",
-    "16": "version-16",
-    "develop": "develop"
-  },
-  "required_apps": ["frappe"],
-  "tags": ["awesome", "tool"],
-  "install_commands": [
-    "bench get-app https://github.com/your-org/my-app",
-    "bench --site [site-name] install-app my_app",
-    "bench --site [site-name] migrate",
-    "bench restart"
-  ],
   "meta": {
     "source": "manual",
     "verified": false,
@@ -148,15 +130,14 @@ const schemaExample = `{
     <section class="mb-12" aria-labelledby="schema-heading">
       <h2 id="schema-heading" class="text-lg-semibold text-ink-gray-8 mb-2">Required JSON structure</h2>
       <p class="text-sm text-ink-gray-5 mb-4">
-        Create <code class="font-mono text-xs bg-surface-gray-2 px-1.5 py-0.5 rounded-4 border border-outline-gray-1">apps/your-app-slug.json</code> with this structure. Copy
-        <a href="https://github.com/lubusIN/frappe-brewery/blob/main/apps/_example-app.json" target="_blank" rel="noopener" class="text-ink-blue-4 hover:underline">apps/_example-app.json</a> as a starting point.
+        Add an entry matching this structure to <code class="font-mono text-xs bg-surface-gray-2 px-1.5 py-0.5 rounded-4 border border-outline-gray-1">apps.json</code> and create its release manifest at <code class="font-mono text-xs bg-surface-gray-2 px-1.5 py-0.5 rounded-4 border border-outline-gray-1">apps/&lt;name&gt;.json</code>.
       </p>
       <div class="rounded-6 border border-outline-gray-2 overflow-hidden">
         <div class="flex items-center gap-2 px-4 py-2.5 bg-surface-gray-1 border-b border-outline-gray-1">
           <span class="w-2.5 h-2.5 rounded-full bg-red-300"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-green-300"></span>
-          <span class="ml-2 text-xs text-ink-gray-3 font-mono">apps/my-app.json</span>
+          <span class="ml-2 text-xs text-ink-gray-3 font-mono">apps.json</span>
         </div>
         <pre class="p-5 font-mono text-xs text-ink-gray-6 leading-relaxed overflow-x-auto bg-surface-base">{{ schemaExample }}</pre>
       </div>
