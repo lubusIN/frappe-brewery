@@ -16,6 +16,7 @@ export const CATEGORY_ICONS: Record<string, string> = {
   'Utilities': 'lucide-zap',
 }
 
+export const PRIMARY_CATEGORIES = schema.properties.category.enum as string[]
 export const CATEGORIES = schema.properties.categories.items.enum as string[]
 export const FRAPPE_VERSIONS = schema.properties.frappe_versions.items.enum as string[]
 export const LICENSES = schema.properties.license.enum as string[]

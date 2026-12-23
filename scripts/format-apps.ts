@@ -14,6 +14,7 @@ export const KEY_ORDER = [
   "frappe_versions",
   "install_branches",
   "required_apps",
+  "category",
   "categories",
   "tags",
   "install_commands",

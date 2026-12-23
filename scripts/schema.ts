@@ -34,6 +34,10 @@ export function getAllowedFrappeVersions(): string[] {
   return getSchema().properties.frappe_versions.items.enum as string[];
 }
 
+export function getAllowedPrimaryCategories(): string[] {
+  return getSchema().properties.category.enum as string[];
+}
+
 export function getAllowedCategories(): string[] {
   return getSchema().properties.categories.items.enum as string[];
 }

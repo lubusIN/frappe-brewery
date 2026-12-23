@@ -37,6 +37,7 @@ const requiredFields = [
   { name: 'license', type: 'string', desc: 'SPDX identifier (MIT, GPL-3.0, AGPL-3.0…)' },
   { name: 'frappe_versions', type: 'string[]', desc: 'Supported versions: "14", "15", "16", "develop"' },
   { name: 'required_apps', type: 'string[]', desc: 'Must include "frappe"; add "erpnext" if needed' },
+  { name: 'category', type: 'string', desc: 'Primary Marketplace category (Applications, Compliance, Developer Tools, Extensions, Integrations, Utilities)' },
   { name: 'categories', type: 'string[]', desc: 'From allowed list (CRM, HR, Accounting…) (max 4)' },
   { name: 'tags', type: 'string[]', desc: 'Free-form tags (max 4) to describe the app.' },
   { name: 'install_commands', type: 'string[]', desc: 'List of bench installation commands' },
@@ -59,6 +60,7 @@ const schemaExample = `{
     "develop": "develop"
   },
   "required_apps": ["frappe"],
+  "category": "Applications",
   "categories": ["Utilities"],
   "tags": ["awesome", "tool"],
   "install_commands": [

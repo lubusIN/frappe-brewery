@@ -17,6 +17,21 @@ body:
       required: true
   
   - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: "Select the primary Marketplace category for your app."
+      options:
+        - Applications
+        - Compliance
+        - Developer Tools
+        - Extensions
+        - Integrations
+        - Utilities
+    validations:
+      required: true
+
+  - type: dropdown
     id: categories
     attributes:
       label: Categories

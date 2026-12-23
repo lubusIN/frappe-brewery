@@ -19,6 +19,7 @@
   "required_apps": [
     "frappe"
   ],
+  "category": "Applications",
   "categories": [
     "CRM & Support",
     "Marketing"

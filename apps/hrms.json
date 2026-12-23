@@ -22,6 +22,7 @@
     "frappe",
     "erpnext"
   ],
+  "category": "Applications",
   "categories": [
     "Business & Operations",
     "Human Resources"

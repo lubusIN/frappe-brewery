@@ -14,6 +14,7 @@ import {
   getSchema,
   getAllowedCategories,
   getAllowedFrappeVersions,
+  getAllowedPrimaryCategories,
   listAppFiles,
   readJson,
 } from "./schema.js";
@@ -65,6 +66,7 @@ const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
 const validateSchema = ajv.compile(schema as object);
 
+const allowedPrimaryCategories = getAllowedPrimaryCategories();
 const allowedCategories = getAllowedCategories();
 const allowedFrappeVersions = getAllowedFrappeVersions();
 
@@ -107,6 +109,7 @@ export async function validateSingleApp(
   const required_apps = (app.required_apps as string[]) || [];
   const frappe_versions = (app.frappe_versions as string[]) || [];
   const install_branches = app.install_branches as Record<string, string>;
+  const category = app.category as string;
   const categories = (app.categories as string[]) || [];
   const tags = (app.tags as string[]) || [];
   const media = app.media as
@@ -206,6 +209,13 @@ export async function validateSingleApp(
   // required_apps must include "frappe"
   if (!required_apps.includes("frappe")) {
     fail(`required_apps must include "frappe"`);
+  }
+
+  // primary category must be from the allowed Marketplace list
+  if (!category || !allowedPrimaryCategories.includes(category)) {
+    fail(
+      `unknown primary category "${category}" — allowed: ${allowedPrimaryCategories.join(", ")}`,
+    );
   }
 
   // categories must be from the allowed list

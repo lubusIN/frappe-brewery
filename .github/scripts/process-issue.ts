@@ -16,6 +16,7 @@ async function main() {
 
   // Parse markdown from GitHub Issue Form
   const repoMatch = issueBody.match(/### GitHub Repository\s+([^\n]+)/);
+  const categoryMatch = issueBody.match(/### Category\s+([^\n]+)/);
   const categoriesMatch = issueBody.match(/### Categories\s+([^\n]+)/);
   const tagsMatch = issueBody.match(/### Tags\s+([^\n]+)/);
   const installBranchesMatch = issueBody.match(
@@ -24,6 +25,7 @@ async function main() {
   const screenshotMatch = issueBody.match(/### Main Screenshot URL\s+([^\n]+)/);
 
   const repository = repoMatch ? repoMatch[1].trim() : "";
+  let categoryStr = categoryMatch ? categoryMatch[1].trim() : "";
   let categoriesStr = categoriesMatch ? categoriesMatch[1].trim() : "";
   const tagsStr = tagsMatch ? tagsMatch[1].trim() : "";
   const installBranchesStr = installBranchesMatch
@@ -42,6 +44,7 @@ async function main() {
     }
   }
 
+  if (categoryStr === "_No response_") categoryStr = "";
   if (categoriesStr === "_No response_") categoriesStr = "";
 
   if (!repository || repository === "_No response_") {
@@ -81,6 +84,10 @@ async function main() {
   }
 
   // Merge form data
+  if (categoryStr) {
+    app.category = categoryStr;
+  }
+
   if (categoriesStr) {
     // Categories are comma separated from dropdown, limited to 4
     app.categories = categoriesStr
@@ -174,6 +181,7 @@ We have automatically extracted your app's details from the repository. Please r
 | **Versions** | ${app.frappe_versions.join(", ")} |
 | **Min Version** | ${app.min_frappe_version || "Not specified"} |
 | **License** | ${app.license} |
+| **Category** | ${app.category} |
 | **Categories** | ${(app.categories || []).join(", ")} |
 | **Tags** | ${(app.tags || []).join(", ")} |
 | **Required Apps** | ${reqAppsStr} |

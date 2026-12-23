@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:53:04.955Z",
+  "generated_at": "2026-12-23T14:02:21.594Z",
   "frappe_version": "14",
   "count": 4,
   "apps": [
@@ -26,6 +26,7 @@
       "required_apps": [
         "frappe"
       ],
+      "category": "Applications",
       "categories": [
         "Accounting & Finance",
         "CRM & Support",
@@ -84,6 +85,7 @@
         "frappe",
         "erpnext"
       ],
+      "category": "Applications",
       "categories": [
         "Business & Operations",
         "Human Resources"
@@ -140,6 +142,7 @@
         "frappe",
         "telephony"
       ],
+      "category": "Applications",
       "categories": [
         "CRM & Support"
       ],
@@ -194,6 +197,7 @@
       "required_apps": [
         "frappe"
       ],
+      "category": "Applications",
       "categories": [
         "Utilities"
       ],

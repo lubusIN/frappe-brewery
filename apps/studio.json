@@ -19,6 +19,7 @@
   "required_apps": [
     "frappe"
   ],
+  "category": "Developer Tools",
   "categories": [
     "Business & Operations"
   ],

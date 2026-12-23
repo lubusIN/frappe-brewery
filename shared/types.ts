@@ -30,6 +30,7 @@ export interface App {
   min_frappe_version: string
   install_branches: Record<string, string>
   required_apps: string[]
+  category: string
   categories: string[]
   tags?: string[]
   install_commands: string[]

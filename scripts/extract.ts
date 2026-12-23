@@ -173,6 +173,37 @@ async function detectInstallBranchesAsync(
   };
 }
 
+function detectPrimaryCategory(
+  topics: string[],
+  categories: string[],
+): string {
+  const topicSet = new Set(topics.map((t) => t.toLowerCase()));
+  if (topicSet.has("compliance") || topicSet.has("tax") || topicSet.has("gst")) {
+    return "Compliance";
+  }
+  if (
+    topicSet.has("developer-tools") ||
+    topicSet.has("developer") ||
+    topicSet.has("devtools") ||
+    categories.includes("Developer Tools")
+  ) {
+    return "Developer Tools";
+  }
+  if (topicSet.has("integration") || topicSet.has("integrations")) {
+    return "Integrations";
+  }
+  if (topicSet.has("extension") || topicSet.has("extensions")) {
+    return "Extensions";
+  }
+  if (
+    categories.length === 1 &&
+    categories[0] === "Utilities"
+  ) {
+    return "Utilities";
+  }
+  return "Applications";
+}
+
 function topicsToCategories(topics: string[]): string[] {
   // Values MUST match the allowed categories in app.schema.json
   const map: Record<string, string> = {
@@ -301,6 +332,7 @@ export async function extractApp(
   const minFrappeVersion = getMinFrappeVersion(frappeVersions);
   const requiredApps = gitInfo.requiredApps;
   const categories = topicsToCategories(topics).slice(0, 4);
+  const category = detectPrimaryCategory(topics, categories);
   const tags = topics
     .filter((t) => !["frappe", "erpnext", "python"].includes(t))
     .slice(0, 4);
@@ -337,6 +369,7 @@ export async function extractApp(
     min_frappe_version: minFrappeVersion,
     install_branches: installBranches,
     required_apps: requiredApps,
+    category,
     categories,
     tags,
     install_commands: [

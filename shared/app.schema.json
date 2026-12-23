@@ -15,6 +15,7 @@
     "min_frappe_version",
     "install_branches",
     "required_apps",
+    "category",
     "categories",
     "install_commands",
     "meta"
@@ -92,6 +93,18 @@
       "contains": {
         "const": "frappe"
       }
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary Marketplace category",
+      "enum": [
+        "Applications",
+        "Compliance",
+        "Developer Tools",
+        "Extensions",
+        "Integrations",
+        "Utilities"
+      ]
     },
     "categories": {
       "type": "array",
