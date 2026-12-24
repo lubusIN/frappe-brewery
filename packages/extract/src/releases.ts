@@ -389,7 +389,8 @@ export function deriveCompatibilityFromReleases(
   if (releases.length === 0) return null;
 
   const stableVersions = allowedVersions.filter((v) => v !== "develop");
-  const selected: Record<string, { branch: string; score: number }> = {};
+  const selected: Record<string, { branch: string; score: number; frappeCore: string }> = {};
+  const frappeCoreByBranch: Record<string, string> = {};
   const requiredApps = new Set<string>(["frappe"]);
 
   for (const release of releases) {
@@ -399,8 +400,12 @@ export function deriveCompatibilityFromReleases(
       }
     }
 
+    if (release.branch && release.frappe_core && !frappeCoreByBranch[release.branch]) {
+      frappeCoreByBranch[release.branch] = release.frappe_core;
+    }
+
     if (release.branch === "develop") {
-      selected.develop = { branch: "develop", score: 100 };
+      selected.develop = { branch: "develop", score: 100, frappeCore: release.frappe_core };
       continue;
     }
 
@@ -415,7 +420,7 @@ export function deriveCompatibilityFromReleases(
         matchedVersions.length,
       );
       if (!selected[version] || score > selected[version].score) {
-        selected[version] = { branch: release.branch, score };
+        selected[version] = { branch: release.branch, score, frappeCore: release.frappe_core };
       }
     }
   }
@@ -424,6 +429,9 @@ export function deriveCompatibilityFromReleases(
   for (const version of allowedVersions) {
     if (selected[version]) {
       installBranches[version] = selected[version].branch;
+      if (selected[version].frappeCore) {
+        frappeCoreByBranch[selected[version].branch] = selected[version].frappeCore;
+      }
     }
   }
 
@@ -434,6 +442,7 @@ export function deriveCompatibilityFromReleases(
     frappeVersions,
     minFrappeVersion: getMinFrappeVersion(frappeVersions),
     installBranches,
+    frappeCoreByBranch,
     requiredApps: [...requiredApps],
   };
 }

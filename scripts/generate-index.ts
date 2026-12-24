@@ -62,6 +62,7 @@ function enrichFromManifest(app: App): App {
     frappe_versions: derived.frappeVersions,
     min_frappe_version: derived.minFrappeVersion,
     install_branches: derived.installBranches,
+    frappe_core_by_branch: derived.frappeCoreByBranch,
     required_apps: derived.requiredApps,
   };
 }

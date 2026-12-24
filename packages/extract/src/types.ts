@@ -111,5 +111,6 @@ export interface DerivedCompatibility {
   frappeVersions: string[];
   minFrappeVersion: string;
   installBranches: Record<string, string>;
+  frappeCoreByBranch: Record<string, string>;
   requiredApps: string[];
 }
