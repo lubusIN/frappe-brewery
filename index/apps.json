@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T06:22:42.951Z",
+  "generated_at": "2026-12-24T11:14:18.186Z",
   "count": 8,
   "apps": [
     {
@@ -17,7 +17,7 @@
         "Industry Specific"
       ],
       "category": "Applications",
-      "stars": 42399,
+      "stars": 42432,
       "releases": "apps/erpnext.json",
       "license": "other",
       "screenshots": [
@@ -103,7 +103,7 @@
         "Utilities"
       ],
       "category": "Utilities",
-      "stars": 2542,
+      "stars": 2544,
       "releases": "apps/builder.json",
       "license": "MIT",
       "screenshots": [
@@ -158,7 +158,7 @@
         "Marketing"
       ],
       "category": "Applications",
-      "stars": 4173,
+      "stars": 4178,
       "releases": "apps/crm.json",
       "license": "other",
       "screenshots": [
@@ -223,7 +223,7 @@
         "Human Resources"
       ],
       "category": "Applications",
-      "stars": 9327,
+      "stars": 9333,
       "releases": "apps/hrms.json",
       "license": "other",
       "screenshots": [
@@ -290,7 +290,7 @@
         "CRM & Support"
       ],
       "category": "Applications",
-      "stars": 3563,
+      "stars": 3565,
       "releases": "apps/helpdesk.json",
       "license": "other",
       "screenshots": [
@@ -363,7 +363,7 @@
         "Business & Operations"
       ],
       "category": "Applications",
-      "stars": 1068,
+      "stars": 1069,
       "releases": "apps/insights.json",
       "license": "other",
       "screenshots": [
