@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:09:50.070Z",
+  "generated_at": "2026-12-24T06:22:42.951Z",
   "categories": [
     {
       "name": "Accounting & Finance",
@@ -56,6 +56,40 @@
             "master": ">=14.0.0",
             "develop": ">=17.0.0-dev,<18.0.0"
           },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.64.0",
+              "commit": "d22758970c61af330a666f1e2720eb8ed78750c4"
+            },
+            "version-15": {
+              "version": "15.129.3",
+              "commit": "cd8b39d3787f17594137fa5a09a24ccd09989d6a"
+            },
+            "version-14": {
+              "version": "14.92.15",
+              "commit": "bf3fbb938848ccf64423eb660188bbf1481e60d1"
+            },
+            "version-13": {
+              "version": "13.55.2",
+              "commit": "37e00a66da7f38107ee31141c43154a4615ff568"
+            },
+            "version-12": {
+              "version": "12.31.0",
+              "commit": "d6da1a93ae43b3ceb7f2088d4d2d00d99b4f391f"
+            },
+            "version-11": {
+              "version": "11.1.77",
+              "commit": "927d14e021550e97621ad2bc527a11025603f3af"
+            },
+            "master": {
+              "version": "10.1.81",
+              "commit": "898977bda8ed0084b560fa4b23323eb13c2cf226"
+            },
+            "develop": {
+              "version": "17.0.0-dev",
+              "commit": "e8178ccbdb3f021636f43a4f0e7c47d9ea9218d6"
+            }
+          },
           "required_apps": [
             "frappe"
           ]
@@ -107,6 +141,20 @@
             "version-3": ">=15.0.0,<18.0.0",
             "main": ">=15.0.0",
             "develop": ">=15.0.0,<18.0.0"
+          },
+          "latest_by_branch": {
+            "version-3": {
+              "version": "3.52.2",
+              "commit": "92b117a039cf0fbb075f3c39661140f4d83474dc"
+            },
+            "main": {
+              "version": "2.2.14",
+              "commit": "bc2f2bab3fb7206e7424417c333af9aaad01ac4f"
+            },
+            "develop": {
+              "version": "3.50.0-dev",
+              "commit": "a5580d641be6c691548f8bc14e8e6cc04bcc244a"
+            }
           },
           "required_apps": [
             "frappe"
@@ -169,6 +217,40 @@
             "master": ">=14.0.0",
             "develop": ">=17.0.0-dev,<18.0.0"
           },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.64.0",
+              "commit": "d22758970c61af330a666f1e2720eb8ed78750c4"
+            },
+            "version-15": {
+              "version": "15.129.3",
+              "commit": "cd8b39d3787f17594137fa5a09a24ccd09989d6a"
+            },
+            "version-14": {
+              "version": "14.92.15",
+              "commit": "bf3fbb938848ccf64423eb660188bbf1481e60d1"
+            },
+            "version-13": {
+              "version": "13.55.2",
+              "commit": "37e00a66da7f38107ee31141c43154a4615ff568"
+            },
+            "version-12": {
+              "version": "12.31.0",
+              "commit": "d6da1a93ae43b3ceb7f2088d4d2d00d99b4f391f"
+            },
+            "version-11": {
+              "version": "11.1.77",
+              "commit": "927d14e021550e97621ad2bc527a11025603f3af"
+            },
+            "master": {
+              "version": "10.1.81",
+              "commit": "898977bda8ed0084b560fa4b23323eb13c2cf226"
+            },
+            "develop": {
+              "version": "17.0.0-dev",
+              "commit": "e8178ccbdb3f021636f43a4f0e7c47d9ea9218d6"
+            }
+          },
           "required_apps": [
             "frappe"
           ]
@@ -218,6 +300,24 @@
             "version-14": ">=14.0.0",
             "develop": ">=17.0.0-dev,<18.0.0"
           },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.62.0",
+              "commit": "e1cfb4c16c6370ef857a32c7898effe4c5387c2d"
+            },
+            "version-15": {
+              "version": "15.64.14",
+              "commit": "d3234063835fc4d1612ba0db2e2ce3ad7211a7b2"
+            },
+            "version-14": {
+              "version": "14.38.2",
+              "commit": "7e7855a529b1a3bad44e0d4dd207cc6435215b10"
+            },
+            "develop": {
+              "version": "17.0.0-dev",
+              "commit": "740d08f52b48adebb2e44ceae254a21861c2a7dc"
+            }
+          },
           "required_apps": [
             "frappe",
             "erpnext"
@@ -265,6 +365,20 @@
             "main": ">=15.0.0",
             "develop": ">=15.0.0,<18.0.0"
           },
+          "latest_by_branch": {
+            "version-3": {
+              "version": "3.52.2",
+              "commit": "92b117a039cf0fbb075f3c39661140f4d83474dc"
+            },
+            "main": {
+              "version": "2.2.14",
+              "commit": "bc2f2bab3fb7206e7424417c333af9aaad01ac4f"
+            },
+            "develop": {
+              "version": "3.50.0-dev",
+              "commit": "a5580d641be6c691548f8bc14e8e6cc04bcc244a"
+            }
+          },
           "required_apps": [
             "frappe"
           ]
@@ -303,6 +417,12 @@
           },
           "frappe_core_by_branch": {
             "develop": ">=15.0.0,<=17.0.0-dev"
+          },
+          "latest_by_branch": {
+            "develop": {
+              "version": "0.0.1",
+              "commit": "5a0e17e372dfba2b9a56bcb8f624f2be4c56569c"
+            }
           },
           "required_apps": [
             "frappe"
@@ -365,6 +485,40 @@
             "master": ">=14.0.0",
             "develop": ">=17.0.0-dev,<18.0.0"
           },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.64.0",
+              "commit": "d22758970c61af330a666f1e2720eb8ed78750c4"
+            },
+            "version-15": {
+              "version": "15.129.3",
+              "commit": "cd8b39d3787f17594137fa5a09a24ccd09989d6a"
+            },
+            "version-14": {
+              "version": "14.92.15",
+              "commit": "bf3fbb938848ccf64423eb660188bbf1481e60d1"
+            },
+            "version-13": {
+              "version": "13.55.2",
+              "commit": "37e00a66da7f38107ee31141c43154a4615ff568"
+            },
+            "version-12": {
+              "version": "12.31.0",
+              "commit": "d6da1a93ae43b3ceb7f2088d4d2d00d99b4f391f"
+            },
+            "version-11": {
+              "version": "11.1.77",
+              "commit": "927d14e021550e97621ad2bc527a11025603f3af"
+            },
+            "master": {
+              "version": "10.1.81",
+              "commit": "898977bda8ed0084b560fa4b23323eb13c2cf226"
+            },
+            "develop": {
+              "version": "17.0.0-dev",
+              "commit": "e8178ccbdb3f021636f43a4f0e7c47d9ea9218d6"
+            }
+          },
           "required_apps": [
             "frappe"
           ]
@@ -411,6 +565,24 @@
             "version-15": ">=15.0.0,<16.0.0",
             "main": ">=15.0.0,<17.0.0",
             "develop": ">=16.63.0,<=17.0.0-dev"
+          },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.10.0",
+              "commit": "3f710ff8f656032a52e9ba7a582d760d78df0d2a"
+            },
+            "version-15": {
+              "version": "15.1.3",
+              "commit": "08b7c75f173e8e258de99a35f4b99d8e50317487"
+            },
+            "main": {
+              "version": "1.92.0",
+              "commit": "638bf3db23e7142870819a213368e028866b79b1"
+            },
+            "develop": {
+              "version": "2.0.0-dev",
+              "commit": "5249e2eb878e0be0f4c1ff3798f1c891da9a2439"
+            }
           },
           "required_apps": [
             "frappe"
@@ -460,6 +632,28 @@
             "version-15": ">=15.123.1,<16.0.0",
             "main": ">=15.123.1,<17.0.0",
             "develop": ">=17.0.0-dev,<18.0.0"
+          },
+          "latest_by_branch": {
+            "version-14": {
+              "version": "0.10.0",
+              "commit": "db5b0cf638f4cbe66ad9a530ed3b4972043b18c3"
+            },
+            "version-16": {
+              "version": "16.4.0",
+              "commit": "251c77ee432d943c5bba371a517c7b3c858e8346"
+            },
+            "version-15": {
+              "version": "15.3.1",
+              "commit": "4d85375e4ef6835b54c064d2e5ecef2ab6aa644b"
+            },
+            "main": {
+              "version": "1.32.0",
+              "commit": "82db245043aa8110fc27d7fc4ff90227fbbec87e"
+            },
+            "develop": {
+              "version": "17.0.0-dev",
+              "commit": "5e1853875e60c480a2758f6d4e96e5170e9ce03d"
+            }
           },
           "required_apps": [
             "frappe",
@@ -516,6 +710,24 @@
             "version-15": ">=15.0.0,<16.0.0",
             "version-14": ">=14.0.0",
             "develop": ">=17.0.0-dev,<18.0.0"
+          },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.62.0",
+              "commit": "e1cfb4c16c6370ef857a32c7898effe4c5387c2d"
+            },
+            "version-15": {
+              "version": "15.64.14",
+              "commit": "d3234063835fc4d1612ba0db2e2ce3ad7211a7b2"
+            },
+            "version-14": {
+              "version": "14.38.2",
+              "commit": "7e7855a529b1a3bad44e0d4dd207cc6435215b10"
+            },
+            "develop": {
+              "version": "17.0.0-dev",
+              "commit": "740d08f52b48adebb2e44ceae254a21861c2a7dc"
+            }
           },
           "required_apps": [
             "frappe",
@@ -579,6 +791,40 @@
             "master": ">=14.0.0",
             "develop": ">=17.0.0-dev,<18.0.0"
           },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.64.0",
+              "commit": "d22758970c61af330a666f1e2720eb8ed78750c4"
+            },
+            "version-15": {
+              "version": "15.129.3",
+              "commit": "cd8b39d3787f17594137fa5a09a24ccd09989d6a"
+            },
+            "version-14": {
+              "version": "14.92.15",
+              "commit": "bf3fbb938848ccf64423eb660188bbf1481e60d1"
+            },
+            "version-13": {
+              "version": "13.55.2",
+              "commit": "37e00a66da7f38107ee31141c43154a4615ff568"
+            },
+            "version-12": {
+              "version": "12.31.0",
+              "commit": "d6da1a93ae43b3ceb7f2088d4d2d00d99b4f391f"
+            },
+            "version-11": {
+              "version": "11.1.77",
+              "commit": "927d14e021550e97621ad2bc527a11025603f3af"
+            },
+            "master": {
+              "version": "10.1.81",
+              "commit": "898977bda8ed0084b560fa4b23323eb13c2cf226"
+            },
+            "develop": {
+              "version": "17.0.0-dev",
+              "commit": "e8178ccbdb3f021636f43a4f0e7c47d9ea9218d6"
+            }
+          },
           "required_apps": [
             "frappe"
           ]
@@ -632,6 +878,24 @@
             "main": ">=15.0.0,<17.0.0",
             "develop": ">=16.63.0,<=17.0.0-dev"
           },
+          "latest_by_branch": {
+            "version-16": {
+              "version": "16.10.0",
+              "commit": "3f710ff8f656032a52e9ba7a582d760d78df0d2a"
+            },
+            "version-15": {
+              "version": "15.1.3",
+              "commit": "08b7c75f173e8e258de99a35f4b99d8e50317487"
+            },
+            "main": {
+              "version": "1.92.0",
+              "commit": "638bf3db23e7142870819a213368e028866b79b1"
+            },
+            "develop": {
+              "version": "2.0.0-dev",
+              "commit": "5249e2eb878e0be0f4c1ff3798f1c891da9a2439"
+            }
+          },
           "required_apps": [
             "frappe"
           ]
@@ -682,6 +946,16 @@
             "master": ">=15.121.3,<18.0.0",
             "develop": ">=15.121.3,<18.0.0"
           },
+          "latest_by_branch": {
+            "master": {
+              "version": "1.40.1",
+              "commit": "1ecc0a51c50efa68fd5d5c8a2cba5d903f927d30"
+            },
+            "develop": {
+              "version": "1.0.0-dev",
+              "commit": "fe520e1efe9df5099ea5ae1396d640de31b99867"
+            }
+          },
           "required_apps": [
             "frappe"
           ]
@@ -730,6 +1004,28 @@
             "version-3": ">=15.0.0,<=17.0.0-dev",
             "master": ">=14.0.0",
             "develop": ">=15.121.3,<=17.0.0-dev"
+          },
+          "latest_by_branch": {
+            "version-13": {
+              "version": "0.0.1",
+              "commit": "e66ff3958088e3035f2ae2d80cb19cd61ab652dd"
+            },
+            "version-14": {
+              "version": "2.0.0",
+              "commit": "2315dea80a73cb23f307a835fdda2b828791bc51"
+            },
+            "version-3": {
+              "version": "3.7.0",
+              "commit": "4ddc7dc06fcc4585eb293f5d3a5932abe43ab35c"
+            },
+            "master": {
+              "version": "2.0.0",
+              "commit": "3b894f5fe8d1f6e0dd630dea96d1787c8c576b1a"
+            },
+            "develop": {
+              "version": "3.7.0",
+              "commit": "1c78bfb888ee846e832823f5d97b3e65c212bd7d"
+            }
           },
           "required_apps": [
             "frappe"

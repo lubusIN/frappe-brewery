@@ -48,6 +48,7 @@ export interface App {
   min_frappe_version?: string
   install_branches?: Record<string, string>
   frappe_core_by_branch?: Record<string, string>
+  latest_by_branch?: Record<string, { version: string; commit: string }>
   required_apps?: string[]
 }
 

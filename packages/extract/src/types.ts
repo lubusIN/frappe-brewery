@@ -107,10 +107,16 @@ export interface AppRelease {
   channel: ReleaseChannel;
 }
 
+export interface LatestReleaseRef {
+  version: string;
+  commit: string;
+}
+
 export interface DerivedCompatibility {
   frappeVersions: string[];
   minFrappeVersion: string;
   installBranches: Record<string, string>;
   frappeCoreByBranch: Record<string, string>;
+  latestByBranch: Record<string, LatestReleaseRef>;
   requiredApps: string[];
 }

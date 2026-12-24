@@ -22,6 +22,7 @@ import type {
   AppRelease,
   DerivedCompatibility,
   GitRunner,
+  LatestReleaseRef,
   ReleaseChannel,
 } from "./types.js";
 
@@ -374,9 +375,21 @@ function scoreReleaseForVersion(
   return 20;
 }
 
+function compareReleaseVersion(a: string, b: string): number {
+  const parse = (v: string): [number, number, number] => {
+    const m = v.trim().match(/^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?/i);
+    return [Number(m?.[1] ?? 0), Number(m?.[2] ?? 0), Number(m?.[3] ?? 0)];
+  };
+  const [aMaj, aMin, aPat] = parse(a);
+  const [bMaj, bMin, bPat] = parse(b);
+  if (aMaj !== bMaj) return aMaj - bMaj;
+  if (aMin !== bMin) return aMin - bMin;
+  return aPat - bPat;
+}
+
 /**
- * Derive `frappeVersions`, `minFrappeVersion`, `installBranches`, and
- * `requiredApps` from extracted release entries.
+ * Derive `frappeVersions`, `minFrappeVersion`, `installBranches`,
+ * `frappeCoreByBranch`, `latestByBranch`, and `requiredApps` from release entries.
  *
  * Scores candidates per Frappe major version so exact/bounded releases
  * (e.g. `version-16` with `>=16.0.0,<17.0.0`) always beat open-ended legacy
@@ -391,6 +404,7 @@ export function deriveCompatibilityFromReleases(
   const stableVersions = allowedVersions.filter((v) => v !== "develop");
   const selected: Record<string, { branch: string; score: number; frappeCore: string }> = {};
   const frappeCoreByBranch: Record<string, string> = {};
+  const latestByBranch: Record<string, LatestReleaseRef> = {};
   const requiredApps = new Set<string>(["frappe"]);
 
   for (const release of releases) {
@@ -402,6 +416,16 @@ export function deriveCompatibilityFromReleases(
 
     if (release.branch && release.frappe_core && !frappeCoreByBranch[release.branch]) {
       frappeCoreByBranch[release.branch] = release.frappe_core;
+    }
+
+    if (release.branch && release.version && release.commit) {
+      const prev = latestByBranch[release.branch];
+      if (!prev || compareReleaseVersion(release.version, prev.version) > 0) {
+        latestByBranch[release.branch] = {
+          version: release.version,
+          commit: release.commit,
+        };
+      }
     }
 
     if (release.branch === "develop") {
@@ -443,6 +467,7 @@ export function deriveCompatibilityFromReleases(
     minFrappeVersion: getMinFrappeVersion(frappeVersions),
     installBranches,
     frappeCoreByBranch,
+    latestByBranch,
     requiredApps: [...requiredApps],
   };
 }

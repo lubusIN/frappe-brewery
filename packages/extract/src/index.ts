@@ -77,6 +77,7 @@ export type {
   GitResult,
   GitRunner,
   IconMode,
+  LatestReleaseRef,
   ParsedHooks,
   ReleaseChannel,
   RepoRef,
