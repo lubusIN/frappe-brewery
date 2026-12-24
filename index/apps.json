@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:14:18.186Z",
+  "generated_at": "2026-12-24T18:08:32.688Z",
   "count": 8,
   "apps": [
     {
@@ -44,8 +44,8 @@
         "develop": "develop"
       },
       "frappe_core_by_branch": {
-        "version-16": ">=16.60.0,<17.0.0",
         "version-15": ">=15.111.0,<16.0.0",
+        "version-16": ">=16.60.0,<17.0.0",
         "version-14": ">=14.0.0,<15.0.0",
         "version-13": ">=14.0.0",
         "version-12": ">=14.0.0",
@@ -54,13 +54,13 @@
         "develop": ">=17.0.0-dev,<18.0.0"
       },
       "latest_by_branch": {
+        "version-15": {
+          "version": "15.129.4",
+          "commit": "510f077983d3909f3d5078a43f278daae2bb9cdd"
+        },
         "version-16": {
           "version": "16.64.0",
           "commit": "d22758970c61af330a666f1e2720eb8ed78750c4"
-        },
-        "version-15": {
-          "version": "15.129.3",
-          "commit": "cd8b39d3787f17594137fa5a09a24ccd09989d6a"
         },
         "version-14": {
           "version": "14.92.15",

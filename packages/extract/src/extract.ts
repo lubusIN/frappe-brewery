@@ -93,7 +93,11 @@ export function extractFromDirectory(
     readFirstExisting(dir, [`${discoveredName}/hooks.py`, "hooks.py"]) ?? "";
 
   const hooks = parseHooks(hooksContent, discoveredName);
-  const canonicalName = hooks.appName || discoveredName;
+  // Always prefer the real Python package directory containing hooks.py so
+  // `bench install-app <name>` imports `<name>.hooks` reliably (e.g. `frappe/lms`
+  // has `lms/hooks.py` even when `app_name = "frappe_lms"`).
+  const hasPackageDir = fs.existsSync(path.join(dir, discoveredName, "hooks.py"));
+  const canonicalName = hasPackageDir ? discoveredName : (hooks.appName || discoveredName);
   const slug = toSlug(canonicalName);
   const title = hooks.title || formatFallbackTitle(canonicalName);
   const description = hooks.description || "";
