@@ -2,6 +2,20 @@
   "name": "erpnext",
   "releases": [
     {
+      "version": "16.64.1",
+      "branch": "version-16",
+      "commit": "3eb2a9435466b6b12667f37d0ef8318ba4f0ca35",
+      "frappe_core": ">=16.60.0,<17.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "15.129.5",
+      "branch": "version-15",
+      "commit": "208e9fd2b8e773413d5ff00c86dc39283496d8f7",
+      "frappe_core": ">=15.111.0,<16.0.0",
+      "channel": "stable"
+    },
+    {
       "version": "15.129.4",
       "branch": "version-15",
       "commit": "510f077983d3909f3d5078a43f278daae2bb9cdd",
