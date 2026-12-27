@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:51:21.352Z",
+  "generated_at": "2026-12-27T10:59:18.403Z",
   "count": 8,
   "apps": [
     {
@@ -17,7 +17,7 @@
         "Industry Specific"
       ],
       "category": "Applications",
-      "stars": 42503,
+      "stars": 42534,
       "releases": "apps/erpnext.json",
       "license": "other",
       "screenshots": [
@@ -103,7 +103,7 @@
         "Utilities"
       ],
       "category": "Utilities",
-      "stars": 2547,
+      "stars": 2550,
       "releases": "apps/builder.json",
       "license": "MIT",
       "screenshots": [
@@ -223,7 +223,7 @@
         "Human Resources"
       ],
       "category": "Applications",
-      "stars": 9335,
+      "stars": 9341,
       "releases": "apps/hrms.json",
       "license": "other",
       "screenshots": [
@@ -467,7 +467,7 @@
         "Utilities"
       ],
       "category": "Utilities",
-      "stars": 474,
+      "stars": 475,
       "releases": "apps/wiki.json",
       "license": "MIT",
       "screenshots": [
