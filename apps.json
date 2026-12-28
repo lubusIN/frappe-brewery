@@ -38,7 +38,7 @@
       "Marketing"
     ],
     "category": "Applications",
-    "stars": 4185,
+    "stars": 4189,
     "releases": "apps/crm.json",
     "license": "other",
     "screenshots": [
@@ -67,7 +67,7 @@
       "Industry Specific"
     ],
     "category": "Applications",
-    "stars": 42534,
+    "stars": 42572,
     "releases": "apps/erpnext.json",
     "license": "other",
     "screenshots": [
@@ -93,7 +93,7 @@
       "CRM & Support"
     ],
     "category": "Applications",
-    "stars": 3564,
+    "stars": 3566,
     "releases": "apps/helpdesk.json",
     "license": "other",
     "screenshots": [
@@ -120,7 +120,7 @@
       "Human Resources"
     ],
     "category": "Applications",
-    "stars": 9341,
+    "stars": 9350,
     "releases": "apps/hrms.json",
     "license": "other",
     "screenshots": [
@@ -147,7 +147,7 @@
       "Business & Operations"
     ],
     "category": "Applications",
-    "stars": 1070,
+    "stars": 1071,
     "releases": "apps/insights.json",
     "license": "other",
     "screenshots": [
