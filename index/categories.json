@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:52:02.209Z",
+  "generated_at": "2026-12-29T12:05:21.727Z",
   "categories": [
     {
       "name": "Accounting & Finance",
@@ -20,7 +20,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42572,
+          "stars": 42606,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -113,7 +113,7 @@
             "Business & Operations"
           ],
           "category": "Applications",
-          "stars": 1071,
+          "stars": 1072,
           "releases": "apps/insights.json",
           "license": "other",
           "screenshots": [
@@ -181,7 +181,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42572,
+          "stars": 42606,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -268,7 +268,7 @@
             "Human Resources"
           ],
           "category": "Applications",
-          "stars": 9350,
+          "stars": 9356,
           "releases": "apps/hrms.json",
           "license": "other",
           "screenshots": [
@@ -336,7 +336,7 @@
             "Business & Operations"
           ],
           "category": "Applications",
-          "stars": 1071,
+          "stars": 1072,
           "releases": "apps/insights.json",
           "license": "other",
           "screenshots": [
@@ -395,7 +395,7 @@
             "Business & Operations"
           ],
           "category": "Applications",
-          "stars": 299,
+          "stars": 300,
           "releases": "apps/studio.json",
           "license": "MIT",
           "screenshots": [
@@ -449,7 +449,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42572,
+          "stars": 42606,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -536,7 +536,7 @@
             "Marketing"
           ],
           "category": "Applications",
-          "stars": 4189,
+          "stars": 4192,
           "releases": "apps/crm.json",
           "license": "other",
           "screenshots": [
@@ -600,7 +600,7 @@
             "CRM & Support"
           ],
           "category": "Applications",
-          "stars": 3566,
+          "stars": 3569,
           "releases": "apps/helpdesk.json",
           "license": "other",
           "screenshots": [
@@ -679,7 +679,7 @@
             "Human Resources"
           ],
           "category": "Applications",
-          "stars": 9350,
+          "stars": 9356,
           "releases": "apps/hrms.json",
           "license": "other",
           "screenshots": [
@@ -755,7 +755,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42572,
+          "stars": 42606,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -848,7 +848,7 @@
             "Marketing"
           ],
           "category": "Applications",
-          "stars": 4189,
+          "stars": 4192,
           "releases": "apps/crm.json",
           "license": "other",
           "screenshots": [
