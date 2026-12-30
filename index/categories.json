@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:05:21.727Z",
+  "generated_at": "2026-12-30T11:37:18.309Z",
   "categories": [
     {
       "name": "Accounting & Finance",
@@ -20,7 +20,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42606,
+          "stars": 42635,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -181,7 +181,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42606,
+          "stars": 42635,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -268,7 +268,7 @@
             "Human Resources"
           ],
           "category": "Applications",
-          "stars": 9356,
+          "stars": 9367,
           "releases": "apps/hrms.json",
           "license": "other",
           "screenshots": [
@@ -449,7 +449,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42606,
+          "stars": 42635,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -536,7 +536,7 @@
             "Marketing"
           ],
           "category": "Applications",
-          "stars": 4192,
+          "stars": 4196,
           "releases": "apps/crm.json",
           "license": "other",
           "screenshots": [
@@ -679,7 +679,7 @@
             "Human Resources"
           ],
           "category": "Applications",
-          "stars": 9356,
+          "stars": 9367,
           "releases": "apps/hrms.json",
           "license": "other",
           "screenshots": [
@@ -755,7 +755,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42606,
+          "stars": 42635,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -848,7 +848,7 @@
             "Marketing"
           ],
           "category": "Applications",
-          "stars": 4192,
+          "stars": 4196,
           "releases": "apps/crm.json",
           "license": "other",
           "screenshots": [
@@ -918,7 +918,7 @@
             "Utilities"
           ],
           "category": "Utilities",
-          "stars": 2550,
+          "stars": 2552,
           "releases": "apps/builder.json",
           "license": "MIT",
           "screenshots": [
