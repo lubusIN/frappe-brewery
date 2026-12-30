@@ -2,6 +2,20 @@
   "name": "crm",
   "releases": [
     {
+      "version": "16.11.0",
+      "branch": "version-16",
+      "commit": "ec0749a53193952937b931cede0aa29849d916f2",
+      "frappe_core": ">=16.68.0,<17.0.0",
+      "channel": "stable"
+    },
+    {
+      "version": "15.1.4",
+      "branch": "version-15",
+      "commit": "89553e63c9d8a2bae969907678efd5d91beb1361",
+      "frappe_core": ">=15.0.0,<16.0.0",
+      "channel": "stable"
+    },
+    {
       "version": "16.10.0",
       "branch": "version-16",
       "commit": "3f710ff8f656032a52e9ba7a582d760d78df0d2a",
