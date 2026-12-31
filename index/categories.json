@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:37:18.309Z",
+  "generated_at": "2026-12-31T11:58:54.619Z",
   "categories": [
     {
       "name": "Accounting & Finance",
@@ -20,7 +20,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42635,
+          "stars": 42685,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -181,7 +181,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42635,
+          "stars": 42685,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -268,7 +268,7 @@
             "Human Resources"
           ],
           "category": "Applications",
-          "stars": 9367,
+          "stars": 9379,
           "releases": "apps/hrms.json",
           "license": "other",
           "screenshots": [
@@ -449,7 +449,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42635,
+          "stars": 42685,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -536,7 +536,7 @@
             "Marketing"
           ],
           "category": "Applications",
-          "stars": 4196,
+          "stars": 4204,
           "releases": "apps/crm.json",
           "license": "other",
           "screenshots": [
@@ -561,19 +561,19 @@
             "develop": "develop"
           },
           "frappe_core_by_branch": {
-            "version-16": ">=16.0.0,<17.0.0",
+            "version-16": ">=16.68.0,<17.0.0",
             "version-15": ">=15.0.0,<16.0.0",
             "main": ">=15.0.0,<17.0.0",
             "develop": ">=16.63.0,<=17.0.0-dev"
           },
           "latest_by_branch": {
             "version-16": {
-              "version": "16.10.0",
-              "commit": "3f710ff8f656032a52e9ba7a582d760d78df0d2a"
+              "version": "16.11.0",
+              "commit": "ec0749a53193952937b931cede0aa29849d916f2"
             },
             "version-15": {
-              "version": "15.1.3",
-              "commit": "08b7c75f173e8e258de99a35f4b99d8e50317487"
+              "version": "15.1.4",
+              "commit": "89553e63c9d8a2bae969907678efd5d91beb1361"
             },
             "main": {
               "version": "1.92.0",
@@ -600,7 +600,7 @@
             "CRM & Support"
           ],
           "category": "Applications",
-          "stars": 3569,
+          "stars": 3572,
           "releases": "apps/helpdesk.json",
           "license": "other",
           "screenshots": [
@@ -679,7 +679,7 @@
             "Human Resources"
           ],
           "category": "Applications",
-          "stars": 9367,
+          "stars": 9379,
           "releases": "apps/hrms.json",
           "license": "other",
           "screenshots": [
@@ -755,7 +755,7 @@
             "Industry Specific"
           ],
           "category": "Applications",
-          "stars": 42635,
+          "stars": 42685,
           "releases": "apps/erpnext.json",
           "license": "other",
           "screenshots": [
@@ -848,7 +848,7 @@
             "Marketing"
           ],
           "category": "Applications",
-          "stars": 4196,
+          "stars": 4204,
           "releases": "apps/crm.json",
           "license": "other",
           "screenshots": [
@@ -873,19 +873,19 @@
             "develop": "develop"
           },
           "frappe_core_by_branch": {
-            "version-16": ">=16.0.0,<17.0.0",
+            "version-16": ">=16.68.0,<17.0.0",
             "version-15": ">=15.0.0,<16.0.0",
             "main": ">=15.0.0,<17.0.0",
             "develop": ">=16.63.0,<=17.0.0-dev"
           },
           "latest_by_branch": {
             "version-16": {
-              "version": "16.10.0",
-              "commit": "3f710ff8f656032a52e9ba7a582d760d78df0d2a"
+              "version": "16.11.0",
+              "commit": "ec0749a53193952937b931cede0aa29849d916f2"
             },
             "version-15": {
-              "version": "15.1.3",
-              "commit": "08b7c75f173e8e258de99a35f4b99d8e50317487"
+              "version": "15.1.4",
+              "commit": "89553e63c9d8a2bae969907678efd5d91beb1361"
             },
             "main": {
               "version": "1.92.0",
@@ -918,7 +918,7 @@
             "Utilities"
           ],
           "category": "Utilities",
-          "stars": 2552,
+          "stars": 2555,
           "releases": "apps/builder.json",
           "license": "MIT",
           "screenshots": [
