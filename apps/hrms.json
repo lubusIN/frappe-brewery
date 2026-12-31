@@ -2,6 +2,26 @@
   "name": "hrms",
   "releases": [
     {
+      "version": "16.62.1",
+      "branch": "version-16",
+      "commit": "bebd881122ef6aa896f6b1c6bf239232418fd702",
+      "frappe_core": ">=16.60.0,<17.0.0",
+      "dependencies": {
+        "erpnext": ">=16.50.0,<17.0.0"
+      },
+      "channel": "stable"
+    },
+    {
+      "version": "15.64.15",
+      "branch": "version-15",
+      "commit": "cfb4a2a526bec9c09a9c7bba243f70329d219cd0",
+      "frappe_core": ">=15.0.0,<16.0.0",
+      "dependencies": {
+        "erpnext": ">=15.0.0,<16.0.0"
+      },
+      "channel": "stable"
+    },
+    {
       "version": "16.62.0",
       "branch": "version-16",
       "commit": "e1cfb4c16c6370ef857a32c7898effe4c5387c2d",
