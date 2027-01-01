@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:58:54.619Z",
+  "generated_at": "2027-01-01T12:17:19.155Z",
   "count": 8,
   "apps": [
     {
@@ -17,7 +17,7 @@
         "Industry Specific"
       ],
       "category": "Applications",
-      "stars": 42685,
+      "stars": 42703,
       "releases": "apps/erpnext.json",
       "license": "other",
       "screenshots": [
@@ -55,8 +55,8 @@
       },
       "latest_by_branch": {
         "version-16": {
-          "version": "16.64.1",
-          "commit": "3eb2a9435466b6b12667f37d0ef8318ba4f0ca35"
+          "version": "16.64.2",
+          "commit": "0ff50b0e620615441e7af81eafc6be14661f6bbf"
         },
         "version-15": {
           "version": "15.129.5",
@@ -103,7 +103,7 @@
         "Utilities"
       ],
       "category": "Utilities",
-      "stars": 2555,
+      "stars": 2556,
       "releases": "apps/builder.json",
       "license": "MIT",
       "screenshots": [
@@ -158,7 +158,7 @@
         "Marketing"
       ],
       "category": "Applications",
-      "stars": 4204,
+      "stars": 4206,
       "releases": "apps/crm.json",
       "license": "other",
       "screenshots": [
@@ -223,7 +223,7 @@
         "Human Resources"
       ],
       "category": "Applications",
-      "stars": 9379,
+      "stars": 9384,
       "releases": "apps/hrms.json",
       "license": "other",
       "screenshots": [
@@ -257,12 +257,12 @@
       },
       "latest_by_branch": {
         "version-16": {
-          "version": "16.62.0",
-          "commit": "e1cfb4c16c6370ef857a32c7898effe4c5387c2d"
+          "version": "16.62.1",
+          "commit": "bebd881122ef6aa896f6b1c6bf239232418fd702"
         },
         "version-15": {
-          "version": "15.64.14",
-          "commit": "d3234063835fc4d1612ba0db2e2ce3ad7211a7b2"
+          "version": "15.64.15",
+          "commit": "cfb4a2a526bec9c09a9c7bba243f70329d219cd0"
         },
         "version-14": {
           "version": "14.38.2",
@@ -290,7 +290,7 @@
         "CRM & Support"
       ],
       "category": "Applications",
-      "stars": 3572,
+      "stars": 3573,
       "releases": "apps/helpdesk.json",
       "license": "other",
       "screenshots": [
@@ -363,7 +363,7 @@
         "Business & Operations"
       ],
       "category": "Applications",
-      "stars": 1072,
+      "stars": 1073,
       "releases": "apps/insights.json",
       "license": "other",
       "screenshots": [
